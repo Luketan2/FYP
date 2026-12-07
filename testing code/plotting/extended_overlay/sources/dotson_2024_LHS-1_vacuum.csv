@@ -1,0 +1,26 @@
+# label: Dotson et al. (2024), vacuum
+# ref: 19
+# simulant: LHS-1
+# condition: vacuum
+# condition_detail: Vacuum, 160-170 mTorr (0.21-0.23 mbar); not baked
+# pressure_mbar: 0.21, 0.23
+# pressure_note: 160-170 mTorr
+# moisture: Not reported (not baked)
+# moisture_note: Samples were not baked or purged before testing; sample temperature not controlled or monitored.
+# type: parameters
+# cohesion_fit: 2.763, 2.921
+# origin: Dotson, McNair, Cox, Dove, Britt, Metzger (2024), 55th LPSC, abstract #1726,
+#   Figs. 1 (cohesion) and 2 (friction angle), digitised. Axes calibrated on the gridlines;
+#   the atmosphere points in the same figures land on 1.400/1.499/1.600/1.699/1.800 g/cm3.
+#   Error = half the plotted error bar (its definition is not stated in the abstract).
+# notes: 9 x 9 x 9 cm aluminium box, ASTM D3080, 160-170 mTorr, normal loads 0.1-6.7 N
+#   (about 0.01-0.83 kPa), density set by vibration at 20-40 Hz before pump-down; samples not
+#   baked. Authors report c = 280-471 Pa and phi = 63-82 deg; their fits:
+#   c = 2.763 e^(2.921 rho) Pa (R2 0.75), phi = 23.76 rho^2 - 17.984 rho + 38.93 (R2 0.74).
+# stress_range: 0.012-0.83
+Density (g/cm3),Cohesion (Pa),Cohesion Error (Pa),Friction Angle (deg),Friction Error (deg)
+1.516,324,62,62.9,9.1
+1.586,278,34,75.8,5.5
+1.654,341,27,70.7,7.7
+1.723,353,41,80.6,6.3
+1.791,470,94,81.5,8.4

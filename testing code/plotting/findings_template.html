@@ -1,0 +1,603 @@
+<title>LHS-1 Strength Drivers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,650&display=swap">
+<style>
+  :root {
+    --ground: #f2f3f1; --panel: #fcfcfb; --ink: #15181b; --muted: #55595e; --faint: #898781;
+    --rule: #dfe0da; --grid: #e9e9e4; --hover: #eef0ec; --focus: #2a78d6; --sel: #15181b; --sel-ink: #fcfcfb;
+    --amb: #2a78d6; --vac: #eb6834; --dry: #1baf7a;
+    --d14: #86b6ef; --d15: #2a78d6; --d17: #104281;
+    --up: #1f5fae; --down: #b5471f;
+    --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #0f1112; --panel: #1a1a19; --ink: #eceee9; --muted: #c3c2b7; --faint: #8f8d86;
+      --rule: #2c2c2a; --grid: #262624; --hover: #232321; --focus: #6da7ec; --sel: #eceee9; --sel-ink: #1a1a19;
+      --amb: #3987e5; --vac: #d95926; --dry: #199e70;
+      --d14: #1c5cab; --d15: #3987e5; --d17: #9ec5f4;
+      --up: #86b6ef; --down: #f0a07c;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #0f1112; --panel: #1a1a19; --ink: #eceee9; --muted: #c3c2b7; --faint: #8f8d86;
+    --rule: #2c2c2a; --grid: #262624; --hover: #232321; --focus: #6da7ec; --sel: #eceee9; --sel-ink: #1a1a19;
+    --amb: #3987e5; --vac: #d95926; --dry: #199e70;
+    --d14: #1c5cab; --d15: #3987e5; --d17: #9ec5f4;
+    --up: #86b6ef; --down: #f0a07c;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.55 var(--sans); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 44px; display: grid; gap: 22px; }
+  @media (max-width: 560px) { .wrap { padding-inline: 16px; } }
+  h1, h2 { font-family: var(--serif); font-weight: 650; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; }
+  h2 { font-size: clamp(20px, 2.6vw, 25px); line-height: 1.25; }
+  .lede { margin: 6px 0 0; color: var(--muted); max-width: 72ch; }
+  .eyebrow { font: 600 11.5px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+  .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+
+  /* at-a-glance matrix */
+  .glance { padding: 16px 18px 8px; display: grid; gap: 10px; }
+  .tbl-wrap { overflow-x: auto; }
+  table.matrix { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 13.5px; }
+  .matrix th, .matrix td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  .matrix thead th { font: 600 11.5px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); border-bottom-color: var(--rule); }
+  .matrix tbody tr { cursor: pointer; }
+  .matrix tbody tr:hover { background: var(--hover); }
+  .matrix tbody tr[aria-current="true"] { background: var(--hover); box-shadow: inset 3px 0 0 var(--ink); }
+  .matrix .factor button { all: unset; cursor: pointer; font-weight: 600; }
+  .matrix .factor button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  .matrix .factor small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .eff { display: grid; grid-template-columns: 16px 1fr; gap: 4px; align-items: start; }
+  .eff i { font-style: normal; font-weight: 600; text-align: center; }
+  .eff.up i { color: var(--up); } .eff.down i { color: var(--down); } .eff.none i, .eff.mixed i { color: var(--faint); }
+  .eff span { color: var(--ink); }
+  .ev { display: inline-block; font: 600 10.5px/1.7 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 7px; border-radius: 3px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+  .ev.strong { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .ev.moderate { border-color: var(--ink); color: var(--ink); }
+
+  /* finding viewer */
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab { font: 500 13px/1.2 var(--sans); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .tab:hover { background: var(--hover); }
+  .tab[aria-selected="true"] { background: var(--sel); color: var(--sel-ink); border-color: var(--sel); }
+  .tab:focus-visible, .seg button:focus-visible, .switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .finding { padding: 20px 20px 18px; display: grid; gap: 16px; }
+  .finding-head { display: grid; gap: 6px; }
+  .finding-head .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 900px) { .body { grid-template-columns: minmax(0, 1fr); } }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 8px; min-height: 34px; }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; }
+  .seg button { font: 500 12.5px/1.2 var(--sans); padding: 7px 11px; border: 0; background: var(--panel); color: var(--ink); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button:hover { background: var(--hover); }
+  .seg button[aria-pressed="true"] { background: var(--sel); color: var(--sel-ink); }
+  .seg button:disabled { color: var(--faint); cursor: not-allowed; background: var(--panel); }
+  .ctl-label { font: 600 11px/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-right: 6px; }
+  .switch { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1.3 var(--sans); background: none; border: 0; color: var(--ink); cursor: pointer; padding: 4px 0; text-align: left; }
+  .switch .track { width: 38px; height: 22px; border-radius: 11px; background: var(--rule); position: relative; flex: none; transition: background .2s; }
+  .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--panel); box-shadow: 0 0 0 1px var(--rule); transition: transform .2s; }
+  .switch[aria-checked="true"] .track { background: var(--ink); }
+  .switch[aria-checked="true"] .track::after { transform: translateX(16px); }
+  .plot { width: 100%; height: 430px; }
+  @media (max-width: 560px) { .plot { height: 360px; } }
+  .readout { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .readout b { font: 500 15px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .notes { display: grid; gap: 14px; font-size: 14px; }
+  .notes h3 { margin: 0 0 4px; font: 600 11.5px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .notes ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+  .notes p { margin: 0; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.94em; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 13.5px; }
+  .cmp th, .cmp td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  .cmp thead th { font: 600 11.5px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); border-bottom-color: var(--rule); }
+  .cmp-wrap { overflow-x: auto; min-height: 430px; }
+  footer { color: var(--muted); font-size: 12.5px; max-width: 100ch; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">LHS-1 lunar highlands simulant · direct shear</div>
+    <h1>What sets the shear strength of LHS-1?</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section class="panel glance" aria-labelledby="h-glance">
+    <h2 id="h-glance" style="font-size:19px">At a glance</h2>
+    <p class="lede" style="margin:0">Each factor's effect on cohesion <i>c</i>, friction angle <i>φ</i> and peak shear strength <i>τ</i>. Pick a row to see the evidence.</p>
+    <div class="tbl-wrap"><table class="matrix" id="matrix"></table></div>
+  </section>
+
+  <section class="panel finding" aria-live="polite">
+    <div class="tabs" role="tablist" aria-label="Findings" id="tabs"></div>
+    <div class="finding-head">
+      <div class="meta" id="f-meta"></div>
+      <h2 id="f-title"></h2>
+    </div>
+    <div class="body">
+      <div>
+        <div class="controls" id="f-controls"></div>
+        <div id="f-view"></div>
+        <div class="readout" id="f-readout"></div>
+      </div>
+      <div class="notes" id="f-notes"></div>
+    </div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script>
+const D = __DATA__;
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const f0 = (v) => Math.round(v).toLocaleString("en-AU"), f1 = (v) => v.toFixed(1), f2 = (v) => v.toFixed(2), f3 = (v) => v.toFixed(3);
+const pct = (v) => (v > 0 ? "+" : "−") + Math.abs(v * 100).toFixed(0) + "%";
+const pval = (p) => (p < 0.001 ? "p < 0.001" : "p = " + (p < 0.01 ? p.toFixed(3) : p.toFixed(2)));
+const signed = (v, d) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ── derived numbers used in the text ──────────────────────────────────────
+const E = D.env, V = D.vac, C = D.curvature, DT = D.density;
+const runs = (cond, d) => D.runs.filter((r) => r.condition === cond && (d == null || r.density === d));
+const meanTau = (cond, d, s) => { const t = runs(cond, d).filter((r) => Math.abs(r.sigma - s) < 1e-3).map((r) => r.tau); return t.reduce((a, b) => a + b, 0) / t.length; };
+const SMAX = Math.max(...runs("ambient").map((r) => r.sigma));
+const tauRatio = meanTau("ambient", 1.7, SMAX) / meanTau("ambient", 1.4, SMAX);
+const lit = (pred) => D.lit.filter(pred);
+const undried = lit((e) => e.key === "long_fox_2023_LHS-1")[0], dried = lit((e) => e.key === "long_fox_2022_LHS-1_dried")[0];
+const looseEnd = Math.max(E["ambient_1.4"].peak_at_end, E["ambient_1.5"].peak_at_end);
+const cvAmb = [E["ambient_1.4"].cv, E["ambient_1.5"].cv, E["ambient_1.7"].cv], cvVac = [E["vacuum_1.5"].cv, E["vacuum_1.7"].cv];
+const range = (a) => `${f1(Math.min(...a) * 100)}–${f1(Math.max(...a) * 100)}%`;
+const band = (name) => C.bands.find((b) => b.name === name);
+const nSources = new Set(D.lit.map((e) => e.source)).size;
+
+$("lede").textContent = `${D.runs.length} direct shear runs from this study (three densities, ambient and 2–6 mbar vacuum) set against ` +
+  `${nSources - 2} literature sources (${C.n} published test points from 0.1 to 100 kPa). The question for each factor: does it move cohesion, ` +
+  `friction angle or peak strength, and how sure can we be?`;
+
+// ── theme and plotting helpers ────────────────────────────────────────────
+function T() {
+  const cs = getComputedStyle(document.documentElement), t = (n) => cs.getPropertyValue(n).trim();
+  return { panel: t("--panel"), ink: t("--ink"), muted: t("--muted"), faint: t("--faint"), grid: t("--grid"), rule: t("--rule"),
+           amb: t("--amb"), vac: t("--vac"), dry: t("--dry"), d: { 1.4: t("--d14"), 1.5: t("--d15"), 1.7: t("--d17") } };
+}
+const FONT = "IBM Plex Sans, Segoe UI, system-ui, sans-serif";
+const condColour = (t, c) => ({ ambient: t.amb, vacuum: t.vac, dried: t.dry, chamber: t.amb }[c]);
+function layout(t, xt, yt, extra) {
+  const ax = (title) => ({ title: { text: title, font: { size: 13, color: t.ink }, standoff: 10 }, gridcolor: t.grid, zeroline: false,
+    linecolor: t.rule, linewidth: 1, showline: true, ticks: "outside", tickcolor: t.rule, tickfont: { size: 11.5, color: t.muted }, automargin: true });
+  return Object.assign({ paper_bgcolor: t.panel, plot_bgcolor: t.panel, font: { family: FONT, color: t.ink, size: 12 },
+    margin: { l: 60, r: 14, t: 8, b: 50 }, hovermode: "closest", xaxis: ax(xt), yaxis: ax(yt),
+    legend: { orientation: "h", x: 0, y: -0.2, yanchor: "top", font: { size: 11.5, color: t.ink } },
+    hoverlabel: { font: { family: FONT, size: 12, color: t.ink }, bgcolor: t.panel, bordercolor: t.rule } }, extra || {});
+}
+const CFG = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"], toImageButtonOptions: { format: "png", scale: 3 } };
+const ring = (t, col, size, symbol, open) => ({ size: size || 9, color: open ? t.panel : col, symbol: symbol || "circle",
+  line: { color: open ? col : t.panel, width: open ? 2 : 1.5 } });
+function plotDiv() { $("f-view").innerHTML = '<div class="plot" id="plot" role="img"></div>'; return $("plot"); }
+function draw(traces, lay, label) {
+  const el = plotDiv(); el.setAttribute("aria-label", label);
+  if (!window.Plotly) { el.innerHTML = '<p style="padding:16px;color:var(--muted)">The chart library comes from cdn.jsdelivr.net and could not load. Check the connection and reload.</p>'; return el; }
+  Plotly.newPlot(el, traces, lay, CFG); return el;
+}
+
+// ── controls ──────────────────────────────────────────────────────────────
+let state = { finding: "density", density: { view: "c", log: true, high: false }, selfweight: { d: 1.7, cond: "ambient", on: false },
+  stress: { view: "points" }, vacuum: { view: "ours", d: 1.7 }, failure: { cond: "ambient", d: "all" }, scatter: { view: "cv" } };
+try { const s = JSON.parse(localStorage.getItem("lhs1-findings") || "null"); if (s) state = Object.assign(state, s); } catch (e) {}
+function save() { try { localStorage.setItem("lhs1-findings", JSON.stringify(state)); } catch (e) {} }
+function seg(label, key, field, options) {
+  const cur = state[key][field];
+  return `<span><span class="ctl-label">${label}</span><span class="seg" role="group" aria-label="${esc(label)}">${options.map(([v, text, dis]) =>
+    `<button type="button" data-k="${key}" data-f="${field}" data-v="${esc(JSON.stringify(v))}" aria-pressed="${String(cur) === String(v)}" ${dis ? "disabled" : ""}>${esc(text)}</button>`).join("")}</span></span>`;
+}
+function sw(label, key, field) {
+  return `<button type="button" class="switch" role="switch" data-k="${key}" data-f="${field}" aria-checked="${!!state[key][field]}"><span class="track" aria-hidden="true"></span>${esc(label)}</button>`;
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-k]");
+  if (b) {
+    const k = b.dataset.k, f = b.dataset.f;
+    state[k][f] = b.classList.contains("switch") ? !state[k][f] : JSON.parse(b.dataset.v);
+    if (k === "selfweight" && f === "cond" && state.selfweight.cond === "vacuum" && state.selfweight.d === 1.4) state.selfweight.d = 1.5;
+    save(); show(state.finding, k === "selfweight" && f === "on");
+    return;
+  }
+  const t = ev.target.closest("[data-finding]");
+  if (t) { if (t.tagName === "A") ev.preventDefault(); select(t.dataset.finding, !t.classList.contains("tab")); }
+});
+document.addEventListener("keydown", (ev) => {
+  if (!ev.target.matches(".tab")) return;
+  const ids = FINDINGS.map((f) => f.id), i = ids.indexOf(state.finding);
+  const j = ev.key === "ArrowRight" ? (i + 1) % ids.length : ev.key === "ArrowLeft" ? (i - 1 + ids.length) % ids.length : -1;
+  if (j >= 0) { ev.preventDefault(); select(ids[j]); $("tab-" + ids[j]).focus(); }
+});
+
+// ── the findings ──────────────────────────────────────────────────────────
+const amb14 = E["ambient_1.4"].applied, amb15 = E["ambient_1.5"].applied, amb17 = E["ambient_1.7"].applied;
+const FINDINGS = [
+  {
+    id: "density", tab: "Density", evidence: "strong",
+    title: "Density is the biggest lever on both cohesion and friction angle",
+    row: { factor: "Packing density", sub: "1.4 → 1.7 g/cm³",
+      c: ["up", `×${f1(amb17.c / amb14.c)} (${f0(amb14.c * 1000)} → ${f0(amb17.c * 1000)} Pa)`],
+      phi: ["up", `${f0(amb14.phi)}° → ${f0(amb17.phi)}°`], tau: ["up", `×${f1(tauRatio)} at ${f2(SMAX)} kPa`] },
+    controls: () => seg("Show", "density", "view", [["c", "Cohesion"], ["phi", "Friction angle"]]) +
+      (state.density.view === "c" ? sw("Log scale", "density", "log") : "") + sw("Include high-stress studies", "density", "high"),
+    render: renderDensity,
+    notes: () => `
+      <div><h3>What the data show</h3><ul>
+        <li>Pooling ${DT.n} envelopes of undried LHS-1 tested in air below 1 kPa (${DT.sources.map((n) => (n.startsWith("This study") ? "this study" : esc(n))).join(", ")}), cohesion rises
+          exponentially: <span class="num">c = ${f2(DT.c_A)} e<sup>${f2(DT.c_b)}ρ</sup> Pa</span>, R² = ${f2(DT.c_r2)}. It doubles every
+          <span class="num">${f2(DT.c_double)} g/cm³</span>.</li>
+        <li>Friction angle also rises with density but with far more scatter between studies:
+          <span class="num">φ = ${f1(DT.phi_a)} + ${f1(DT.phi_b)}ρ</span>, R² = ${f2(DT.phi_r2)}.</li>
+        <li>This study and Dotson et al. (2023) agree on cohesion within ${f0(Math.abs(amb17.c * 1000 / lit((e) => e.key === "dotson_2023_LHS-1_published" && e.density === 1.7)[0].c - 1) * 100)}% at 1.7 g/cm³,
+          but our friction angle climbs much faster (${f0(amb17.phi)}° against ${f0(lit((e) => e.key === "dotson_2023_LHS-1_published" && e.density === 1.7)[0].phi)}°).</li>
+      </ul></div>
+      <div><h3>Caveats</h3><ul>
+        <li>Agarwal et al. and Yin et al. tested at 25–100 kPa. Their envelopes are not comparable here (see <a href="#stress" data-finding="stress">stress range</a>), so they are off by default.</li>
+        <li>Long-Fox and Millwater measured density after the test rather than setting it, so their points carry more uncertainty in ρ.</li>
+      </ul></div>`,
+  },
+  {
+    id: "selfweight", tab: "Self-weight", evidence: "moderate",
+    title: "Most of the measured cohesion is the weight of the soil above the shear plane",
+    row: { factor: "Counting the sample's own weight", sub: `ρgh of the upper ${D.h_above_mm} mm, 0.41–0.50 kPa`,
+      c: ["down", `to about ${f0(Math.min(E["ambient_1.4"].total.c, E["ambient_1.5"].total.c) * 1000)}–${f0(Math.max(E["ambient_1.4"].total.c, E["ambient_1.5"].total.c) * 1000)} Pa; about 0 at 1.7`],
+      phi: ["none", "unchanged"], tau: ["none", "unchanged (reinterpretation)"] },
+    controls: () => seg("Density", "selfweight", "d", [[1.4, "1.4", state.selfweight.cond === "vacuum"], [1.5, "1.5"], [1.7, "1.7"]]) +
+      seg("Condition", "selfweight", "cond", [["ambient", "Ambient"], ["vacuum", "Vacuum"]]) +
+      sw("Count the soil above the shear plane", "selfweight", "on"),
+    render: renderSelfWeight,
+    notes: () => {
+      const e = E[`${state.selfweight.cond}_${state.selfweight.d.toFixed(1)}`];
+      return `
+      <div><h3>What the data show</h3><ul>
+        <li>The normal stress in the exports counts only the hung weights, 0 to ${f2(SMAX)} kPa. The ${D.h_above_mm} mm of sample above the
+          mid-height shear plane adds <span class="num">ρgh = ${f2(e.self_weight)} kPa</span> at ${state.selfweight.d.toFixed(1)} g/cm³: as much as the middle loads themselves.</li>
+        <li>Friction acts on that extra stress too. Counting it moves every point right by the same amount, the slope (φ) stays put,
+          and the intercept falls from <span class="num">${f0(e.applied.c * 1000)} ± ${f0(e.applied.se_c * 1000)} Pa</span> to
+          <span class="num">${f0(e.total.c * 1000)} ± ${f0(e.total.se_c * 1000)} Pa</span>.</li>
+        <li>Across all five envelopes the corrected cohesion is 0 to 350 Pa, and the dense ambient set (where φ is steepest) drops to about zero:
+          dry LHS-1 at these stresses behaves as a nearly cohesionless, strongly dilatant sand.</li>
+      </ul></div>
+      <div><h3>Caveats</h3><ul>
+        <li>Assumes the shear plane sits at mid-height of a 60 mm sample, that the top cap's weight is not already in the normal force, and that
+          the box walls carry none of the soil's weight. Side friction would make the true correction smaller.</li>
+        <li>The literature boxes have the same issue (Dotson: 9 cm deep; Long-Fox: 63.5 mm), so compare raw values like with like.</li>
+      </ul></div>`;
+    },
+  },
+  {
+    id: "stress", tab: "Stress range", evidence: "strong",
+    title: "The failure envelope curves: c and φ depend on the stress range tested",
+    row: { factor: "Stress range tested", sub: "0.1 → 100 kPa across studies",
+      c: ["up", "apparent c grows with stress (0.3 → 6 kPa)"], phi: ["down", `secant ${f0(band("below 0.3 kPa").angle)}° → ${f0(band("20 to 100 kPa").angle)}°`],
+      tau: ["up", `∝ σ^${f2(C.b)}, less than proportional`] },
+    controls: () => seg("Show", "stress", "view", [["points", "All test points"], ["bands", "Friction angle by stress"]]),
+    render: renderStress,
+    notes: () => `
+      <div><h3>What the data show</h3><ul>
+        <li>All ${C.n} LHS-1 test points from ${C.n_sources} sources fit a power law <span class="num">τ = ${f2(C.A)} σ<sup>${f2(C.b)}</sup></span>
+          (R² = ${f2(C.r2)}). An exponent below 1 means strength grows more slowly than load: the envelope bends over.</li>
+        <li>The ratio τ/σ, a secant friction angle, falls from <span class="num">${f0(band("below 0.3 kPa").angle)}°</span> below 0.3 kPa to
+          <span class="num">${f0(band("20 to 100 kPa").angle)}°</span> at 20–100 kPa.</li>
+        <li>A straight line through a curved envelope gives a cohesion that depends on where it was fitted. That is why Agarwal et al. report
+          c = ${f1(lit((e) => e.key === "agarwal_2023_LHS-1")[0].c / 1000)} kPa at 50–100 kPa while every low-stress study reports 0.25–0.9 kPa.</li>
+      </ul></div>
+      <div><h3>Caveats</h3><ul>
+        <li>The high-stress points come from two studies at different densities (1.53 and 1.85 g/cm³), so density and stress are partly mixed in the far right of the chart.</li>
+        <li>Very high friction angles at the lowest stresses are typical of dense granular material, where dilation dominates; they are not an artefact of one rig.</li>
+      </ul></div>`,
+  },
+  {
+    id: "vacuum", tab: "Vacuum", evidence: "moderate",
+    title: "Vacuum lowered friction in this rig, but the studies disagree on direction",
+    row: { factor: "Vacuum (this study, 2–6 mbar)", sub: "same density, same loads",
+      c: ["none", `no detectable change (${signed(V["1.7"].dc * 1000, 0)} ± ${f0(V["1.7"].se_dc * 1000)} Pa)`],
+      phi: ["down", `${f0(V["1.7"].phi_amb)}° → ${f0(V["1.7"].phi_vac)}° at 1.7 (${pval(V["1.7"].p_dtan)})`],
+      tau: ["down", `${pct(V["1.7"].loads.at(-1).change)} at ${f2(V["1.7"].loads.at(-1).sigma)} kPa, 1.7 g/cm³`] },
+    controls: () => seg("Show", "vacuum", "view", [["ours", "This study"], ["studies", "Across studies"]]) +
+      (state.vacuum.view === "ours" ? seg("Density", "vacuum", "d", [[1.5, "1.5"], [1.7, "1.7"]]) : ""),
+    render: renderVacuum,
+    notes: () => {
+      const v = V[state.vacuum.d.toFixed(1)];
+      return `
+      <div><h3>What the data show</h3><ul>
+        <li>At ${state.vacuum.d.toFixed(1)} g/cm³, fitted over the shared 0–0.62 kPa range, vacuum changes the slope by
+          <span class="num">${signed(v.dtan, 2)} ± ${f2(v.se_dtan)}</span> (φ ${f1(v.phi_amb)}° → ${f1(v.phi_vac)}°, ${pval(v.p_dtan)})
+          and the intercept by <span class="num">${signed(v.dc * 1000, 0)} ± ${f0(v.se_dc * 1000)} Pa</span> (${pval(v.p_dc)}).</li>
+        <li>At 1.7 g/cm³ the gap opens with load, reaching ${pct(V["1.7"].loads.at(-1).change)} at the highest shared load. At 1.5 g/cm³ it is small and not significant.</li>
+        <li>The September chamber run with the lid off (diamond, 1.7 g/cm³) lands on the May ambient results, not the vacuum ones, so a change
+          in the rig between May and September does not explain the gap.</li>
+        <li>Across studies the sign flips: Dotson et al. (0.2 mbar) found lower c and much higher φ; Johnson et al. (baked basalt, ultra-high vacuum) found strength up 6–47%.</li>
+      </ul></div>
+      <div><h3>Caveats</h3><ul>
+        <li>Only one chamber-control run, at one load. A second lid-off run, at 0.5 N, was left out because the team is not confident in it; it
+          fell below the ambient results. More lid-off runs would settle whether the rig changed.</li>
+        <li>At 2–6 mbar, adsorbed water stays on the grains; only baking removes it. None of the three studies is a clean test of the same variable.</li>
+      </ul></div>`;
+    },
+  },
+  {
+    id: "failure", tab: "Failure mode", evidence: "strong",
+    title: "Dense samples peak early and soften; loose samples keep hardening",
+    row: { factor: "Stopping the test early", sub: "loose samples, 1.4–1.5 g/cm³",
+      c: ["mixed", "may be underestimated"], phi: ["mixed", "may be underestimated"],
+      tau: ["down", `${f0(looseEnd * 100)}% of loose ambient runs peaked in the last 0.6 mm`] },
+    controls: () => seg("Condition", "failure", "cond", [["ambient", "Ambient"], ["vacuum", "Vacuum"]]) +
+      seg("Density", "failure", "d", [["all", "Compare medians"], [1.4, "1.4", state.failure.cond === "vacuum"], [1.5, "1.5"], [1.7, "1.7"]]),
+    render: renderFailure,
+    notes: () => `
+      <div><h3>What the data show</h3><ul>
+        <li>At 1.7 g/cm³ the peak arrives at a median <span class="num">${f2(E["ambient_1.7"].disp_med)} mm</span> (ambient) and strength then falls
+          to about <span class="num">${f0(E["ambient_1.7"].resid_med * 100)}%</span> of peak: classic dense, dilatant behaviour.</li>
+        <li>At 1.4 and 1.5 g/cm³ the median peak is at <span class="num">${f2(E["ambient_1.4"].disp_med)}</span> and
+          <span class="num">${f2(E["ambient_1.5"].disp_med)} mm</span>, and the curve is still flat or rising when the run stops.</li>
+        <li>${f0(E["ambient_1.4"].peak_at_end * 100)}% of the 1.4 and ${f0(E["ambient_1.5"].peak_at_end * 100)}% of the 1.5 g/cm³ ambient runs recorded their maximum within 0.6 mm
+          of the end of travel. For those, "peak" is a lower bound.</li>
+      </ul></div>
+      <div><h3>What to change</h3><ul>
+        <li>Run loose samples to at least 6 mm (10% of the box width), or until the force has clearly levelled, so the peak and critical-state strength are both captured.</li>
+      </ul></div>`,
+  },
+  {
+    id: "moisture", tab: "Moisture", evidence: "weak",
+    title: "Oven-drying made no measurable difference in the one study that tested it",
+    row: { factor: "Drying (moisture)", sub: "0.095 wt% water vs oven-dried",
+      c: ["none", `${f0(undried.c)} vs ${f0(dried.c)} Pa`], phi: ["none", `${f1(undried.phi)}° vs ${f1(dried.phi)}°`], tau: ["none", "within scatter"] },
+    controls: () => "",
+    render: renderMoisture,
+    notes: () => `
+      <div><h3>What the data show</h3><ul>
+        <li>Long-Fox et al. tested the same LHS-1 stock as stored (0.095 wt% adsorbed water) and after 24 h at 70 °C.
+          Cohesion <span class="num">${f0(undried.c)} ± ${f0(undried.se_c)}</span> against <span class="num">${f0(dried.c)} ± ${f0(dried.se_c)} Pa</span>;
+          friction angle <span class="num">${f1(undried.phi)}°</span> against <span class="num">${f1(dried.phi)}°</span>. Both differences sit well inside the error bars.</li>
+        <li>Only 1 of the ${nSources - 2} literature sources measured water content, and this study did not record it, so moisture cannot be tested across studies.</li>
+      </ul></div>
+      <div><h3>Caveats</h3><ul>
+        <li>The shear-box density of the dried set was not reported (1.58 g/cm³ is the cylinder value), so the comparison may not be at equal density.</li>
+        <li>Drying at 70 °C removes less water than the 135 °C vacuum bake of Johnson et al., the one study where vacuum raised strength.</li>
+      </ul></div>`,
+  },
+  {
+    id: "scatter", tab: "Repeatability", evidence: "moderate",
+    title: "Vacuum runs scatter about twice as much, and chamber pressure does not explain it",
+    row: { factor: "Chamber pressure", sub: "start pressure 2.3–6 mbar",
+      c: ["none", "no trend"], phi: ["none", "no trend"], tau: ["none", `ρ = ${signed(D.pressure.rho, 2)}, ${pval(D.pressure.p)} (n = ${D.pressure.n})`] },
+    controls: () => seg("Show", "scatter", "view", [["cv", "Replicate scatter"], ["pressure", "Pressure vs strength"]]),
+    render: renderScatter,
+    notes: () => `
+      <div><h3>What the data show</h3><ul>
+        <li>Replicate runs at the same load vary by a median <span class="num">${range(cvAmb)}</span> in air and
+          <span class="num">${range(cvVac)}</span> under vacuum (coefficient of variation of peak strength).</li>
+        <li>Within the vacuum runs, the start pressure (2.3–6 mbar) has no relationship with how far a run lands above or below its envelope:
+          Spearman <span class="num">ρ = ${signed(D.pressure.rho, 2)}</span>, ${pval(D.pressure.p)}, n = ${D.pressure.n}.</li>
+        <li>The extra scatter more likely comes from preparing and handling samples inside the chamber than from the vacuum level itself.</li>
+      </ul></div>
+      <div><h3>Caveats</h3><ul>
+        <li>Start pressure is recorded for ${D.pressure.n} of ${runs("vacuum").length} vacuum runs, and only at the start; some runs kept pumping down during the test.</li>
+        <li>Operators differ between campaigns, so operator and campaign effects cannot be separated with this data.</li>
+      </ul></div>`,
+  },
+];
+
+// ── renderers ─────────────────────────────────────────────────────────────
+const STUDY_SYMBOL = { "This study, ambient": "circle", "This study, vacuum": "circle", "Dotson et al. (2023)": "triangle-up",
+  "Dotson et al. (2024), vacuum": "triangle-up", "Long-Fox et al. (2021)": "square", "Millwater et al. (2022)": "square",
+  "Long-Fox et al. (2022), oven-dried": "square", "Agarwal et al. (2023)": "diamond", "Yin et al. (2023)": "x" };
+function renderDensity() {
+  const t = T(), s = state.density, isC = s.view === "c";
+  const pool = D.lit.filter((e) => e.simulant === "LHS-1" && e.density && !/as published/.test(e.source) &&
+    (s.high || !(e.span && e.span[0] > 1)) && (!isC || e.c > 0 || !s.log));
+  const studies = [...new Set(pool.map((e) => e.source))];
+  const traces = studies.map((name) => {
+    const g = pool.filter((e) => e.source === name), cond = g[0].cond, ours = name.startsWith("This study");
+    return { type: "scatter", mode: "markers", name: ours ? `This study, ${cond}` : name, x: g.map((e) => e.density), y: g.map((e) => (isC ? e.c : e.phi)),
+      marker: ring(t, condColour(t, cond), ours ? 12 : 10, STUDY_SYMBOL[name] || "circle", !ours),
+      hovertemplate: `<b>${esc(ours ? "This study, " + cond : name)}</b><br>ρ %{x:.2f} g/cm³<br>${isC ? "c %{y:.0f} Pa" : "φ %{y:.1f}°"}<extra></extra>` };
+  });
+  const xs = Array.from({ length: 41 }, (_, i) => 1.3 + i * 0.0155);
+  traces.push({ type: "scatter", mode: "lines", name: isC ? "Pooled fit, undried in air" : "Pooled fit, undried in air", x: xs,
+    y: xs.map((x) => (isC ? DT.c_A * Math.exp(DT.c_b * x) : DT.phi_a + DT.phi_b * x)), line: { color: t.muted, width: 2, dash: "dot" }, hoverinfo: "skip" });
+  draw(traces, layout(t, "Density ρ (g/cm³)", isC ? "Cohesion c (Pa)" : "Friction angle φ (°)",
+    isC && s.log ? { yaxis: Object.assign(layout(t, "", "Cohesion c (Pa)").yaxis, { type: "log" }) } : {}),
+    `Scatter of ${isC ? "cohesion" : "friction angle"} against density for ${studies.length} studies, with a pooled fit.`);
+  $("f-readout").innerHTML = isC ? `<span>Pooled fit <b>c = ${f2(DT.c_A)} e^${f2(DT.c_b)}ρ</b></span><span>Doubles every <b>${f2(DT.c_double)} g/cm³</b></span><span>R² <b>${f2(DT.c_r2)}</b></span>`
+    : `<span>Pooled fit <b>φ = ${f1(DT.phi_a)} + ${f1(DT.phi_b)}ρ</b></span><span>R² <b>${f2(DT.phi_r2)}</b></span>`;
+}
+
+function renderSelfWeight(animate) {
+  const t = T(), s = state.selfweight, key = `${s.cond}_${s.d.toFixed(1)}`, e = E[key];
+  const g = runs(s.cond, s.d), shift = s.on ? e.self_weight : 0, fit = s.on ? e.total : e.applied;
+  const xmax = SMAX + 0.55;
+  const pts = { type: "scatter", mode: "markers", name: "Runs", x: g.map((r) => r.sigma + shift), y: g.map((r) => r.tau),
+    marker: ring(t, condColour(t, s.cond), 10), customdata: g.map((r) => [r.sigma, r.file]),
+    hovertemplate: `σ %{x:.3f} kPa${s.on ? " (applied %{customdata[0]:.3f})" : ""}<br>τ %{y:.3f} kPa<br>%{customdata[1]}<extra></extra>` };
+  const line = { type: "scatter", mode: "lines", name: "Fitted envelope", x: [0, xmax], y: [fit.c, fit.c + fit.tan * xmax], line: { color: t.ink, width: 2 }, hoverinfo: "skip" };
+  const cdot = { type: "scatter", mode: "markers+text", name: "Cohesion intercept", x: [0], y: [fit.c], marker: { size: 11, color: t.ink, symbol: "diamond", line: { color: t.panel, width: 2 } },
+    text: [`c = ${f0(fit.c * 1000)} Pa`], textposition: "bottom right", textfont: { color: t.ink, size: 12.5 }, hoverinfo: "skip", cliponaxis: false };
+  const lay = layout(t, s.on ? "Total normal stress at the shear plane σ + ρgh (kPa)" : "Applied normal stress σ (kPa)", "Peak shear stress τ (kPa)", {
+    xaxis: Object.assign(layout(t, s.on ? "Total normal stress at the shear plane σ + ρgh (kPa)" : "Applied normal stress σ (kPa)", "").xaxis, { range: [-0.05, xmax] }),
+    yaxis: Object.assign(layout(t, "", "Peak shear stress τ (kPa)").yaxis, { range: [Math.min(-0.25, e.total.c - 0.15),
+      Math.max(...g.map((r) => r.tau), e.applied.c + e.applied.tan * xmax, e.total.c + e.total.tan * xmax) * 1.06] }),
+    shapes: s.on ? [{ type: "rect", xref: "x", yref: "paper", x0: 0, x1: e.self_weight, y0: 0, y1: 1, fillcolor: condColour(t, s.cond), opacity: 0.08, line: { width: 0 } }] : [],
+    annotations: s.on ? [{ x: e.self_weight / 2, y: 0.97, xref: "x", yref: "paper", text: `soil above the plane<br>${f2(e.self_weight)} kPa`, showarrow: false, font: { size: 11.5, color: t.muted } }] : [],
+    showlegend: false, transition: { duration: animate && !reduceMotion ? 550 : 0, easing: "cubic-in-out" } });
+  const el = $("plot");
+  if (animate && el && window.Plotly && el.data) {
+    Plotly.react(el, [pts, line, cdot], lay, CFG);
+  } else draw([pts, line, cdot], lay, `Peak shear stress against normal stress for ${g.length} runs at ${s.d} g/cm³, ${s.cond}.`);
+  $("f-readout").innerHTML = `<span>Cohesion <b>${f0(e.applied.c * 1000)} → ${f0(e.total.c * 1000)} Pa</b></span><span>Friction angle <b>${f1(e.applied.phi)}°</b> either way</span><span>Self-weight <b>${f2(e.self_weight)} kPa</b></span>`;
+}
+
+function renderStress() {
+  const t = T();
+  if (state.stress.view === "points") {
+    const groups = ["ambient", "vacuum", "dried"].map((cond) => {
+      const g = D.points.filter((p) => p.cond === cond);
+      return { type: "scatter", mode: "markers", name: { ambient: "Air, undried", vacuum: "Vacuum", dried: "Dried, in air" }[cond],
+        x: g.map((p) => p.sigma), y: g.map((p) => p.tau), customdata: g.map((p) => [p.source, p.density]),
+        marker: Object.assign(ring(t, condColour(t, cond), 8), { opacity: 0.85 }),
+        hovertemplate: "<b>%{customdata[0]}</b><br>ρ %{customdata[1]:.2f} g/cm³<br>σ %{x:.3f} kPa<br>τ %{y:.3f} kPa<extra></extra>" };
+    }).filter((tr) => tr.x.length);
+    const xs = [0.08, 130];
+    groups.push({ type: "scatter", mode: "lines", name: `Power law τ = ${f2(C.A)} σ^${f2(C.b)}`, x: xs, y: xs.map((x) => C.A * Math.pow(x, C.b)), line: { color: t.ink, width: 2 }, hoverinfo: "skip" });
+    groups.push({ type: "scatter", mode: "lines", name: "τ = σ (φ = 45°)", x: xs, y: xs, line: { color: t.faint, width: 1.5, dash: "dot" }, hoverinfo: "skip" });
+    const l = layout(t, "Normal stress σ (kPa)", "Peak shear stress τ (kPa)");
+    l.xaxis.type = "log"; l.yaxis.type = "log";
+    draw(groups, l, `Log–log scatter of ${C.n} published LHS-1 test points with a power-law fit.`);
+    $("f-readout").innerHTML = `<span>Exponent <b>${f2(C.b)} ± ${f2(C.se_b)}</b></span><span>R² <b>${f2(C.r2)}</b></span><span>Points <b>${C.n}</b> from <b>${C.n_sources}</b> sources</span>`;
+  } else {
+    const b = C.bands;
+    draw([{ type: "bar", x: b.map((q) => q.name), y: b.map((q) => q.angle), marker: { color: t.amb, line: { width: 0 } }, width: 0.42,
+      text: b.map((q) => `${f0(q.angle)}°`), textposition: "outside", textfont: { color: t.ink, size: 12.5 }, cliponaxis: false,
+      customdata: b.map((q) => [q.n, q.sources.join(", ")]),
+      hovertemplate: "<b>%{x}</b><br>secant angle %{y:.0f}°<br>%{customdata[0]} tests: %{customdata[1]}<extra></extra>" }],
+      Object.assign(layout(t, "Normal stress band", "Secant friction angle atan(τ/σ) (°)"), { showlegend: false, yaxis: Object.assign(layout(t, "", "Secant friction angle atan(τ/σ) (°)").yaxis, { range: [0, 85] }) }),
+      "Bar chart of median secant friction angle in each stress band.");
+    $("f-readout").innerHTML = b.map((q) => `<span>${esc(q.name)} <b>n = ${q.n}</b></span>`).join("");
+  }
+}
+
+function renderVacuum() {
+  const t = T();
+  if (state.vacuum.view === "studies") {
+    $("f-view").innerHTML = `<div class="cmp-wrap"><table class="cmp"><thead><tr><th>Study</th><th>Pressure</th><th>Sample treatment</th><th>Cohesion</th><th>Friction angle</th><th>Strength</th></tr></thead><tbody>
+      <tr><td>This study, 1.5 g/cm³</td><td class="num">2–6 mbar</td><td>As received, not baked</td><td>${signed(V["1.5"].dc * 1000, 0)} ± ${f0(V["1.5"].se_dc * 1000)} Pa (n.s.)</td><td>${f1(V["1.5"].phi_amb)}° → ${f1(V["1.5"].phi_vac)}° (n.s.)</td><td>${pct(V["1.5"].loads.at(-1).change)} at ${f2(V["1.5"].loads.at(-1).sigma)} kPa</td></tr>
+      <tr><td>This study, 1.7 g/cm³</td><td class="num">2–6 mbar</td><td>As received, not baked</td><td>${signed(V["1.7"].dc * 1000, 0)} ± ${f0(V["1.7"].se_dc * 1000)} Pa (n.s.)</td><td>${f1(V["1.7"].phi_amb)}° → ${f1(V["1.7"].phi_vac)}° (${pval(V["1.7"].p_dtan)})</td><td>${pct(V["1.7"].loads.at(-1).change)} at ${f2(V["1.7"].loads.at(-1).sigma)} kPa</td></tr>
+      <tr><td>Dotson et al. (2024), LHS-1</td><td class="num">0.21–0.23 mbar</td><td>Not baked or purged</td><td>15–20% lower at 1.52, 60–70% lower at 1.79 g/cm³</td><td>44–50% higher (63–82°)</td><td>Not reported</td></tr>
+      <tr><td>Johnson et al. (1973), basalt</td><td class="num">2.7×10⁻⁹–1.1×10⁻⁸ mbar</td><td>Baked 1 month at 135 °C</td><td>Not separated</td><td>Not separated</td><td>+6 to +47% in every paired test</td></tr>
+      </tbody></table></div>`;
+    $("f-readout").innerHTML = `<span>Direction of the vacuum effect on strength: <b>down</b>, <b>mixed</b> and <b>up</b> as pressure falls and treatment gets harsher</span>`;
+    return;
+  }
+  const d = state.vacuum.d, v = V[d.toFixed(1)], off = 0.012;
+  const tr = [];
+  for (const [cond, dx, name] of [["ambient", -off, "Ambient (May/July)"], ["vacuum", off, "Vacuum (Sept)"]]) {
+    const g = runs(cond, d).filter((r) => r.sigma <= 0.63);
+    tr.push({ type: "scatter", mode: "markers", name: name + ", runs", showlegend: false, x: g.map((r) => r.sigma + dx), y: g.map((r) => r.tau),
+      marker: { size: 6, color: condColour(t, cond), opacity: 0.35 }, hovertemplate: `${name}<br>σ %{x:.3f} kPa<br>τ %{y:.3f} kPa<extra></extra>` });
+    tr.push({ type: "scatter", mode: "lines+markers", name, x: v.loads.map((q) => q.sigma + dx), y: v.loads.map((q) => (cond === "ambient" ? q.amb_mean : q.vac_mean)),
+      error_y: { type: "data", array: v.loads.map((q) => (cond === "ambient" ? q.amb_sd : q.vac_sd)), color: condColour(t, cond), thickness: 1.5, width: 5 },
+      line: { color: condColour(t, cond), width: 2 }, marker: ring(t, condColour(t, cond), 10),
+      customdata: v.loads.map((q) => [q.change, q.p]),
+      hovertemplate: `<b>${name}</b><br>σ %{x:.3f} kPa<br>mean τ %{y:.3f} kPa<extra></extra>` });
+  }
+  const ctrl = D.runs.filter((r) => r.condition === "chamber" && r.density === d);
+  if (ctrl.length) tr.push({ type: "scatter", mode: "markers", name: "Chamber, lid off (Sept)", x: ctrl.map((r) => r.sigma), y: ctrl.map((r) => r.tau),
+    marker: { size: 13, symbol: "diamond", color: t.panel, line: { color: t.ink, width: 2 } }, hovertemplate: "Chamber with lid off<br>σ %{x:.3f} kPa<br>τ %{y:.3f} kPa<extra></extra>" });
+  draw(tr, layout(t, "Applied normal stress σ (kPa)", "Peak shear stress τ (kPa)"), `Mean peak shear stress at each load, ambient against vacuum, ${d} g/cm³.`);
+  $("f-readout").innerHTML = v.loads.map((q) => `<span>σ ${f2(q.sigma)} <b>${pct(q.change)}</b> <small>${pval(q.p)}</small></span>`).join("");
+}
+
+function median(a) { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function renderFailure() {
+  const t = T(), s = state.failure, step = D.curve_step;
+  const dens = s.cond === "vacuum" ? [1.5, 1.7] : [1.4, 1.5, 1.7];
+  const tr = [];
+  if (s.d === "all") {
+    for (const d of dens) {
+      const g = runs(s.cond, d), n = Math.max(...g.map((r) => r.curve.length));
+      const xs = [], ys = [];
+      for (let i = 0; i < n; i++) { const v = g.map((r) => r.curve[i]).filter((y) => y != null); if (v.length < Math.ceil(g.length / 2)) break; xs.push(i * step); ys.push(median(v)); }
+      tr.push({ type: "scatter", mode: "lines", name: `${d.toFixed(1)} g/cm³ (median of ${g.length})`, x: xs, y: ys, line: { color: t.d[d], width: 2.5 },
+        hovertemplate: `${d.toFixed(1)} g/cm³<br>%{x:.2f} mm<br>%{y:.2f} of peak<extra></extra>` });
+    }
+  } else {
+    const g = runs(s.cond, s.d);
+    g.forEach((r, i) => tr.push({ type: "scatter", mode: "lines", name: r.file, showlegend: false, x: r.curve.map((_, k) => k * step), y: r.curve,
+      line: { color: t.d[s.d], width: 1.2 }, opacity: 0.75, hovertemplate: `${esc(r.file)}<br>σ ${f2(r.sigma)} kPa<br>%{x:.2f} mm, %{y:.2f} of peak<extra></extra>` }));
+    tr.push({ type: "scatter", mode: "markers", name: "Peak", x: g.map((r) => r.disp_peak), y: g.map(() => 1), marker: ring(t, t.d[s.d], 9),
+      hovertemplate: "peak at %{x:.2f} mm<extra></extra>" });
+  }
+  const l = layout(t, "Horizontal displacement (mm)", "Shear force ÷ peak force");
+  l.yaxis.range = [0, 1.08];
+  draw(tr, l, "Shear force normalised by peak against displacement.");
+  const keys = s.d === "all" ? dens : [s.d];
+  $("f-readout").innerHTML = keys.map((d) => { const e = E[`${s.cond}_${d.toFixed(1)}`];
+    return `<span>${d.toFixed(1)} g/cm³ peak at <b>${f2(e.disp_med)} mm</b>, ${f0(e.peak_at_end * 100)}% at end of travel</span>`; }).join("");
+}
+
+function renderMoisture() {
+  const t = T();
+  const rows = [["As stored, 0.095 wt%", undried, t.amb], ["Oven-dried 70 °C", dried, t.dry]];
+  const mk = (field, se, ax) => rows.map(([name, e, col]) => ({ type: "scatter", mode: "markers", name, x: [e[field]], y: [name], xaxis: ax, yaxis: ax.replace("x", "y"),
+    error_x: { type: "data", array: [e[se] || 0], color: col, thickness: 2, width: 6 }, marker: ring(t, col, 12), showlegend: ax === "x",
+    hovertemplate: `<b>${name}</b><br>${field === "c" ? "c %{x:.0f} Pa" : "φ %{x:.1f}°"} ± ${field === "c" ? f0(e[se]) + " Pa" : f1(e[se] || 0) + "°"}<extra></extra>` }));
+  const base = layout(t, "", "");
+  const lay = Object.assign(base, {
+    grid: { rows: 1, columns: 2, pattern: "independent" }, margin: { l: 150, r: 20, t: 8, b: 50 },
+    xaxis: Object.assign({}, base.xaxis, { title: { text: "Cohesion c (Pa)", font: { size: 13, color: t.ink } }, range: [0, 450], domain: [0, 0.46] }),
+    xaxis2: Object.assign({}, base.xaxis, { title: { text: "Friction angle φ (°)", font: { size: 13, color: t.ink } }, range: [20, 40], domain: [0.54, 1] }),
+    yaxis: Object.assign({}, base.yaxis, { title: { text: "" } }), yaxis2: Object.assign({}, base.yaxis, { title: { text: "" }, showticklabels: false, matches: "y" }) });
+  draw([...mk("c", "se_c", "x"), ...mk("phi", "se_phi", "x2")], lay, "Cohesion and friction angle of undried and oven-dried LHS-1, Long-Fox et al.");
+  $("f-readout").innerHTML = `<span>Δc <b>${signed(dried.c - undried.c, 0)} Pa</b></span><span>Δφ <b>${signed(dried.phi - undried.phi, 1)}°</b></span><span>Error bars: standard error of each fit</span>`;
+}
+
+function renderScatter() {
+  const t = T();
+  if (state.scatter.view === "cv") {
+    const ds = [1.4, 1.5, 1.7];
+    draw(["ambient", "vacuum"].map((cond) => ({ type: "bar", name: cond === "ambient" ? "Ambient" : "Vacuum", x: ds.map((d) => d.toFixed(1) + " g/cm³"),
+      y: ds.map((d) => (E[`${cond}_${d.toFixed(1)}`] ? E[`${cond}_${d.toFixed(1)}`].cv * 100 : null)), marker: { color: condColour(t, cond), line: { color: t.panel, width: 2 } },
+      hovertemplate: `${cond}<br>%{x}<br>median CV %{y:.1f}%<extra></extra>` })),
+      Object.assign(layout(t, "Density", "Median replicate CV of peak strength (%)"), { barmode: "group", bargap: 0.45 }), "Grouped bars of replicate scatter, ambient against vacuum.");
+    $("f-readout").innerHTML = `<span>Ambient <b>${range(cvAmb)}</b></span><span>Vacuum <b>${range(cvVac)}</b></span>`;
+  } else {
+    const pts = D.pressure.points;
+    const tr = [1.5, 1.7].map((d) => { const g = pts.filter((q) => q.density === d);
+      return { type: "scatter", mode: "markers", name: `${d.toFixed(1)} g/cm³`, x: g.map((q) => q.p), y: g.map((q) => q.resid * 1000), marker: ring(t, t.d[d], 11),
+        hovertemplate: `${d.toFixed(1)} g/cm³<br>start %{x:.1f} mbar<br>%{y:+.0f} Pa from its envelope<extra></extra>` }; });
+    const l = layout(t, "Chamber pressure at the start of the run (mbar)", "Strength above (+) or below (−) its envelope (Pa)");
+    l.shapes = [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 0, y1: 0, line: { color: t.faint, width: 1 } }];
+    draw(tr, l, "Scatter of each vacuum run's residual against its start pressure.");
+    $("f-readout").innerHTML = `<span>Spearman <b>ρ = ${signed(D.pressure.rho, 2)}</b></span><span><b>${pval(D.pressure.p)}</b></span><span>n <b>${D.pressure.n}</b></span>`;
+  }
+}
+
+// ── page assembly ─────────────────────────────────────────────────────────
+const ARROW = { up: "▲", down: "▼", none: "–", mixed: "?" };
+const cell = ([dir, text]) => `<div class="eff ${dir}"><i aria-hidden="true">${ARROW[dir]}</i><span>${esc(text)}</span></div>`;
+const EVID = { strong: "Strong evidence", moderate: "Moderate evidence", weak: "Weak evidence" };
+$("matrix").innerHTML = `<thead><tr><th scope="col">Factor</th><th scope="col">Cohesion c</th><th scope="col">Friction angle φ</th><th scope="col">Peak strength τ</th><th scope="col">Evidence</th></tr></thead><tbody>` +
+  FINDINGS.map((f) => `<tr data-finding="${f.id}"><td class="factor"><button type="button" data-finding="${f.id}">${esc(f.row.factor)}</button><small>${esc(f.row.sub)}</small></td>` +
+    `<td>${cell(f.row.c)}</td><td>${cell(f.row.phi)}</td><td>${cell(f.row.tau)}</td><td><span class="ev ${f.evidence}">${f.evidence}</span></td></tr>`).join("") + "</tbody>";
+$("tabs").innerHTML = FINDINGS.map((f) => `<button type="button" class="tab" role="tab" id="tab-${f.id}" data-finding="${f.id}" aria-controls="f-view">${esc(f.tab)}</button>`).join("");
+
+function show(id, animate) {
+  const f = FINDINGS.find((x) => x.id === id) || FINDINGS[0];
+  state.finding = f.id;
+  document.querySelectorAll(".tab").forEach((b) => { const on = b.dataset.finding === f.id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll("#matrix tbody tr").forEach((r) => r.setAttribute("aria-current", r.dataset.finding === f.id));
+  $("f-meta").innerHTML = `<span class="ev ${f.evidence}">${EVID[f.evidence]}</span>`;
+  $("f-title").textContent = f.title;
+  $("f-controls").innerHTML = f.controls();
+  $("f-readout").innerHTML = "";
+  if (!(animate && $("plot"))) $("f-view").innerHTML = "";
+  f.render(animate);
+  $("f-notes").innerHTML = f.notes();
+}
+function select(id, scroll) {
+  show(id); save();
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  if (scroll) document.querySelector(".finding").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+$("foot").innerHTML = `Peak strength is the maximum of each processed force curve (contact-aligned, Savitzky-Golay 51/3) divided by the 60 × 60 mm box area.
+  Literature values are as fitted or reported in plotting/extended_overlay/sources/, where every digitised value and caveat is recorded. Generated ${esc(D.generated)} by plot_findings.py.`;
+
+const hash = (location.hash || "").slice(1);
+show(FINDINGS.some((f) => f.id === hash) ? hash : state.finding);
+new MutationObserver(() => show(state.finding)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => show(state.finding)); } catch (e) {}
+</script>

@@ -1,0 +1,736 @@
+<title>LHS-1 Shear Literature</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --ground: #F3F5F7;
+    --panel: #FFFFFF;
+    --ink: #18202C;
+    --muted: #5A6575;
+    --faint: #8792A2;
+    --rule: #D5DBE2;
+    --grid: #E6EAEE;
+    --focus: #1F4E9C;
+    --hover: #EEF2F6;
+    --amb-bg: #F4EBDC; --amb-ink: #7A5410;
+    --vac-bg: #E3E6F7; --vac-ink: #2E3A8C;
+    --dry-bg: #F7E3DC; --dry-ink: #8A3A1C;
+    --serif: "Source Serif 4", "Times New Roman", Georgia, serif;
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #10141A; --panel: #171C24; --ink: #E3E8EF; --muted: #9AA5B5; --faint: #6F7A8A;
+      --rule: #2B333F; --grid: #232A34; --focus: #82A8F0; --hover: #1E2530;
+      --amb-bg: #3A2F1C; --amb-ink: #E9C98A;
+      --vac-bg: #262B4A; --vac-ink: #B3BCF5;
+      --dry-bg: #402820; --dry-ink: #F1B39A;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #10141A; --panel: #171C24; --ink: #E3E8EF; --muted: #9AA5B5; --faint: #6F7A8A;
+    --rule: #2B333F; --grid: #232A34; --focus: #82A8F0; --hover: #1E2530;
+    --amb-bg: #3A2F1C; --amb-ink: #E9C98A;
+    --vac-bg: #262B4A; --vac-ink: #B3BCF5;
+    --dry-bg: #402820; --dry-ink: #F1B39A;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 14px/1.5 var(--sans); }
+  .wrap { max-width: 1480px; margin: 0 auto; padding-inline: 20px; padding-block: 20px 36px; display: grid; gap: 16px; }
+  header { display: grid; gap: 4px; }
+  h1 { margin: 0; font: 650 26px/1.2 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); max-width: 82ch; }
+
+  .layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1020px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+  .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+  .side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px);
+          display: flex; flex-direction: column; overflow-y: auto; }
+  @media (max-width: 1020px) { .side { position: static; max-height: none; } }
+  .side-head { padding: 14px 14px 10px; display: grid; gap: 12px; border-bottom: 1px solid var(--rule); }
+  details.filters { padding: 0; font-size: 13px; color: var(--ink); display: grid; gap: 12px; }
+  details.filters[open] { padding-bottom: 2px; }
+  details.filters > summary { cursor: pointer; color: var(--muted); width: fit-content; margin-bottom: 10px; }
+  details.filters .group + .group { margin-top: 12px; }
+  .read { font: 500 12px var(--mono); color: var(--ink); text-transform: none; letter-spacing: 0; margin-left: 6px; }
+  .dual { position: relative; height: 24px; margin: 0 7px; }
+  .dual::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 3px; border-radius: 2px; background: var(--rule); }
+  .dual .fill { position: absolute; top: 11px; height: 3px; border-radius: 2px; background: var(--ink); }
+  .dual input[type=range] { position: absolute; inset: 0; width: 100%; height: 24px; margin: 0; background: none;
+                            pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .dual input[type=range]::-webkit-slider-runnable-track { background: transparent; height: 24px; }
+  .dual input[type=range]::-moz-range-track { background: transparent; }
+  .dual input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 16px; height: 16px;
+                            margin-top: 4px; border-radius: 50%; background: var(--ink); border: 2px solid var(--panel); cursor: pointer; }
+  .dual input[type=range]::-moz-range-thumb { pointer-events: auto; width: 13px; height: 13px; border-radius: 50%;
+                            background: var(--ink); border: 2px solid var(--panel); cursor: pointer; }
+  .dual input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .dual input[type=range]:focus-visible::-moz-range-thumb { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .unk { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .match { font-size: 12.5px; color: var(--muted); }
+  .match b { color: var(--ink); font-weight: 600; }
+  .envs label.out { opacity: 0.4; text-decoration: line-through; }
+  .side-list { padding: 6px 6px 10px; }
+
+  .label { font: 600 11.5px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .group { display: grid; gap: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+          border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer;
+          font: 500 12.5px/1.2 var(--sans); user-select: none; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip .n { font: 400 11.5px var(--mono); color: var(--muted); }
+  .chip:has(input:checked) { border-color: var(--ink); }
+  .chip:has(input:not(:checked)) { color: var(--faint); border-style: dashed; }
+  .chip.cat-ambient:has(input:checked) { background: var(--amb-bg); color: var(--amb-ink); border-color: transparent; }
+  .chip.cat-vacuum:has(input:checked)  { background: var(--vac-bg); color: var(--vac-ink); border-color: transparent; }
+  .chip.cat-dried:has(input:checked)   { background: var(--dry-bg); color: var(--dry-ink); border-color: transparent; }
+  .row-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn { font: 500 12.5px/1.2 var(--sans); padding: 6px 10px; border-radius: 4px; border: 1px solid var(--rule);
+         background: var(--panel); color: var(--ink); cursor: pointer; }
+  .btn:hover { background: var(--hover); }
+  .chip:has(input:focus-visible), .btn:focus-visible, .src input:focus-visible, select:focus-visible,
+  .envs input:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .src { border-radius: 5px; padding: 8px 8px 8px 6px; display: grid; gap: 4px; }
+  .src:hover { background: var(--hover); }
+  .src.off { opacity: 0.55; }
+  .src.filtered { opacity: 0.35; }
+  .src-top { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .src-top input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+  .sym { width: 18px; height: 18px; display: block; }
+  .src-name { font-weight: 500; line-height: 1.3; min-width: 0; }
+  .only { font: 500 11px var(--sans); color: var(--muted); background: none; border: 0; cursor: pointer; padding: 2px 4px; border-radius: 3px; }
+  .only:hover { color: var(--ink); background: var(--rule); }
+  .src-env { padding-left: 52px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .src-env b { color: var(--ink); font-weight: 500; }
+  .src-meta { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center; padding-left: 52px; font-size: 12px; color: var(--muted); }
+  .badge { font: 600 10.5px/1.6 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; padding: 0 7px; border-radius: 3px; }
+  .badge.ambient { background: var(--amb-bg); color: var(--amb-ink); }
+  .badge.vacuum { background: var(--vac-bg); color: var(--vac-ink); }
+  .badge.dried { background: var(--dry-bg); color: var(--dry-ink); }
+  .envs { display: flex; flex-wrap: wrap; gap: 4px 10px; padding-left: 52px; font: 12px var(--mono); }
+  .envs label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+  details { padding-left: 52px; font-size: 12px; color: var(--muted); }
+  details summary { cursor: pointer; color: var(--muted); width: fit-content; }
+  details p { margin: 4px 0 0; max-width: 60ch; }
+  details b { color: var(--ink); font-weight: 500; }
+
+  /* one plot per row: at half width the axes and legends get too small to read */
+  .plots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .plot-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; padding: 12px 14px 0; }
+  .plot-head h2 { margin: 0; font: 600 15px/1.3 var(--serif); }
+  .plot-head .ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+  .plot-head select { font: 12.5px var(--sans); padding: 3px 6px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--ink); }
+  .plot-head label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+  .plot { width: 100%; height: 600px; }
+  @media (max-width: 600px) { .plot { height: 420px; } }
+  .under { padding: 0 14px 12px; display: grid; gap: 6px; font-size: 12.5px; color: var(--muted); }
+  .under:empty { display: none; }
+  .eqs { display: grid; gap: 3px; }
+  .eq { display: flex; gap: 8px; align-items: baseline; }
+  .eq .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; transform: translateY(1px); }
+  .eq i { font-family: var(--serif); color: var(--ink); }
+  .note { color: var(--muted); }
+  .note b { color: var(--ink); font-weight: 500; }
+
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th:nth-child(-n+5), td:nth-child(-n+5) { text-align: left; }
+  td:nth-child(5) { white-space: normal; min-width: 14ch; max-width: 26ch; }
+  /* no uppercase here: it turns ρ, σ and φ into P, Σ and Φ */
+  th { font: 600 12px/1.3 var(--sans); color: var(--muted); cursor: pointer; user-select: none; }
+  th[aria-sort="ascending"]::after { content: " \25B2"; }
+  th[aria-sort="descending"]::after { content: " \25BC"; }
+  td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  td:first-child, td:nth-child(2), td:nth-child(3), td:nth-child(5) { font-family: var(--sans); }
+  footer { color: var(--muted); font-size: 12px; max-width: 100ch; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>LHS-1 shear strength literature</h1>
+    <p class="lede">Direct shear results for LHS-1 from this study and the literature, plus one basalt
+      simulant for context. Turn sources, test conditions and individual densities on and off, or narrow
+      everything by pressure, moisture, normal stress and density with the range filters; all four
+      plots and the table follow the selection. Line style marks the test condition:
+      solid = ambient, dashed = vacuum, dotted = dried at atmospheric pressure.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="panel side" aria-label="Data selection">
+      <div class="side-head">
+        <div class="group">
+          <span class="label">Test condition</span>
+          <div class="chips" id="cats"></div>
+        </div>
+        <div class="group">
+          <span class="label">Simulant</span>
+          <div class="chips" id="sims"></div>
+        </div>
+        <div class="group">
+          <span class="label">Data</span>
+          <div class="chips" id="kinds"></div>
+        </div>
+        <details class="filters" id="filters" open>
+          <summary class="label">Range filters</summary>
+          <div class="group">
+            <span class="label">Pressure</span>
+            <div class="chips" id="press"></div>
+          </div>
+          <div class="group">
+            <span class="label">Moisture</span>
+            <div class="chips" id="moist"></div>
+          </div>
+          <div class="group">
+            <span class="label">Normal stress tested</span>
+            <div class="chips" id="stress"></div>
+          </div>
+          <div class="group">
+            <span class="label">Density<span class="read" id="rho-read"></span></span>
+            <div class="dual">
+              <div class="fill" id="rho-fill"></div>
+              <input type="range" id="rho-lo" step="0.01" aria-label="Minimum density (g/cm³)">
+              <input type="range" id="rho-hi" step="0.01" aria-label="Maximum density (g/cm³)">
+            </div>
+            <label class="unk" for="rho-unk"><input type="checkbox" id="rho-unk"> Include sources that report no density</label>
+          </div>
+        </details>
+        <div class="match" id="match" aria-live="polite"></div>
+        <div class="row-btns">
+          <button type="button" class="btn" id="clearf">Clear filters</button>
+          <button type="button" class="btn" id="all">Select all</button>
+          <button type="button" class="btn" id="none">Clear all</button>
+          <button type="button" class="btn" id="reset">Reset view</button>
+        </div>
+      </div>
+      <div class="side-list" id="list"></div>
+    </aside>
+
+    <main style="display:grid; gap:16px; min-width:0">
+      <div class="plots">
+        <section class="panel" aria-labelledby="h-env">
+          <div class="plot-head">
+            <h2 id="h-env">Failure envelopes</h2>
+            <div class="ctl">
+              <label for="window">Stress window
+                <select id="window">
+                  <option value="own">This study's range</option>
+                  <option value="all">Fit all selected</option>
+                </select>
+              </label>
+              <label for="colourby">Colour
+                <select id="colourby">
+                  <option value="source">by source</option>
+                  <option value="density">by density</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="plot" id="p-env"></div>
+          <div class="under" id="u-env"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-log">
+          <div class="plot-head">
+            <h2 id="h-log">Failure envelopes, log–log (every stress range)</h2>
+            <div class="ctl"><span>Dotted grey: τ = σₙ</span></div>
+          </div>
+          <div class="plot" id="p-log"></div>
+          <div class="under" id="u-log"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-coh">
+          <div class="plot-head">
+            <h2 id="h-coh">Cohesion vs density</h2>
+            <div class="ctl">
+              <label for="cohlog"><input type="checkbox" id="cohlog"> Log scale</label>
+              <label for="cohhigh"><input type="checkbox" id="cohhigh"> Include high-stress tests</label>
+            </div>
+          </div>
+          <div class="plot" id="p-coh"></div>
+          <div class="under" id="u-coh"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-phi">
+          <div class="plot-head">
+            <h2 id="h-phi">Internal friction angle vs density</h2>
+            <div class="ctl"><label for="phifit"><input type="checkbox" id="phifit" checked> Show fits</label></div>
+          </div>
+          <div class="plot" id="p-phi"></div>
+          <div class="under" id="u-phi"></div>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="h-tbl">
+        <div class="plot-head"><h2 id="h-tbl">Selected envelopes</h2><div class="ctl"><span id="tbl-count"></span></div></div>
+        <div class="tbl-wrap" style="padding: 4px 4px 10px"><table id="tbl"></table></div>
+      </section>
+      <footer id="foot"></footer>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script>
+const DATA = __DATA__;
+const $ = (id) => document.getElementById(id);
+
+// ── fixed encodings ────────────────────────────────────────────────────────
+const CAT = {
+  ambient: { name: "Ambient", long: "Ambient atmosphere", dash: "solid" },
+  vacuum:  { name: "Vacuum", long: "Vacuum", dash: "dash" },
+  dried:   { name: "Dried", long: "Dried, atmospheric pressure", dash: "dot" },
+};
+// mid-tone colours that read on both light and dark grounds
+const FIXED = { ambient: "#2F6FDB", vacuum: "#D8483F", dotson: "#8C96A8" };
+const PALETTE = ["#2E9E6A", "#9B5DE5", "#D99A1E", "#1FA3B0", "#C4663A", "#E0559A",
+                 "#6BA4E8", "#A3A31C", "#EE8A3C", "#7C68C6"];
+const SYM = { "o": "circle", "s": "square", "^": "triangle-up", "D": "diamond", "v": "triangle-down",
+              "P": "cross", "X": "x", "h": "hexagon", "<": "triangle-left", ">": "triangle-right",
+              "*": "star", "p": "pentagon", "d": "diamond-tall" };
+const VIRIDIS = ["#440154", "#482777", "#3F4A8A", "#31678E", "#26838F", "#1F9D8A", "#6CCE5A", "#B6DE2B"];
+
+let pi = 0;
+for (const s of DATA.sources) {
+  s.colour = FIXED[s.key] || PALETTE[pi++ % PALETTE.length];
+  s.symbol = SYM[s.marker] || "circle";
+  s.envelopes.forEach((e, i) => { e.id = s.key + ":" + i; e.src = s; });
+}
+
+// ── state (remembered per viewer) ─────────────────────────────────────────
+// range filters: pressure band per source (standard vacuum ranges, by the
+// highest pressure the source reports), moisture state per source, normal
+// stress band and density per envelope
+const PBAND = { atm: "Atmospheric", low: "Low vacuum, 1–1000 mbar", medium: "Medium vacuum, 10⁻³–1 mbar",
+                high: "High vacuum, 10⁻⁷–10⁻³ mbar", uhv: "Ultra-high vacuum, below 10⁻⁷ mbar" };
+function pBand(s) {
+  if (!Number.isFinite(s.p_lo) || s.p_atm) return "atm";
+  const p = s.p_hi;
+  return p >= 1 ? "low" : p >= 1e-3 ? "medium" : p >= 1e-7 ? "high" : "uhv";
+}
+const MSTATE = { measured: "Water content measured", dried: "Dried or baked", unknown: "Not reported" };
+const SBAND = { low: ["≤ 1 kPa", 0, 1], mid: ["1–10 kPa", 1, 10], high: ["> 10 kPa", 10, Infinity] };
+function envStress(e) {
+  if (e.pts.length) { const x = e.pts.map((p) => p[0]); return [Math.min(...x), Math.max(...x)]; }
+  return [e.sig_lo, e.sig_hi];
+}
+const RHO_ALL = (() => {
+  const d = DATA.sources.flatMap((s) => s.envelopes.map((e) => e.dens)).filter(Number.isFinite);
+  return [Math.floor(Math.min(...d) * 100) / 100, Math.ceil(Math.max(...d) * 100) / 100];
+})();
+
+const DEFAULT = () => ({
+  src: Object.fromEntries(DATA.sources.map((s) => [s.key, true])),
+  env: {}, cats: { ambient: true, vacuum: true, dried: true },
+  sims: Object.fromEntries([...new Set(DATA.sources.map((s) => simGroup(s)))].map((k) => [k, true])),
+  kinds: { tests: true, parameters: true },
+  press: Object.fromEntries(Object.keys(PBAND).map((k) => [k, true])),
+  moist: Object.fromEntries(Object.keys(MSTATE).map((k) => [k, true])),
+  stress: Object.fromEntries(Object.keys(SBAND).map((k) => [k, true])),
+  rho: null, rhoUnk: true,
+  window: "own", colourby: "source", cohlog: false, cohhigh: false, phifit: true,
+  sort: { col: -1, dir: 1 },
+});
+function simGroup(s) { return /^LHS-1$/i.test(s.simulant) ? "LHS-1" : "Other simulants"; }
+let state = DEFAULT();
+try {
+  const saved = JSON.parse(localStorage.getItem("lhs1-literature") || "null");
+  if (saved) state = Object.assign(DEFAULT(), saved);
+} catch (e) {}
+function save() { try { localStorage.setItem("lhs1-literature", JSON.stringify(state)); } catch (e) {} }
+
+const passes = (s) => state.cats[s.category] && state.sims[simGroup(s)] && state.kinds[s.kind]
+  && state.press[pBand(s)] && state.moist[s.moisture_state || "unknown"];
+const rhoRange = () => state.rho || RHO_ALL;
+function rhoOk(e) {
+  if (!Number.isFinite(e.dens)) return state.rhoUnk;
+  const [a, b] = rhoRange();
+  return e.dens >= a - 1e-9 && e.dens <= b + 1e-9;
+}
+function stressOk(e) {
+  const [lo, hi] = envStress(e);
+  if (!Number.isFinite(lo)) return true;          // reported c, phi with no stated range
+  return Object.entries(SBAND).some(([k, [, a, b]]) => state.stress[k] && lo <= b && hi >= a);
+}
+const envPass = (e) => rhoOk(e) && stressOk(e);
+const shown = (s) => state.src[s.key] && passes(s);
+const envOn = (e) => state.env[e.id] !== false;
+const liveEnvs = () => DATA.sources.filter(shown).flatMap((s) => s.envelopes.filter((e) => envOn(e) && envPass(e)));
+
+// ── theme ─────────────────────────────────────────────────────────────────
+function tok() {
+  const cs = getComputedStyle(document.documentElement);
+  const t = (n) => cs.getPropertyValue(n).trim();
+  return { panel: t("--panel"), ink: t("--ink"), muted: t("--muted"), grid: t("--grid"), rule: t("--rule"), faint: t("--faint") };
+}
+const FONT = "IBM Plex Sans, Segoe UI, system-ui, sans-serif";
+function densColour(d, lo, hi) {
+  if (!Number.isFinite(d)) return "#9A9A9A";
+  const f = hi > lo ? Math.min(1, Math.max(0, (d - lo) / (hi - lo))) : 0.5;
+  return VIRIDIS[Math.round(f * (VIRIDIS.length - 1))];
+}
+function markerFor(s, colour, size) {
+  const vac = s.category === "vacuum";
+  return { symbol: s.symbol + (vac ? "-open" : ""), size, color: colour,
+           line: { color: vac ? colour : "rgba(0,0,0,0.55)", width: vac ? 1.8 : 0.7 } };
+}
+const fmt = (v, d) => (Number.isFinite(v) ? v.toFixed(d) : "n/a");
+// test pressure: "Atmospheric", or mbar with powers of ten written out for UHV
+const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+function mbar(v) {
+  if (v >= 0.01) return String(+v.toPrecision(2));
+  const e = Math.floor(Math.log10(v));
+  return `${+(v / 10 ** e).toPrecision(2)}×10${String(e).replace(/./g, (c) => SUP[c])}`;
+}
+function pressureText(s) {
+  if (!Number.isFinite(s.p_lo)) return "not stated";
+  if (s.p_atm) return "Atmospheric";
+  return (s.p_lo === s.p_hi ? mbar(s.p_lo) : `${mbar(s.p_lo)}–${mbar(s.p_hi)}`) + " mbar";
+}
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ── sidebar ───────────────────────────────────────────────────────────────
+function chip(group, key, text, n, cls) {
+  const id = "f-" + group + "-" + key.replace(/\W/g, "");
+  return `<label class="chip ${cls || ""}" for="${id}"><input type="checkbox" id="${id}" data-g="${group}" data-k="${esc(key)}" ${state[group][key] ? "checked" : ""}>${esc(text)} <span class="n">${n}</span></label>`;
+}
+function symbolSvg(s) {
+  const c = s.colour, vac = s.category === "vacuum", fill = vac ? "none" : c, sw = vac ? 1.8 : 0.8;
+  const stroke = vac ? c : "rgba(0,0,0,0.55)";
+  const shapes = {
+    "circle": `<circle cx="9" cy="9" r="5.5"/>`, "square": `<rect x="4" y="4" width="10" height="10"/>`,
+    "triangle-up": `<path d="M9 3.5 15 14H3z"/>`, "triangle-down": `<path d="M9 14.5 15 4H3z"/>`,
+    "triangle-left": `<path d="M3.5 9 14 3v12z"/>`, "triangle-right": `<path d="M14.5 9 4 3v12z"/>`,
+    "diamond": `<path d="M9 3 15 9 9 15 3 9z"/>`, "diamond-tall": `<path d="M9 2.5 13.5 9 9 15.5 4.5 9z"/>`,
+    "cross": `<path d="M7 3h4v4h4v4h-4v4H7v-4H3V7h4z"/>`, "x": `<path d="M4 6l2-2 3 3 3-3 2 2-3 3 3 3-2 2-3-3-3 3-2-2 3-3z"/>`,
+    "hexagon": `<path d="M9 3l5.2 3v6L9 15l-5.2-3V6z"/>`, "pentagon": `<path d="M9 3l6 4.4-2.3 7H5.3L3 7.4z"/>`,
+    "star": `<path d="M9 2.5l1.9 4.2 4.6.4-3.5 3 1.1 4.5L9 12.3l-4.1 2.3L6 10.1l-3.5-3 4.6-.4z"/>`,
+  };
+  const line = `<line x1="0" y1="17" x2="18" y2="17" stroke="${c}" stroke-width="1.6" stroke-dasharray="${{ solid: "none", dash: "4 2", dot: "1.2 2" }[CAT[s.category].dash]}"/>`;
+  return `<svg class="sym" viewBox="0 0 18 18" aria-hidden="true"><g fill="${fill}" stroke="${stroke}" stroke-width="${sw}">${shapes[s.symbol] || shapes.circle}</g>${line}</svg>`;
+}
+function buildSidebar() {
+  const count = (fn) => DATA.sources.filter(fn).length;
+  $("cats").innerHTML = Object.keys(CAT).filter((k) => count((s) => s.category === k))
+    .map((k) => chip("cats", k, CAT[k].long, count((s) => s.category === k), "cat-" + k)).join("");
+  $("sims").innerHTML = Object.keys(state.sims).map((k) => chip("sims", k, k, count((s) => simGroup(s) === k))).join("");
+  $("kinds").innerHTML = [["tests", "Test points"], ["parameters", "Reported c, φ only"]]
+    .filter(([k]) => count((s) => s.kind === k)).map(([k, t]) => chip("kinds", k, t, count((s) => s.kind === k))).join("");
+  const allEnvs = DATA.sources.flatMap((s) => s.envelopes);
+  $("press").innerHTML = Object.keys(PBAND).filter((k) => count((s) => pBand(s) === k))
+    .map((k) => chip("press", k, PBAND[k], count((s) => pBand(s) === k))).join("");
+  $("moist").innerHTML = Object.keys(MSTATE).filter((k) => count((s) => (s.moisture_state || "unknown") === k))
+    .map((k) => chip("moist", k, MSTATE[k], count((s) => (s.moisture_state || "unknown") === k))).join("");
+  const inBand = (e, k) => { const [lo, hi] = envStress(e), [, a, b] = SBAND[k]; return Number.isFinite(lo) && lo <= b && hi >= a; };
+  $("stress").innerHTML = Object.keys(SBAND).filter((k) => allEnvs.some((e) => inBand(e, k)))
+    .map((k) => chip("stress", k, SBAND[k][0], allEnvs.filter((e) => inBand(e, k)).length)).join("");
+  $("list").innerHTML = DATA.sources.map((s) => {
+    const dens = s.envelopes.filter((e) => Number.isFinite(e.dens));
+    const envs = s.envelopes.length > 1 ? `<div class="envs">${s.envelopes.map((e) =>
+      `<label data-envlabel="${esc(e.id)}" for="e-${esc(e.id).replace(/\W/g, "_")}"><input type="checkbox" id="e-${esc(e.id).replace(/\W/g, "_")}" data-env="${esc(e.id)}" ${envOn(e) ? "checked" : ""}>ρ ${fmt(e.dens, 2)}</label>`).join("")}</div>` : "";
+    const rho = !dens.length ? "density not reported"
+      : dens.length === 1 ? `ρ ${fmt(dens[0].dens, 2)} g/cm³` : `ρ ${fmt(Math.min(...dens.map((e) => e.dens)), 2)}–${fmt(Math.max(...dens.map((e) => e.dens)), 2)} g/cm³`;
+    const stress = Number.isFinite(s.stress_lo) ? ` · σₙ ${s.stress_lo < 1 ? fmt(s.stress_lo, 2) : fmt(s.stress_lo, 0)}–${s.stress_hi < 1 ? fmt(s.stress_hi, 2) : fmt(s.stress_hi, 0)} kPa` : "";
+    const pressure = pressureText(s) + (s.pressure_note ? ` (${s.pressure_note})` : "");
+    const moisture = [s.moisture, s.moisture_note].filter(Boolean).join(". ");
+    const info = [["Condition", s.condition_detail], ["Pressure", pressure], ["Moisture", moisture], ["Simulant", s.simulant], ["Data", s.kind === "parameters" ? "reported c and φ (no test points)" : `${s.n_tests} tests`],
+                  ["Density", s.density_note], ["Source", s.origin], ["Notes", s.notes]]
+      .filter(([, v]) => v).map(([k, v]) => `<p><b>${k}:</b> ${esc(v)}</p>`).join("");
+    return `<div class="src" data-key="${esc(s.key)}">
+      <div class="src-top">
+        <input type="checkbox" id="s-${esc(s.key)}" data-src="${esc(s.key)}" ${state.src[s.key] ? "checked" : ""}>
+        ${symbolSvg(s)}
+        <label class="src-name" for="s-${esc(s.key)}">${esc(s.label)}</label>
+        <button type="button" class="only" data-only="${esc(s.key)}" title="Show only this source">only</button>
+      </div>
+      <div class="src-meta"><span class="badge ${s.category}">${CAT[s.category].name}</span><span>${rho}${stress}</span></div>
+      <div class="src-env"><b>Pressure</b> ${esc(pressureText(s))} · <b>Moisture</b> ${esc(s.moisture || "not stated")}</div>
+      ${envs}
+      <details><summary>Details</summary>${info}</details>
+    </div>`;
+  }).join("");
+  syncSidebar();
+}
+function syncSidebar() {
+  document.querySelectorAll(".src").forEach((el) => {
+    const s = DATA.sources.find((x) => x.key === el.dataset.key);
+    el.classList.toggle("off", !state.src[s.key]);
+    const hidden = state.src[s.key] && (!passes(s) || !s.envelopes.some(envPass));
+    el.classList.toggle("filtered", hidden);
+    el.title = hidden ? "Hidden by a filter above" : "";
+  });
+  document.querySelectorAll("[data-envlabel]").forEach((el) => {
+    const e = DATA.sources.flatMap((s) => s.envelopes).find((x) => x.id === el.dataset.envlabel);
+    el.classList.toggle("out", !envPass(e));
+  });
+  const total = DATA.sources.reduce((n, s) => n + s.envelopes.length, 0), live = liveEnvs();
+  $("match").innerHTML = `<b>${live.length}</b> of ${total} envelopes from <b>${new Set(live.map((e) => e.src.key)).size}</b> of ${DATA.sources.length} sources match`;
+}
+
+document.addEventListener("change", (ev) => {
+  const t = ev.target;
+  if (t.dataset.g) state[t.dataset.g][t.dataset.k] = t.checked;
+  else if (t.dataset.src) state.src[t.dataset.src] = t.checked;
+  else if (t.dataset.env) state.env[t.dataset.env] = t.checked;
+  else if (["window", "colourby"].includes(t.id)) state[t.id] = t.value;
+  else if (["cohlog", "cohhigh", "phifit"].includes(t.id)) state[t.id] = t.checked;
+  else if (t.id === "rho-unk") state.rhoUnk = t.checked;
+  else if (t.id === "rho-lo" || t.id === "rho-hi") {}  // state already set on input
+  else return;
+  save(); syncSidebar(); render();
+});
+// density slider: live while dragging, the handles cannot cross
+document.addEventListener("input", (ev) => {
+  const t = ev.target;
+  if (t.id !== "rho-lo" && t.id !== "rho-hi") return;
+  let lo = +$("rho-lo").value, hi = +$("rho-hi").value;
+  if (lo > hi) { if (t.id === "rho-lo") lo = hi; else hi = lo; }
+  state.rho = lo <= RHO_ALL[0] && hi >= RHO_ALL[1] ? null : [lo, hi];
+  syncRho(); syncSidebar(); render();
+});
+function clearFilters() {
+  const d = DEFAULT();
+  for (const g of ["press", "moist", "stress"]) state[g] = d[g];
+  state.rho = null; state.rhoUnk = true;
+}
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("button");
+  if (!t) return;
+  if (t.dataset.only) { for (const k in state.src) state.src[k] = k === t.dataset.only; }
+  else if (t.id === "all") { for (const k in state.src) state.src[k] = true; for (const g of ["cats", "sims", "kinds"]) for (const k in state[g]) state[g][k] = true; state.env = {}; clearFilters(); }
+  else if (t.id === "clearf") { clearFilters(); }
+  else if (t.id === "none") { for (const k in state.src) state.src[k] = false; }
+  else if (t.id === "reset") { state = DEFAULT(); }
+  else if (t.dataset.sort !== undefined) {
+    const c = +t.dataset.sort; state.sort = { col: c, dir: state.sort.col === c ? -state.sort.dir : 1 };
+  } else return;
+  save(); buildSidebar(); syncControls(); render();
+});
+function syncRho() {
+  const [a, b] = RHO_ALL, [lo, hi] = rhoRange();
+  for (const id of ["rho-lo", "rho-hi"]) { $(id).min = a; $(id).max = b; }
+  $("rho-lo").value = lo; $("rho-hi").value = hi;
+  $("rho-read").textContent = `${lo.toFixed(2)}–${hi.toFixed(2)} g/cm³`;
+  const pct = (v) => (b > a ? (v - a) / (b - a) * 100 : 0);
+  $("rho-fill").style.left = pct(lo) + "%"; $("rho-fill").style.right = (100 - pct(hi)) + "%";
+  $("rho-unk").checked = state.rhoUnk;
+}
+function syncControls() {
+  syncRho();
+  $("window").value = state.window; $("colourby").value = state.colourby;
+  $("cohlog").checked = state.cohlog; $("cohhigh").checked = state.cohhigh; $("phifit").checked = state.phifit;
+}
+
+// ── plotting helpers ──────────────────────────────────────────────────────
+function baseLayout(T, xTitle, yTitle, extra) {
+  const ax = (title) => ({ title: { text: title, font: { size: 13, color: T.ink }, standoff: 8 },
+    gridcolor: T.grid, zeroline: false, linecolor: T.ink, linewidth: 1, mirror: true, showline: true,
+    ticks: "outside", tickcolor: T.muted, tickfont: { size: 11.5, color: T.ink }, automargin: true });
+  return Object.assign({
+    paper_bgcolor: T.panel, plot_bgcolor: T.panel, font: { family: FONT, color: T.ink, size: 12 },
+    margin: { l: 62, r: 14, t: 10, b: 54 }, hovermode: "closest",
+    xaxis: ax(xTitle), yaxis: ax(yTitle),
+    legend: { orientation: "h", x: 0, y: -0.2, yanchor: "top", font: { size: 11.5 }, itemclick: false, itemdoubleclick: false, tracegroupgap: 2 },
+    hoverlabel: { font: { family: FONT } },
+  }, extra || {});
+}
+const CFG = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"],
+              toImageButtonOptions: { format: "png", scale: 3 } };
+function legendStub(s, T) {
+  return { type: "scatter", mode: s.kind === "parameters" ? "lines" : "lines+markers", x: [null], y: [null], name: s.label,
+           legendgroup: s.key, showlegend: true, hoverinfo: "skip",
+           line: { color: state.colourby === "density" ? T.muted : s.colour, dash: CAT[s.category].dash, width: 2 },
+           marker: markerFor(s, state.colourby === "density" ? T.muted : s.colour, 8) };
+}
+function envColour(e, lo, hi) { return state.colourby === "density" ? densColour(e.dens, lo, hi) : e.src.colour; }
+function densRange(envs) {
+  const d = envs.map((e) => e.dens).filter(Number.isFinite);
+  return d.length ? [Math.min(...d), Math.max(...d)] : [1.3, 1.9];
+}
+const hoverEnv = (e) => `<b>${esc(e.src.label)}</b><br>${CAT[e.src.category].long}<br>ρ ${fmt(e.dens, 2)} g/cm³<br>c ${fmt(e.c * 1000, 0)} Pa, φ ${fmt(e.phi, 1)}°`;
+
+function envelopeTraces(envs, log, T) {
+  const traces = [], [lo, hi] = densRange(envs), seen = new Set();
+  for (const e of envs) {
+    const s = e.src, col = envColour(e, lo, hi);
+    if (!seen.has(s.key)) { traces.push(legendStub(s, T)); seen.add(s.key); }
+    if (!Number.isFinite(e.c) || !Number.isFinite(e.phi)) continue;
+    const tanp = Math.tan(e.phi * Math.PI / 180);
+    let x0, x1;
+    if (e.pts.length) { x0 = log ? Math.min(...e.pts.map((p) => p[0]).filter((v) => v > 0)) * 0.9 : 0; x1 = Math.max(...e.pts.map((p) => p[0])) * (log ? 1.1 : 1.04); }
+    else if (Number.isFinite(e.sig_lo)) { x0 = e.sig_lo; x1 = e.sig_hi; }
+    else continue;
+    const n = 50, xs = [], ys = [];
+    for (let i = 0; i < n; i++) {
+      const x = log ? x0 * Math.pow(x1 / x0, i / (n - 1)) : x0 + (x1 - x0) * i / (n - 1);
+      const y = e.c + x * tanp;
+      if (!log || y > 0) { xs.push(x); ys.push(y); }
+    }
+    traces.push({ type: "scatter", mode: "lines", x: xs, y: ys, legendgroup: s.key, showlegend: false,
+      line: { color: col, dash: CAT[s.category].dash, width: s.kind === "parameters" ? 2.2 : 1.8 },
+      hovertemplate: hoverEnv(e) + "<extra></extra>" });
+    if (e.pts.length) {
+      const pts = log ? e.pts.filter((p) => p[0] > 0 && p[1] > 0) : e.pts;
+      traces.push({ type: "scatter", mode: "markers", x: pts.map((p) => p[0]), y: pts.map((p) => p[1]),
+        legendgroup: s.key, showlegend: false, marker: markerFor(s, col, 7), opacity: 0.9,
+        hovertemplate: `<b>${esc(s.label)}</b><br>${CAT[s.category].long}<br>ρ ${fmt(e.dens, 2)} g/cm³<br>σₙ %{x:.3f} kPa<br>τ %{y:.3f} kPa<extra></extra>` });
+    }
+  }
+  return traces;
+}
+function colourNote(envs) {
+  if (state.colourby !== "density") return "";
+  const [lo, hi] = densRange(envs);
+  const stops = VIRIDIS.map((c, i) => `<span style="display:inline-block;width:18px;height:10px;background:${c}"></span>`).join("");
+  return `<div class="note">Colour = density: ${fmt(lo, 2)} ${stops} ${fmt(hi, 2)} g/cm³; grey = not reported.</div>`;
+}
+
+// ── plot 1: envelopes, linear ─────────────────────────────────────────────
+function plotEnv(T) {
+  let envs = liveEnvs();
+  const out = [];
+  if (state.window === "own") {
+    const keep = [];
+    for (const e of envs) {
+      const lo = e.pts.length ? Math.min(...e.pts.map((p) => p[0])) : e.sig_lo;
+      if (!Number.isFinite(lo)) continue;
+      (lo > DATA.own_limit ? out : keep).push(e);
+    }
+    envs = keep;
+  }
+  const layout = baseLayout(T, "Normal stress σₙ (kPa)", "Peak shear stress τ (kPa)");
+  if (state.window === "own") {
+    layout.xaxis.range = [0, DATA.own_limit];
+    const ys = envs.flatMap((e) => e.pts.filter((p) => p[0] <= DATA.own_limit).map((p) => p[1])
+      .concat(Number.isFinite(e.c) ? [e.c + Math.min(DATA.own_limit, e.pts.length ? Math.max(...e.pts.map((p) => p[0])) * 1.04 : e.sig_hi) * Math.tan(e.phi * Math.PI / 180)] : []));
+    layout.yaxis.range = [0, (ys.length ? Math.max(...ys) : 1) * 1.06];
+  } else {
+    layout.xaxis.rangemode = "tozero"; layout.yaxis.rangemode = "tozero";
+  }
+  Plotly.react($("p-env"), envelopeTraces(envs, false, T), layout, CFG);
+  const srcOut = [...new Set(out.map((e) => e.src))];
+  $("u-env").innerHTML = colourNote(envs) + (srcOut.length ? `<div class="note"><b>Outside this window</b> (tested above ${fmt(DATA.own_limit, 2)} kPa; see the log–log plot or choose “Fit all selected”): ${srcOut.map((s) => esc(s.label)).join("; ")}</div>` : "");
+}
+
+// ── plot 2: envelopes, log-log ────────────────────────────────────────────
+function plotLog(T) {
+  const envs = liveEnvs();
+  const traces = envelopeTraces(envs, true, T);
+  const vals = traces.flatMap((t) => (t.x || []).concat(t.y || [])).filter((v) => v > 0);
+  const lo = vals.length ? Math.pow(10, Math.floor(Math.log10(Math.min(...vals)))) : 0.01;
+  const hi = vals.length ? Math.pow(10, Math.ceil(Math.log10(Math.max(...vals)))) : 100;
+  traces.unshift({ type: "scatter", mode: "lines", x: [lo, hi], y: [lo, hi], showlegend: false, hoverinfo: "skip",
+                   line: { color: T.faint, dash: "dot", width: 1 } });
+  const layout = baseLayout(T, "Normal stress σₙ (kPa)", "Peak shear stress τ (kPa)");
+  Object.assign(layout.xaxis, { type: "log", range: [Math.log10(lo), Math.log10(hi)], dtick: 1, minor: { showgrid: true, gridcolor: T.grid } });
+  Object.assign(layout.yaxis, { type: "log", range: [Math.log10(lo), Math.log10(hi)], dtick: 1, minor: { showgrid: true, gridcolor: T.grid } });
+  Plotly.react($("p-log"), traces, layout, CFG);
+  const neg = envs.filter((e) => e.c < 0);
+  $("u-log").innerHTML = colourNote(envs) + (neg.length ? `<div class="note">Envelopes with a negative fitted intercept curve down at their low-stress end on log axes: ${[...new Set(neg.map((e) => esc(e.src.label)))].join("; ")}.</div>` : "");
+}
+
+// ── plots 3 and 4: parameters vs density ──────────────────────────────────
+function paramPlot(which, T) {
+  const coh = which === "coh";
+  const traces = [], eqs = [], notes = new Map(), fitOn = coh || state.phifit;
+  for (const s of DATA.sources.filter(shown)) {
+    let es = s.envelopes.filter(envOn);
+    if (!es.length) continue;
+    const why = !s.density_known || !es.some((e) => Number.isFinite(e.dens)) ? "density not reported"
+      : coh && s.zero_intercept ? "c fixed at 0 by the authors"
+      : coh && s.high_stress && !state.cohhigh ? `tested at ${fmt(s.stress_lo, 0)}–${fmt(s.stress_hi, 0)} kPa (tick “Include high-stress tests”)`
+      : null;
+    if (why) { notes.set(s.label, why); continue; }
+    es = es.filter((e) => Number.isFinite(e.dens) && Number.isFinite(coh ? e.c : e.phi));
+    if (!es.length) continue;
+    es.sort((a, b) => a.dens - b.dens);
+    const x = es.map((e) => e.dens), y = es.map((e) => (coh ? e.c * 1000 : e.phi));
+    const err = es.map((e) => { const v = coh ? e.se_c * 1000 : e.se_phi; return Number.isFinite(v) ? v : 0; });
+    const pooled = s.pool && es.some((e) => e.rho_hi > e.rho_lo);
+    traces.push({ type: "scatter", mode: "markers", x, y, name: s.label, legendgroup: s.key,
+      marker: markerFor(s, s.colour, 10),
+      error_y: { type: "data", array: err, visible: true, color: T.muted, thickness: 1, width: 3 },
+      error_x: pooled ? { type: "data", symmetric: false, array: es.map((e) => e.rho_hi - e.dens), arrayminus: es.map((e) => e.dens - e.rho_lo), visible: true, color: T.muted, thickness: 1, width: 3 } : undefined,
+      hovertemplate: `<b>${esc(s.label)}</b><br>${CAT[s.category].long}<br>ρ %{x:.3f} g/cm³<br>${coh ? "c %{y:.0f} Pa" : "φ %{y:.1f}°"}<extra></extra>` });
+    if (fitOn && x.length >= 2 && new Set(x).size >= 2 && (!coh || y.every((v) => v > 0))) {
+      const X = x, Y = coh ? y.map(Math.log) : y, n = X.length;
+      const mx = X.reduce((a, b) => a + b) / n, my = Y.reduce((a, b) => a + b) / n;
+      const b = X.reduce((a, xi, i) => a + (xi - mx) * (Y[i] - my), 0) / X.reduce((a, xi) => a + (xi - mx) ** 2, 0);
+      const a = my - b * mx;
+      const xs = [], ys = [];
+      for (let i = 0; i <= 40; i++) { const xv = Math.min(...x) - 0.03 + (Math.max(...x) - Math.min(...x) + 0.06) * i / 40; xs.push(xv); ys.push(coh ? Math.exp(a + b * xv) : a + b * xv); }
+      traces.push({ type: "scatter", mode: "lines", x: xs, y: ys, legendgroup: s.key, showlegend: false, hoverinfo: "skip",
+                    line: { color: s.colour, dash: CAT[s.category].dash, width: 1.6 } });
+      const tag = n === 2 ? " (Only two values, exact fit)" : "";
+      eqs.push(`<div class="eq"><span class="sw" style="background:${s.colour}"></span><span>${esc(s.label)}: <i>${coh ? `c = ${Math.exp(a).toPrecision(3)} e<sup>${b.toFixed(3)}ρ</sup> Pa` : `φ = ${a.toFixed(1)} ${b < 0 ? "−" : "+"} ${Math.abs(b).toFixed(1)}ρ °`}</i>${tag}</span></div>`);
+    }
+  }
+  const layout = baseLayout(T, "Density ρ (g/cm³)", coh ? "Cohesion c (Pa)" : "Internal friction angle φ (°)");
+  if (coh && state.cohlog) { layout.yaxis.type = "log"; layout.yaxis.minor = { showgrid: true, gridcolor: T.grid }; }
+  else layout.yaxis.rangemode = "tozero";
+  Plotly.react($(coh ? "p-coh" : "p-phi"), traces, layout, CFG);
+  $(coh ? "u-coh" : "u-phi").innerHTML =
+    (eqs.length ? `<div class="eqs">${eqs.join("")}</div>` : "") +
+    (notes.size ? `<div class="note"><b>Not plotted:</b> ${[...notes].map(([l, w]) => `${esc(l)} (${esc(w)})`).join("; ")}</div>` : "") +
+    (coh ? `<div class="note">Error bars: standard error of the fitted intercept, or as reported. Horizontal bars: density spread of pooled tests.</div>` : "");
+}
+
+// ── table ─────────────────────────────────────────────────────────────────
+const COLS = [
+  ["Source", (e) => e.src.label], ["Condition", (e) => CAT[e.src.category].name], ["Simulant", (e) => e.src.simulant],
+  ["Pressure", (e) => (Number.isFinite(e.src.p_lo) ? e.src.p_lo : NaN)], ["Moisture", (e) => e.src.moisture || ""],
+  ["ρ (g/cm³)", (e) => e.dens, 3], ["σₙ range (kPa)", (e) => (e.pts.length ? Math.min(...e.pts.map((p) => p[0])) : e.sig_lo), null],
+  ["Tests", (e) => e.n], ["c (Pa)", (e) => e.c * 1000, 0], ["± c", (e) => e.se_c * 1000, 0],
+  ["φ (°)", (e) => e.phi, 1], ["± φ", (e) => e.se_phi, 1], ["R²", (e) => e.r2, 3],
+];
+function table() {
+  const envs = liveEnvs();
+  const { col, dir } = state.sort;
+  if (col >= 0) envs.sort((a, b) => {
+    const va = COLS[col][1](a), vb = COLS[col][1](b);
+    if (typeof va === "string") return dir * String(va).localeCompare(String(vb));
+    return dir * ((Number.isFinite(va) ? va : Infinity) - (Number.isFinite(vb) ? vb : Infinity));
+  });
+  const stressText = (e) => {
+    const [lo, hi] = envStress(e);
+    if (!Number.isFinite(lo)) return "n/a";
+    const f = (v) => (v < 1 ? v.toFixed(2) : v.toFixed(0));
+    return `${f(lo)}–${f(hi)}`;
+  };
+  $("tbl").innerHTML = `<thead><tr>${COLS.map((c, i) => `<th scope="col" aria-sort="${i === col ? (dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${i}" style="all:inherit;cursor:pointer">${c[0]}</button></th>`).join("")}</tr></thead><tbody>` +
+    envs.map((e) => `<tr><td>${esc(e.src.label)}</td><td><span class="badge ${e.src.category}">${CAT[e.src.category].name}</span></td><td>${esc(e.src.simulant)}</td>` +
+      `<td>${esc(pressureText(e.src))}</td><td>${esc(e.src.moisture || "not stated")}</td>` +
+      `<td>${fmt(e.dens, 3)}</td><td>${stressText(e)}</td><td>${e.n ?? "reported"}</td><td>${fmt(e.c * 1000, 0)}</td><td>${fmt(e.se_c * 1000, 0)}</td>` +
+      `<td>${fmt(e.phi, 1)}</td><td>${fmt(e.se_phi, 1)}</td><td>${fmt(e.r2, 3)}</td></tr>`).join("") + `</tbody>`;
+  $("tbl-count").textContent = `${envs.length} envelope${envs.length === 1 ? "" : "s"} from ${new Set(envs.map((e) => e.src.key)).size} sources`;
+}
+
+// ── render ────────────────────────────────────────────────────────────────
+let frame = 0;
+function render() {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(() => {
+    const T = tok();
+    plotEnv(T); plotLog(T); paramPlot("coh", T); paramPlot("phi", T); table();
+  });
+}
+$("foot").innerHTML = `Envelopes are least-squares Mohr–Coulomb fits to each source's tests (or the values the paper reports). ` +
+  `Digitised and derived values, and every caveat, are recorded in the header of each source file in plotting/extended_overlay/sources/. ` +
+  `Generated ${esc(DATA.generated)} by plot_overlay.py.`;
+
+buildSidebar(); syncControls();
+new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render); } catch (e) {}
+if (window.Plotly) render();
+else for (const id of ["p-env", "p-log", "p-coh", "p-phi"]) $(id).innerHTML = '<p style="padding:16px;color:var(--muted)">The plotting library could not load. It comes from cdn.jsdelivr.net, so this page needs an internet connection.</p>';
+</script>

@@ -1,0 +1,24 @@
+# label: Yin et al. (2023)
+# ref: 2
+# simulant: LHS-1
+# condition: dry
+# condition_detail: Dry, atmospheric pressure (drying method not stated)
+# pressure_mbar: atmospheric
+# moisture: Dry (method and residual not stated)
+# pool_densities: yes
+# intercept: zero
+# origin: Yin, Cheng, Liu, Chen (2023), Shear properties of LHS-1 and LMS-1 Lunar regolith
+#   simulants, Planetary and Space Science 226, 105630, doi:10.1016/j.pss.2022.105630.
+#   Peak shear stress digitised from Fig. 2: 25 and 75 kPa from the LHS-1 markers in (b)
+#   (75 kPa agrees with the curve maximum in (a) to 0.2 kPa); 50 kPa from the curve maximum
+#   in (a), its marker in (b) being hidden under the LMS-1 markers. About +/-0.3 kPa.
+# notes: Dry LHS-1 tamped to 1.85 g/cm3 (Dr = 86%) in a 100 x 100 mm box, one test per
+#   normal stress (25, 50, 75 kPa), 0.5 mm/min. The paper reports peak c = 0 kPa and
+#   phi = 45.1 deg: a free fit to these points gives c = -1.8 kPa, and a fit through the
+#   origin gives phi = 45.05 deg, so the authors fixed c = 0; "intercept: zero" reproduces
+#   that. Residual (critical state) values reported: c = 1.7 kPa, phi = 40.3 deg.
+#   Normal stresses ~100x those of this study.
+Density (g/cm3),Normal Stress (kPa),Shear Strength (kPa)
+1.85,25,24.97
+1.85,50,47.85
+1.85,75,76.63

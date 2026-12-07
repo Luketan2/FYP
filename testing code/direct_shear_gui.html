@@ -135,6 +135,7 @@
     .overlay-chart-wrap { position: relative; height: 240px; }
     .force-chart-wrap   { position: relative; height: 440px; }
     .failure-chart-wrap { position: relative; height: 240px; }
+    .cohesion-chart-wrap { position: relative; height: 300px; }
     .chart-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     /* ── Fullscreen ─────────────────────────────────────────────── */
     .card:fullscreen {
@@ -146,7 +147,8 @@
     }
     .card:fullscreen .overlay-chart-wrap,
     .card:fullscreen .force-chart-wrap,
-    .card:fullscreen .failure-chart-wrap {
+    .card:fullscreen .failure-chart-wrap,
+    .card:fullscreen .cohesion-chart-wrap {
       flex: 1 !important;
       height: auto !important;
     }
@@ -885,6 +887,17 @@
             <label for="comb-chk">Remove stepper ripple</label>
           </div>
           <div class="sidebar-row">
+            <label style="width:70px">Apply to:</label>
+            <select id="comb-scope" style="flex:1;min-width:0" onchange="schedulePlot()">
+              <option value="marked" selected>Marked files only (〰)</option>
+              <option value="all">All plotted files</option>
+            </select>
+          </div>
+          <p class="muted" style="font-size:0.74rem;line-height:1.45;margin:-2px 0 8px">
+            Mark a run as affected with its <b>〰</b> button in Test Runs. The mark is saved in the file header,
+            so it follows the file between folders and computers.
+          </p>
+          <div class="sidebar-row">
             <label style="width:70px">Period:</label>
             <select id="comb-f0-mode" style="flex:1;min-width:0" onchange="_combRefineNote='';updateCombUI();schedulePlot()">
               <option value="auto">Auto — from pitch</option>
@@ -1171,6 +1184,7 @@
               <button class="btn-secondary" style="padding:4px 9px;font-size:0.78rem" onclick="toggleChartFullscreen(this.closest('.card'))">⛶</button>
               <button class="btn-secondary" style="padding:4px 9px;font-size:0.78rem" onclick="popoutChart(failureChart,'Failure Envelope','failure')">⧉</button>
               <button class="btn-secondary" style="padding:4px 9px;font-size:0.78rem" onclick="exportFailurePNG()">⬇ PNG</button>
+              <button class="btn-secondary" style="padding:4px 9px;font-size:0.78rem" onclick="exportEnvelopeCohesionCSV()" title="CSV of peak shear stress vs normal stress for every selected run, plus cohesion vs density and both fits">⬇ CSV</button>
             </div>
           </div>
           <div class="failure-chart-wrap"><canvas id="failure-chart"></canvas></div>
@@ -1192,7 +1206,46 @@
                 <span id="fail-equation" style="font-size:0.85rem;font-style:italic;color:var(--muted)"></span>
               </div>
             </div>
+            <table class="stats-table" id="failure-campaign-table" style="display:none">
+              <thead>
+                <tr><th>Campaign folder</th><th>Runs</th><th>σ_n range (kPa)</th><th>c (kPa)</th><th>φ (°)</th><th>R²</th></tr>
+              </thead>
+              <tbody id="failure-campaign-body"></tbody>
+            </table>
           </div>
+        </div>
+
+        <!-- Chart 4: Cohesion vs density -->
+        <div class="card" id="cohesion-card" style="display:none">
+          <div class="chart-toolbar">
+            <span style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Cohesion vs Density</span>
+            <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
+              <label style="font-size:0.78rem;font-weight:500;display:flex;align-items:center;gap:4px" title="An exponential relationship plots as a straight line on a log axis">
+                <input type="checkbox" id="cohesion-log-chk" onchange="replotCohesion()"/> log c axis
+              </label>
+              <button class="btn-secondary" style="padding:4px 9px;font-size:0.78rem" onclick="cohesionChart&&cohesionChart.resetZoom()">⤢</button>
+              <button class="btn-secondary" style="padding:4px 9px;font-size:0.78rem" onclick="toggleChartFullscreen(this.closest('.card'))">⛶</button>
+              <button class="btn-secondary" style="padding:4px 9px;font-size:0.78rem" onclick="exportCohesionPNG()">⬇ PNG</button>
+              <button class="btn-secondary" style="padding:4px 9px;font-size:0.78rem" onclick="exportEnvelopeCohesionCSV()" title="CSV of peak shear stress vs normal stress for every selected run, plus cohesion vs density and both fits">⬇ CSV</button>
+            </div>
+          </div>
+          <div class="cohesion-chart-wrap"><canvas id="cohesion-chart"></canvas></div>
+          <div id="cohesion-fit" style="margin-top:12px;font-size:0.85rem;line-height:1.6"></div>
+          <table class="stats-table" style="margin-top:10px">
+            <thead>
+              <tr>
+                <th>Condition</th><th>Density (g/cm³)</th><th>Runs</th><th>σ_n range (kPa)</th>
+                <th>c (kPa)</th><th>φ (°)</th><th>Envelope R²</th><th>In fit</th>
+              </tr>
+            </thead>
+            <tbody id="cohesion-body"></tbody>
+          </table>
+          <p class="muted" style="font-size:0.76rem;line-height:1.5;margin-top:10px">
+            Each point is the cohesion intercept of a Mohr-Coulomb envelope fitted to the selected runs at one density,
+            kept separate for vacuum and ambient tests. The curve is c = A·e<sup>Bρ</sup>, fitted to ln c, so a density
+            whose envelope gives c ≤ 0 is plotted but left out of the fit. Normal-force overrides in the statistics table
+            and every processing setting (alignment, smoothing, ripple removal) feed straight through.
+          </p>
         </div>
 
       </div><!-- /plots-main -->
@@ -2179,6 +2232,8 @@ document.getElementById('file-list').addEventListener('click', e => {
   }
   const resetBtn    = e.target.closest('[data-reset-name]');
   if (resetBtn) { resetSeriesName(resetBtn.dataset.resetName); return; }
+  const rippleBtn   = e.target.closest('[data-ripple-toggle]');
+  if (rippleBtn) { toggleRippleFlag(rippleBtn.dataset.rippleToggle); return; }
   const newBtn      = e.target.closest('[data-action="new-subfolder"]');
   const renameBtn   = e.target.closest('[data-action="rename-folder"]');
   const chevron     = e.target.closest('[data-action="toggle-folder"]');
@@ -2440,6 +2495,14 @@ function _seriesVacuum(meta) {
   return /vac|mbar/i.test(blob);
 }
 
+// The frozen runs are water ice unless the run says otherwise: the 30 Oct 2026
+// series was made with granular dry ice ("Granular Dry ice" in its Notes).
+function _seriesIce(meta) {
+  const blob = [_metaVal(meta, 'Sand Type'), _metaVal(meta, 'Notes'),
+                _metaVal(meta, 'Setup Description')].filter(Boolean).join(' ');
+  return /dry[\s_-]*ice|\bco2\b|co₂/i.test(blob) ? 'CO₂' : 'H₂O';
+}
+
 // Everything the structured fields cannot say: "noise_test_4_no_stepper",
 // "fixed blank", "No sand". Kept whenever there is no density to identify the
 // run by, so those series stay distinguishable from each other.
@@ -2518,9 +2581,9 @@ function buildSeriesLabel(node) {
   }
 
   // moisture is what separates the frozen runs from each other, so it earns a
-  // place when present and non-zero
+  // place when present and non-zero, named by the ice it froze into
   const moist = parseFloat(_metaVal(meta, 'Moisture Content'));
-  if (!isNaN(moist) && moist > 0) parts.push(moist + '% H₂O');
+  if (!isNaN(moist) && moist > 0) parts.push(moist + '% ' + _seriesIce(meta));
 
   let nf = _metaVal(meta, 'Normal Force').replace(/\s*N$/i, '');
   if (nf === '') {
@@ -2781,6 +2844,41 @@ function combFundamental(meta) {
 
 let _combRefineNote = '';   // sticky note from the last "Refine from trace"
 
+// Only some runs carry the ripple -- it depends on how the rig was wired that
+// day -- so the comb is applied per file rather than to everything plotted.
+// The mark lives in the CSV header as "# Stepper Ripple: yes": that way it moves
+// with the file through reorganisations and reaches teammates through git,
+// which a browser-local setting would not.
+function hasRippleFlag(meta) {
+  return /^(yes|y|true|1)$/i.test(String((meta && meta['Stepper Ripple']) || '').replace(/,+\s*$/, '').trim());
+}
+
+async function toggleRippleFlag(path) {
+  const node = findFileByPath(path);
+  if (!node) { alert('File not found — refresh the list.'); return; }
+  const ok = await _ensureDirPermission();
+  if (!ok) { alert('Permission denied — click Save Folder to reauthorize.'); return; }
+
+  const turnOn = !hasRippleFlag(node.meta);
+  try {
+    const parent = await getFreshDirHandle(path.split('/').slice(0, -1).join('/'));
+    const fh     = await parent.getFileHandle(node.name);
+    const text   = await (await fh.getFile()).text();
+    // an empty value removes the line; data rows are never touched
+    const out    = rewriteCSVMeta(text, { 'Stepper Ripple': turnOn ? 'yes' : '' });
+    const wr     = await fh.createWritable();
+    await wr.write(out);
+    await wr.close();
+    node.meta = parseCSVMeta(out);
+    _metaCache.set(path, node.meta);
+    renderFileTree();
+    updateFolderCheckboxStates();
+    schedulePlot();
+  } catch (e) {
+    alert('Could not update the file: ' + e.message);
+  }
+}
+
 function updateCombUI() {
   const row = document.getElementById('comb-manual-row');
   if (row) row.style.display = document.getElementById('comb-f0-mode')?.value === 'manual' ? '' : 'none';
@@ -2788,7 +2886,8 @@ function updateCombUI() {
 
 // Narrow search around the predicted fundamental, on the first selected trace.
 function refineCombF0() {
-  const idx   = [..._selectedIndices][0];
+  const sel   = [..._selectedIndices];
+  const idx   = sel.find(i => hasRippleFlag(_allFileEntries[i]?.meta)) ?? sel[0];
   const entry = _allFileEntries[idx];
   const data  = entry && _dataCache.get(entry.path);
   if (!data || data.length < 64) { alert('Select a trace first, and let it plot once.'); return; }
@@ -2863,12 +2962,29 @@ function initFailureChart() {
   });
 }
 
+// The folder directly under campaigns/ is the campaign; the normal-force
+// subfolders inside it belong to the same envelope. Anything filed elsewhere
+// (Archive, the Data root) is grouped by the folder it sits in.
+function campaignOf(path) {
+  const parts = String(path || '').split('/');
+  const i = parts.indexOf('campaigns');
+  if (i >= 0 && parts.length > i + 2) return parts[i + 1];
+  parts.pop();
+  return parts.length ? parts.join('/') : '(Data root)';
+}
+
+const FAIL_POINT_STYLES = ['circle', 'rectRot', 'triangle', 'rect', 'star', 'crossRot', 'rectRounded'];
+
+// One Mohr-Coulomb envelope per campaign folder, so 012_1.7gcm_vac and
+// 005_1.7gcm plot as separate lines instead of being pooled into one fit.
 function plotFailureEnvelope(points) {
   if (!failureChart) initFailureChart();
   if (!failureChart) return;
 
   const card     = document.getElementById('failure-card');
   const statsDiv = document.getElementById('failure-stats');
+  const boxes    = statsDiv ? statsDiv.firstElementChild : null;
+  const table    = document.getElementById('failure-campaign-table');
 
   failureChart.data.datasets = [];
   if (card) card.style.display = 'block';
@@ -2879,61 +2995,277 @@ function plotFailureEnvelope(points) {
     return;
   }
 
-  // Scatter points — colour-coded per series
-  failureChart.data.datasets.push({
-    label: 'Test results',
-    data:  points.map(p => ({ x: p.sigma_n, y: p.tau_f })),
-    backgroundColor: points.map(p => p.color),
-    borderColor:     points.map(p => p.color),
-    pointRadius:     7,
-    pointStyle:      'circle',
-    type:            'scatter',
+  const groups = new Map();
+  for (const pt of points) {
+    const key = campaignOf(pt.path);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(pt);
+  }
+  const names = [...groups.keys()].sort();
+  const summary = [];
+
+  names.forEach((name, gi) => {
+    const pts   = groups.get(name);
+    const color = OVERLAY_COLORS[gi % OVERLAY_COLORS.length];
+    const xs = pts.map(q => q.sigma_n), ys = pts.map(q => q.tau_f);
+    const distinct = new Set(xs.map(v => v.toFixed(6))).size;
+    const f   = distinct >= 2 ? _olsFit(xs, ys) : null;
+    const phi = f ? Math.atan(f.b) * 180 / Math.PI : NaN;
+
+    failureChart.data.datasets.push({
+      type: 'scatter', label: name,
+      data: pts.map(q => ({ x: q.sigma_n, y: q.tau_f, run: q.name })),
+      backgroundColor: color, borderColor: color,
+      pointRadius: 6, pointStyle: FAIL_POINT_STYLES[gi % FAIL_POINT_STYLES.length],
+      _hideInLegend: !!f,              // the line's legend entry names the campaign instead
+    });
+    if (f) {
+      const xMax = Math.max(...xs) * 1.15;
+      failureChart.data.datasets.push({
+        type: 'line', label: `${name}: c = ${f.a.toFixed(2)} kPa, φ = ${phi.toFixed(1)}°`,
+        data: [{ x: 0, y: f.a }, { x: xMax, y: f.a + f.b * xMax }],
+        borderColor: color, borderWidth: 2, pointRadius: 0, fill: false,
+      });
+    }
+    summary.push({ name, color, n: pts.length, sMin: Math.min(...xs), sMax: Math.max(...xs), f, phi });
   });
 
-  // Linear regression if ≥2 points
-  if (points.length >= 2) {
-    const n   = points.length;
-    const sx  = points.reduce((a, p) => a + p.sigma_n, 0);
-    const sy  = points.reduce((a, p) => a + p.tau_f,   0);
-    const sxy = points.reduce((a, p) => a + p.sigma_n * p.tau_f,    0);
-    const sxx = points.reduce((a, p) => a + p.sigma_n ** 2,         0);
-    const denom  = n * sxx - sx * sx;
-    const slope  = denom !== 0 ? (n * sxy - sx * sy) / denom : 0;
-    const intercept = (sy - slope * sx) / n;
-    const phi_deg   = Math.atan(slope) * 180 / Math.PI;
+  const opts = failureChart.options.plugins;
+  opts.legend.labels.filter = (item, data) => !data.datasets[item.datasetIndex]._hideInLegend;
+  opts.tooltip.callbacks.label = c =>
+    `${c.raw && c.raw.run ? c.raw.run + ' (' + c.dataset.label.split(':')[0] + ')' : c.dataset.label}: `
+    + `σ=${c.parsed.x.toFixed(2)}, τ=${c.parsed.y.toFixed(2)} kPa`;
 
-    const yMean  = sy / n;
-    const ssTot  = points.reduce((a, p) => a + (p.tau_f - yMean) ** 2, 0);
-    const ssRes  = points.reduce((a, p) => a + (p.tau_f - (intercept + slope * p.sigma_n)) ** 2, 0);
-    const r2     = ssTot > 0 ? 1 - ssRes / ssTot : 1;
-
-    const xMin = 0;
-    const xMax = Math.max(...points.map(p => p.sigma_n)) * 1.15;
-    failureChart.data.datasets.push({
-      label:       `τ = ${intercept.toFixed(2)} + σ·tan(${phi_deg.toFixed(2)}°)`,
-      data:        [{ x: xMin, y: intercept + slope * xMin }, { x: xMax, y: intercept + slope * xMax }],
-      type:        'line',
-      borderColor: '#1a56db',
-      borderWidth: 2,
-      pointRadius: 0,
-      fill:        false,
-    });
-
-    if (statsDiv) {
-      document.getElementById('fail-cohesion').textContent = intercept.toFixed(2);
-      document.getElementById('fail-friction').textContent = phi_deg.toFixed(2);
-      document.getElementById('fail-r2').textContent       = r2.toFixed(4);
+  if (statsDiv) {
+    const fitted = summary.filter(g => g.f);
+    if (summary.length === 1 && fitted.length === 1) {
+      // a single campaign keeps the familiar stat boxes
+      const g = fitted[0];
+      document.getElementById('fail-cohesion').textContent = g.f.a.toFixed(2);
+      document.getElementById('fail-friction').textContent = g.phi.toFixed(2);
+      document.getElementById('fail-r2').textContent       = g.f.r2.toFixed(4);
       document.getElementById('fail-equation').textContent =
-        `τ_f = ${intercept.toFixed(2)} + σ_n · tan(${phi_deg.toFixed(2)}°)   [R² = ${r2.toFixed(4)}]`;
+        `τ_f = ${g.f.a.toFixed(2)} + σ_n · tan(${g.phi.toFixed(2)}°)   [R² = ${g.f.r2.toFixed(4)}]`;
+      if (boxes) boxes.style.display = 'flex';
+      if (table) table.style.display = 'none';
       statsDiv.style.display = 'block';
+    } else if (summary.length > 1) {
+      if (boxes) boxes.style.display = 'none';
+      if (table) table.style.display = '';
+      document.getElementById('failure-campaign-body').innerHTML = summary.map(g => `<tr>
+        <td><span class="series-dot" style="background:${g.color}"></span>${escHtml(g.name)}</td>
+        <td>${g.n}</td>
+        <td>${g.sMin.toFixed(2)} – ${g.sMax.toFixed(2)}</td>
+        <td>${g.f ? g.f.a.toFixed(3) + (isFinite(g.f.seA) ? ' ± ' + g.f.seA.toFixed(3) : '') : '<span class="muted">needs 2+ normal stresses</span>'}</td>
+        <td>${g.f ? g.phi.toFixed(1) : '—'}</td>
+        <td>${g.f ? g.f.r2.toFixed(3) : '—'}</td>
+      </tr>`).join('');
+      statsDiv.style.display = 'block';
+    } else {
+      statsDiv.style.display = 'none';
     }
-  } else {
-    if (statsDiv) statsDiv.style.display = 'none';
   }
 
   failureChart.update();
   failureChart.resetZoom();
   if (card) card.style.display = 'block';
+}
+
+// ── Cohesion vs density ────────────────────────────────────────────────────
+let cohesionChart     = null;
+let _lastCohesionRows = [];
+
+const COHESION_COLORS = { ambient: '#1a56db', vac: '#d97706' };
+
+// Ordinary least squares y = a + b·x, with the standard error of a when there
+// are enough points to have residual degrees of freedom.
+function _olsFit(xs, ys) {
+  const n = xs.length;
+  const mx = xs.reduce((a, v) => a + v, 0) / n;
+  const my = ys.reduce((a, v) => a + v, 0) / n;
+  let sxx = 0, sxy = 0, syy = 0;
+  for (let i = 0; i < n; i++) {
+    sxx += (xs[i] - mx) ** 2; sxy += (xs[i] - mx) * (ys[i] - my); syy += (ys[i] - my) ** 2;
+  }
+  if (sxx === 0) return null;
+  const b = sxy / sxx, a = my - b * mx;
+  let ssRes = 0;
+  for (let i = 0; i < n; i++) ssRes += (ys[i] - (a + b * xs[i])) ** 2;
+  const r2 = syy > 0 ? 1 - ssRes / syy : 1;
+  const seA = n > 2 ? Math.sqrt(ssRes / (n - 2)) * Math.sqrt(1 / n + mx * mx / sxx) : NaN;
+  return { a, b, r2, seA };
+}
+
+// One Mohr-Coulomb envelope per (condition, density). Vacuum and ambient never
+// share a group: the same density behaves differently under suction.
+function cohesionGroups(rows) {
+  const area = getBoxAreaMm2();
+  const groups = new Map();
+  for (const r of rows) {
+    const nfN   = _nfOverrides.has(r.path) ? _nfOverrides.get(r.path) : r.nfN;
+    const sigma = isNaN(nfN) ? NaN : nfN * 1000 / area;
+    const dens  = parseFloat(r.dens);
+    if (isNaN(sigma) || !(dens > 0) || !isFinite(r.peakTau)) continue;
+    const cond = r.vac ? 'vac' : 'ambient';
+    const key  = cond + '|' + dens.toFixed(2);
+    if (!groups.has(key)) groups.set(key, { cond, dens: +dens.toFixed(2), pts: [] });
+    groups.get(key).pts.push({ s: sigma, t: r.peakTau });
+  }
+  const out = [];
+  for (const g of groups.values()) {
+    const xs = g.pts.map(p => p.s), ys = g.pts.map(p => p.t);
+    const res = {
+      cond: g.cond, dens: g.dens, n: g.pts.length,
+      distinct: new Set(xs.map(v => v.toFixed(4))).size,
+      sMin: Math.min(...xs), sMax: Math.max(...xs),
+      c: NaN, cSE: NaN, phi: NaN, r2: NaN,
+    };
+    if (res.distinct >= 2) {
+      const f = _olsFit(xs, ys);
+      if (f) { res.c = f.a; res.cSE = f.seA; res.phi = Math.atan(f.b) * 180 / Math.PI; res.r2 = f.r2; }
+    }
+    out.push(res);
+  }
+  out.sort((a, b) => (a.cond === b.cond ? a.dens - b.dens : a.cond === 'ambient' ? -1 : 1));
+  return out;
+}
+
+// c = A·exp(B·ρ) by least squares on ln c. Needs two or more densities with c > 0.
+function fitCohesionExponential(groups) {
+  const usable = groups.filter(g => isFinite(g.c) && g.c > 0);
+  if (new Set(usable.map(g => g.dens)).size < 2) return null;
+  const f = _olsFit(usable.map(g => g.dens), usable.map(g => Math.log(g.c)));
+  if (!f) return null;
+  return { A: Math.exp(f.a), B: f.b, r2: f.r2, nDens: new Set(usable.map(g => g.dens)).size };
+}
+
+function _fmtA(v) {
+  if (!isFinite(v)) return '—';
+  return (Math.abs(v) >= 0.01 && Math.abs(v) < 1000) ? v.toPrecision(3) : v.toExponential(2);
+}
+
+function initCohesionChart() {
+  const ctx = document.getElementById('cohesion-chart');
+  if (!ctx || cohesionChart) return;
+  const axisTitle = (text, pad) => ({ display: true, text,
+    font: { size: 13, weight: '600', family: "'Segoe UI', system-ui, sans-serif" }, color: '#222', padding: pad });
+  cohesionChart = new Chart(ctx.getContext('2d'), {
+    type: 'scatter', plugins: [chartBgPlugin],
+    data: { datasets: [] },
+    options: {
+      animation: false, responsive: true, maintainAspectRatio: false,
+      scales: {
+        x: { type: 'linear', title: axisTitle('Density ρ (g/cm³)', { top: 8 }),
+             grid: { color: '#e0e0e0', lineWidth: 0.8 }, ticks: { font: { size: 11 }, color: '#444' } },
+        y: { type: 'linear', title: axisTitle('Cohesion c (kPa)', { bottom: 8 }),
+             grid: { color: '#e0e0e0', lineWidth: 0.8 }, ticks: { font: { size: 11 }, color: '#444' } },
+      },
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 }, usePointStyle: true } },
+        tooltip: { callbacks: { label: c => `${c.dataset.label}: ρ = ${c.parsed.x.toFixed(2)}, c = ${c.parsed.y.toFixed(3)} kPa` } },
+        zoom: { zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'xy' },
+                pan:  { enabled: true, mode: 'xy' } },
+      },
+    },
+  });
+}
+
+function plotCohesionDensity(rows) {
+  _lastCohesionRows = rows || [];
+  const card = document.getElementById('cohesion-card');
+  const groups = cohesionGroups(_lastCohesionRows);
+  if (!groups.length) {
+    if (card) card.style.display = 'none';
+    if (cohesionChart) { cohesionChart.data.datasets = []; cohesionChart.update(); }
+    return;
+  }
+  if (card) card.style.display = 'block';
+  initCohesionChart();
+  if (!cohesionChart) return;
+
+  const logY = document.getElementById('cohesion-log-chk')?.checked;
+  cohesionChart.options.scales.y.type = logY ? 'logarithmic' : 'linear';
+  const datasets = [];
+  const fitLines = [];
+  const fits = {};
+
+  for (const cond of ['ambient', 'vac']) {
+    const gs = groups.filter(g => g.cond === cond);
+    if (!gs.length) continue;
+    const color = COHESION_COLORS[cond];
+    const label = cond === 'vac' ? 'Vacuum' : 'Ambient';
+
+    const good = gs.filter(g => isFinite(g.c) && g.c > 0);
+    const bad  = gs.filter(g => isFinite(g.c) && g.c <= 0);
+    if (good.length) datasets.push({
+      label, data: good.map(g => ({ x: g.dens, y: g.c })),
+      backgroundColor: color, borderColor: color, pointRadius: 7, pointStyle: cond === 'vac' ? 'rectRot' : 'circle',
+    });
+    if (bad.length && !logY) datasets.push({
+      label: label + ' (c ≤ 0, not fitted)', data: bad.map(g => ({ x: g.dens, y: g.c })),
+      backgroundColor: 'transparent', borderColor: color, borderWidth: 2, pointRadius: 7,
+      pointStyle: cond === 'vac' ? 'rectRot' : 'circle',
+    });
+
+    const fit = fitCohesionExponential(gs);
+    fits[cond] = fit;
+    if (fit) {
+      const ds = gs.map(g => g.dens);
+      const lo = Math.min(...ds) - 0.05, hi = Math.max(...ds) + 0.05;
+      const curve = [];
+      for (let i = 0; i <= 60; i++) {
+        const x = lo + (hi - lo) * i / 60;
+        curve.push({ x, y: fit.A * Math.exp(fit.B * x) });
+      }
+      datasets.push({
+        type: 'line', label: `${label} fit: c = ${_fmtA(fit.A)}·e^(${fit.B.toFixed(2)}ρ)`,
+        data: curve, borderColor: color, borderWidth: 2, pointRadius: 0, fill: false,
+        borderDash: fit.nDens < 3 ? [6, 4] : [],
+      });
+    }
+
+    const sentence = fit
+      ? `<b style="color:${color}">${label}:</b> c = ${_fmtA(fit.A)} · e<sup>${fit.B.toFixed(3)} ρ</sup> kPa`
+        + (fit.nDens >= 3
+            ? ` &nbsp;·&nbsp; R² (ln c) = ${fit.r2.toFixed(3)} &nbsp;·&nbsp; ${fit.nDens} densities`
+            : ` &nbsp;·&nbsp; <span style="color:var(--danger)">only 2 densities — the curve passes through both exactly, so it is not evidence of a trend yet</span>`)
+      : `<b style="color:${color}">${label}:</b> <span class="muted">needs cohesion at two or more densities (with c &gt; 0) to fit a curve</span>`;
+    fitLines.push(sentence);
+  }
+
+  cohesionChart.data.datasets = datasets;
+  cohesionChart.update();
+  cohesionChart.resetZoom();
+
+  const fitEl = document.getElementById('cohesion-fit');
+  if (fitEl) fitEl.innerHTML = fitLines.join('<br/>');
+
+  const body = document.getElementById('cohesion-body');
+  if (body) body.innerHTML = groups.map(g => {
+    const color = COHESION_COLORS[g.cond];
+    const hasC = isFinite(g.c);
+    const inFit = hasC && g.c > 0 && fits[g.cond] ? 'yes' : hasC && g.c <= 0 ? 'no (c ≤ 0)' : '—';
+    return `<tr>
+      <td><span class="series-dot" style="background:${color}"></span>${g.cond === 'vac' ? 'Vacuum' : 'Ambient'}</td>
+      <td>${g.dens.toFixed(2)}</td>
+      <td>${g.n}</td>
+      <td>${g.sMin.toFixed(2)} – ${g.sMax.toFixed(2)}</td>
+      <td>${hasC ? g.c.toFixed(3) + (isFinite(g.cSE) ? ' ± ' + g.cSE.toFixed(3) : '') : '<span class="muted">needs 2+ normal stresses</span>'}</td>
+      <td>${isFinite(g.phi) ? g.phi.toFixed(1) : '—'}</td>
+      <td>${isFinite(g.r2) ? g.r2.toFixed(3) : '—'}</td>
+      <td>${inFit}</td>
+    </tr>`;
+  }).join('');
+}
+
+function replotCohesion() { plotCohesionDensity(_lastCohesionRows); }
+
+function exportCohesionPNG() {
+  if (!cohesionChart || !cohesionChart.data.datasets.length) { alert('Nothing to export.'); return; }
+  const a = document.createElement('a');
+  a.href     = cohesionChart.toBase64Image('image/png', 1.0);
+  a.download = `cohesion_vs_density_${new Date().toISOString().slice(0,10)}.png`;
+  a.click();
 }
 
 function exportFailurePNG() {
@@ -2993,6 +3325,7 @@ document.addEventListener('fullscreenchange', () => {
     forceChart?.resize();
     overlayChart?.resize();
     failureChart?.resize();
+    cohesionChart?.resize();
   });
 });
 
@@ -3249,6 +3582,11 @@ function renderFileTree() {
                    style="flex:1;min-width:0${custom ? ';font-weight:600;color:var(--primary)' : ''}"/>
             ${custom ? `<button class="btn-secondary" style="font-size:0.72rem;padding:2px 6px;flex-shrink:0" data-reset-name="${escHtml(n.path)}" title="Restore the automatic name">↺</button>` : ''}
             ${infoBtn}
+            <button class="btn-secondary" data-ripple-toggle="${escHtml(n.path)}"
+                    title="${hasRippleFlag(meta) ? 'Marked as having stepper ripple — click to unmark' : 'Click to mark this run as having stepper ripple'}"
+                    style="font-size:0.72rem;padding:2px 6px;flex-shrink:0;${hasRippleFlag(meta)
+                      ? 'background:#fef3c7;color:#92400e;box-shadow:inset 0 0 0 1px #f59e0b'
+                      : 'opacity:.45'}">〰</button>
             <button class="btn-secondary" style="font-size:0.72rem;padding:2px 7px;flex-shrink:0" data-meta-edit="${escHtml(n.path)}" title="Edit metadata (normal force, sand type…)">✎</button>
             <button class="btn-secondary" style="font-size:0.72rem;padding:2px 7px;flex-shrink:0" data-org-move="${escHtml(n.path)}" title="Move file">Move</button>
             <button class="btn-danger"    style="font-size:0.72rem;padding:2px 6px;flex-shrink:0" data-org-delete-file="${escHtml(n.path)}" title="Delete file">🗑</button>
@@ -3729,6 +4067,8 @@ async function plotSelected() {
   const failPoints = [];
 
   const combOn     = document.getElementById('comb-chk')?.checked;
+  const combScope  = document.getElementById('comb-scope')?.value || 'marked';
+  let   combSkipped = 0;
   const combHarm   = Math.max(1, Math.min(12, parseInt(document.getElementById('comb-harmonics')?.value) || 6));
   const combCycles = Math.max(2, Math.min(40, parseInt(document.getElementById('comb-cycles')?.value)   || 6));
   const combShow   = document.getElementById('comb-show-removed')?.checked;
@@ -3755,7 +4095,9 @@ async function plotSelected() {
     // Stepper ripple comes off first: alignment then sees a clean baseline, and
     // the smoother is not asked to fight a coherent tone.
     let combApplied = false;
-    if (combOn && data.length > 32) {
+    const combWanted = combOn && (combScope === 'all' || hasRippleFlag(entry.meta));
+    if (combOn && !combWanted) combSkipped++;
+    if (combWanted && data.length > 32) {
       const f0 = combFundamental(entry.meta);
       const xsArr = data.map(d => d[0]), ysArr = data.map(d => d[1]);
       const { clean, removed } = combNotch(xsArr, ysArr, f0, combHarm, combCycles);
@@ -3812,8 +4154,10 @@ async function plotSelected() {
     }
     const sigmaN = isNaN(nfN) ? NaN : nfN * 1000 / areaMm2;
 
-    statsRows.push({ name, color, sigmaN, nfN, path: entry.path, peakTau, peakX: peakDisp, n: data.length });
-    if (!isNaN(sigmaN)) failPoints.push({ sigma_n: sigmaN, tau_f: peakTau, name, color });
+    statsRows.push({ name, color, sigmaN, nfN, path: entry.path, peakTau, peakX: peakDisp, n: data.length,
+                     dens: _seriesDensity(entry), vac: _seriesVacuum(entry.meta || {}),
+                     rippleRemoved: combApplied });
+    if (!isNaN(sigmaN)) failPoints.push({ sigma_n: sigmaN, tau_f: peakTau, name, color, path: entry.path });
 
     const ds = {
       borderColor: color, backgroundColor: doFill ? hex2rgba(color, 0.08) : 'transparent',
@@ -3869,6 +4213,11 @@ async function plotSelected() {
             + (1 / combReports[0].f0).toFixed(4) + ' mm/cycle)<br/>'
             + combReports.slice(0, 4).map(c => 'removed ' + c.rms.toFixed(4) + ' N rms — ' + escHtml(c.name)).join('<br/>')
             + (combReports.length > 4 ? '<br/>…and ' + (combReports.length - 4) + ' more' : '')
+          : (combOn && combScope === 'marked' && combSkipped
+              ? 'None of the plotted runs are marked 〰 — nothing filtered.'
+              : ''))
+      + (combOn && combSkipped && combReports.length
+          ? '<br/>' + combSkipped + ' unmarked run' + (combSkipped === 1 ? '' : 's') + ' left unfiltered'
           : '');
   }
 
@@ -3878,6 +4227,7 @@ async function plotSelected() {
   applyAxisLimits();
   showStats(statsRows);
   plotFailureEnvelope(failPoints);
+  plotCohesionDensity(statsRows);
   syncPopouts();
 }
 
@@ -3890,6 +4240,9 @@ function clearOverlay() {
   syncPopouts();
   document.getElementById('failure-card').style.display  = 'none';
   document.getElementById('failure-stats').style.display = 'none';
+  if (cohesionChart) { cohesionChart.data.datasets = []; cohesionChart.update(); }
+  _lastCohesionRows = [];
+  document.getElementById('cohesion-card').style.display = 'none';
 }
 
 // ── Axis controls ──────────────────────────────────────────────────────────
@@ -3933,6 +4286,156 @@ function exportChartPNG() {
   a.href     = overlayChart.toBase64Image('image/png', 1.0);
   a.download = `${slug}_${new Date().toISOString().slice(0,10)}.png`;
   a.click();
+}
+
+// ── Export: failure envelope + cohesion vs density ────────────────────────
+// One CSV holding everything needed to rebuild both charts outside the GUI:
+// the per-run points, the overall envelope, one envelope per density group, and
+// the exponential fit. The processing settings go in the header because every
+// number below depends on them.
+function _csvCell(v) {
+  if (v === null || v === undefined || (typeof v === 'number' && !isFinite(v))) return '';
+  const t = typeof v === 'number' ? String(+v.toPrecision(8)) : String(v);
+  return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+function _csvRow(cells) { return cells.map(_csvCell).join(','); }
+
+function _processingSummary() {
+  const el = id => document.getElementById(id);
+  const on = id => el(id)?.checked ? 'on' : 'off';
+  const method = el('smooth-method')?.value || 'none';
+  const smooth = method === 'sg'    ? `Savitzky-Golay window ${el('smooth-window').value} poly ${el('smooth-poly').value}`
+               : method === 'ma'    ? `moving average window ${el('smooth-window').value}`
+               : method === 'gauss' ? `Gaussian bandwidth ${el('smooth-gauss-bw').value} mm`
+               : method === 'fbema' ? `forward-backward EMA alpha ${el('smooth-fbema-alpha').value}`
+               : 'none';
+  const comb = el('comb-chk')?.checked
+    ? `on (${el('comb-scope')?.value === 'all' ? 'all plotted runs' : 'marked runs only'}, `
+      + `f0 ${el('comb-f0-mode')?.value === 'manual' ? el('comb-f0').value + ' cyc/mm' : 'from pitch'}, `
+      + `${el('comb-harmonics').value} harmonics, ${el('comb-cycles').value}-cycle window)`
+    : 'off';
+  return [
+    `Box: ${el('box-width').value} x ${el('box-length').value} mm (${getBoxAreaMm2().toFixed(0)} mm2) | Sample height: ${el('sample-height').value} mm`,
+    `Contact alignment: ${on('align-chk')} (baseline ${el('align-baseline-pts').value} pts, ${el('align-sigma').value} sigma, confirm ${el('align-confirm').value}) | Zero force at contact: ${on('zero-force-chk')}`,
+    `Smoothing: ${smooth} | Stepper ripple removal: ${comb}`,
+    `Peak shear stress = maximum of the processed force curve / box area; normal stress = normal force / box area`,
+  ];
+}
+
+function buildEnvelopeCohesionCSV(rows) {
+  const area = getBoxAreaMm2();
+  const lines = [];
+  lines.push('# Direct shear export - failure envelope and cohesion vs density');
+  lines.push('# Exported: ' + new Date().toISOString());
+  _processingSummary().forEach(l => lines.push('# ' + l));
+  lines.push('');
+
+  // ---- 1. every selected run ------------------------------------------------
+  const runs = rows.map(r => {
+    const override = _nfOverrides.has(r.path);
+    const nfN = override ? _nfOverrides.get(r.path) : r.nfN;
+    const sigma = isNaN(nfN) ? NaN : nfN * 1000 / area;
+    return { r, nfN, override, sigma };
+  }).sort((a, b) =>
+    (a.r.vac === b.r.vac ? 0 : a.r.vac ? 1 : -1)
+    || ((parseFloat(a.r.dens) || 0) - (parseFloat(b.r.dens) || 0))
+    || ((isNaN(a.sigma) ? 1e9 : a.sigma) - (isNaN(b.sigma) ? 1e9 : b.sigma)));
+
+  lines.push('SHEAR STRESS VS NORMAL STRESS - SELECTED RUNS');
+  lines.push(_csvRow(['Series', 'File', 'Folder', 'Campaign', 'Condition', 'Density (g/cm3)', 'Normal Force (N)',
+    'Normal Force Source', 'Normal Stress (kPa)', 'Peak Shear Stress (kPa)', 'Displacement at Peak (mm)',
+    'Stepper Ripple Removed', 'In Envelope']));
+  for (const { r, nfN, override, sigma } of runs) {
+    const parts = String(r.path || '').split('/');
+    lines.push(_csvRow([
+      r.name, parts.pop(), parts.join('/'), campaignOf(r.path), r.vac ? 'vacuum' : 'ambient',
+      r.dens === '' || r.dens === undefined ? '' : parseFloat(r.dens),
+      nfN, isNaN(nfN) ? '' : (override ? 'statistics table override' : 'file'),
+      sigma, r.peakTau, r.peakX, r.rippleRemoved ? 'yes' : 'no', isNaN(sigma) ? 'no (no normal force)' : 'yes',
+    ]));
+  }
+  lines.push('');
+
+  // ---- 2. the envelope the failure chart draws (all selected runs) ----------
+  const env = runs.filter(x => !isNaN(x.sigma));
+
+  // one envelope per campaign folder: the lines drawn on the chart
+  lines.push('FAILURE ENVELOPE FIT - PER CAMPAIGN FOLDER');
+  lines.push(_csvRow(['Campaign', 'Runs', 'Distinct Normal Stresses', 'Normal Stress Min (kPa)',
+    'Normal Stress Max (kPa)', 'Cohesion c (kPa)', 'c Std Error (kPa)', 'Friction Angle phi (deg)', 'tan(phi)', 'R2']));
+  const byCampaign = new Map();
+  for (const x of env) {
+    const key = campaignOf(x.r.path);
+    if (!byCampaign.has(key)) byCampaign.set(key, []);
+    byCampaign.get(key).push(x);
+  }
+  for (const name of [...byCampaign.keys()].sort()) {
+    const g = byCampaign.get(name);
+    const xs = g.map(x => x.sigma), ys = g.map(x => x.r.peakTau);
+    const distinct = new Set(xs.map(v => v.toFixed(6))).size;
+    const f = distinct >= 2 ? _olsFit(xs, ys) : null;
+    lines.push(_csvRow([name, g.length, distinct, Math.min(...xs), Math.max(...xs),
+      f ? f.a : '', f ? f.seA : '', f ? Math.atan(f.b) * 180 / Math.PI : '', f ? f.b : '',
+      f ? f.r2 : 'needs 2+ normal stresses']));
+  }
+  lines.push('');
+
+  lines.push('FAILURE ENVELOPE FIT - ALL SELECTED RUNS POOLED');
+  lines.push(_csvRow(['Cohesion c (kPa)', 'c Std Error (kPa)', 'Friction Angle phi (deg)', 'tan(phi)', 'R2', 'Runs']));
+  const fAll = env.length >= 2 ? _olsFit(env.map(x => x.sigma), env.map(x => x.r.peakTau)) : null;
+  lines.push(fAll
+    ? _csvRow([fAll.a, fAll.seA, Math.atan(fAll.b) * 180 / Math.PI, fAll.b, fAll.r2, env.length])
+    : _csvRow(['', '', '', '', '', env.length + ' (needs 2+ runs with a normal force)']));
+  lines.push('');
+
+  // ---- 3. cohesion vs density points ----------------------------------------
+  const groups = cohesionGroups(rows);
+  const fits = {
+    ambient: fitCohesionExponential(groups.filter(g => g.cond === 'ambient')),
+    vac:     fitCohesionExponential(groups.filter(g => g.cond === 'vac')),
+  };
+  lines.push('COHESION VS DENSITY - ONE ENVELOPE PER DENSITY');
+  lines.push(_csvRow(['Condition', 'Density (g/cm3)', 'Runs', 'Distinct Normal Stresses',
+    'Normal Stress Min (kPa)', 'Normal Stress Max (kPa)', 'Cohesion c (kPa)', 'c Std Error (kPa)',
+    'Friction Angle phi (deg)', 'Envelope R2', 'In Exponential Fit']));
+  for (const g of groups) {
+    const hasC = isFinite(g.c);
+    lines.push(_csvRow([
+      g.cond === 'vac' ? 'vacuum' : 'ambient', g.dens, g.n, g.distinct, g.sMin, g.sMax,
+      hasC ? g.c : '', hasC ? g.cSE : '', hasC ? g.phi : '', hasC ? g.r2 : '',
+      !hasC ? 'no (needs 2+ normal stresses)' : g.c <= 0 ? 'no (c <= 0)' : fits[g.cond] ? 'yes' : 'no (needs 2+ densities)',
+    ]));
+  }
+  lines.push('');
+
+  // ---- 4. the exponential fit -----------------------------------------------
+  lines.push('COHESION VS DENSITY - EXPONENTIAL FIT c = A * exp(B * density)');
+  lines.push(_csvRow(['Condition', 'A (kPa)', 'B (cm3/g)', 'R2 (ln c)', 'Densities', 'Note']));
+  for (const cond of ['ambient', 'vac']) {
+    if (!groups.some(g => g.cond === cond)) continue;
+    const f = fits[cond];
+    lines.push(f
+      ? _csvRow([cond === 'vac' ? 'vacuum' : 'ambient', f.A, f.B, f.nDens >= 3 ? f.r2 : '', f.nDens,
+                 f.nDens >= 3 ? '' : 'only 2 densities - curve passes through both exactly'])
+      : _csvRow([cond === 'vac' ? 'vacuum' : 'ambient', '', '', '', '',
+                 'needs cohesion > 0 at 2+ densities']));
+  }
+  return lines.join('\r\n') + '\r\n';
+}
+
+function exportEnvelopeCohesionCSV() {
+  const rows = _lastStatsRows || [];
+  if (!rows.length) { alert('Plot some runs first - tick them in Test Runs.'); return; }
+  const csv = buildEnvelopeCohesionCSV(rows);
+  // BOM so Excel reads series names with ³ and · as UTF-8
+  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+  const slug = (document.getElementById('plot-title').value.trim() || 'envelope_cohesion')
+               .replace(/[^a-z0-9_-]/gi, '_');
+  const a = document.createElement('a');
+  a.href     = URL.createObjectURL(blob);
+  a.download = `${slug}_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 
 async function exportCombinedCSV() {
@@ -3997,12 +4500,13 @@ function replotFailureEnvelope() {
   _lastStatsRows.forEach(r => {
     const nfN = _nfOverrides.has(r.path) ? _nfOverrides.get(r.path) : r.nfN;
     const sigmaN = isNaN(nfN) ? NaN : nfN * 1000 / areaMm2;
-    if (!isNaN(sigmaN)) failPoints.push({ sigma_n: sigmaN, tau_f: r.peakTau, name: r.name, color: r.color });
+    if (!isNaN(sigmaN)) failPoints.push({ sigma_n: sigmaN, tau_f: r.peakTau, name: r.name, color: r.color, path: r.path });
     // update the σ_n cell in the table
     const row = document.querySelector(`#stats-body input[data-path="${CSS.escape(r.path)}"]`)?.closest('tr');
     if (row) row.cells[2].textContent = isNaN(sigmaN) ? '—' : sigmaN.toFixed(2);
   });
   plotFailureEnvelope(failPoints);
+  plotCohesionDensity(_lastStatsRows);   // overrides move the envelopes too
 }
 
 function parseCSVData(text) {

@@ -1,0 +1,25 @@
+# label: Agarwal et al. (2023)
+# ref: 38
+# simulant: LHS-1
+# condition: ambient
+# condition_detail: Laboratory atmosphere, 22 +/- 3 C, 40 +/- 10% RH
+# pressure_mbar: atmospheric
+# moisture: Oven-dried (residual not reported)
+# moisture_note: All equipment and simulant oven-dried before testing (Section 3); tested in air at 22 +/- 3 C, 40 +/- 10% RH.
+# pool_densities: yes
+# origin: Agarwal, Kuo, Jaksa, Scott (2023), 14th ANZ Conference on Geomechanics, Cairns,
+#   Fig. 3, read exactly from the PDF's vector graphics (LHS-1 series); reproduces Table 7
+#   (c = 5.8 kPa, phi = 38.6 deg).
+# density_note: Not stated. Derived from the reported initial relative density of 15% and the
+#   paper's own min/max densities (1.47 / 2.02 g/cm3, Table 5): rho = rho_min rho_max /
+#   (rho_max - Dr (rho_max - rho_min)) = 1.53 g/cm3.
+# notes: Direct shear to AS 1289.6.2.2 at 50 and 100 kPa normal stress, 3 tests each, in
+#   atmosphere (22 +/- 3 C, 40 +/- 10% RH). Stresses ~100x those of this study. Triaxial tests
+#   in the same paper gave negligible cohesion and phi = 42-52 deg.
+Density (g/cm3),Normal Stress (kPa),Shear Strength (kPa)
+1.53,49.86,42.93
+1.53,49.86,44.12
+1.53,49.86,50.03
+1.53,99.91,88.73
+1.53,99.91,82.82
+1.53,99.91,85.19

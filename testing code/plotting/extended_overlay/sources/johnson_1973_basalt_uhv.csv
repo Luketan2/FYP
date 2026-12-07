@@ -1,0 +1,31 @@
+# label: Johnson et al. (1973), basalt, UHV
+# condition: vacuum
+# condition_detail: Ultrahigh vacuum, 2-8 x 10^-9 torr; baked 1 month at 135 C
+# pressure_mbar: 2.7e-9, 1.1e-8
+# pressure_note: 2-8 x 10^-9 torr
+# moisture: Baked 1 month at 135 C, 10^-2 torr
+# moisture_note: Baked in a low-vacuum oven, inserted straight from the oven, and stirred during pump-down to maximise outgassing.
+# simulant: Basalt SLS (non-LHS-1)
+# pool_densities: yes
+# density: unknown
+# origin: Johnson, Roepke, Strebig (1973), US Bureau of Mines RI 7814, Table 1, 6-kg
+#   consolidation series (13 tests), stresses as tabulated (N/m2, to 100 Pa).
+# notes: Crushed Columbia River tholeiitic basalt, Apollo 11-like grading; torsional vane
+#   shear (Walker type), not direct shear; density not reported. UHV samples baked 1 month
+#   at 135 C / 10^-2 torr and tested at 2-8 x 10^-9 torr; atmosphere tests at <35% RH.
+#   Shear strength in UHV exceeded atmosphere in every test (+6 to +47%). Full Table 1 in
+#   Data/literature/bureau_of_mines_1973/table1.csv.
+Density (g/cm3),Normal Stress (kPa),Shear Strength (kPa)
+,8.9,10.1
+,8.9,10.1
+,8.9,10.1
+,8.9,10.1
+,8.9,10.1
+,7.5,7.7
+,6.0,5.8
+,4.5,4.2
+,4.5,4.2
+,4.5,4.2
+,4.5,4.2
+,3.0,2.2
+,1.5,1.0

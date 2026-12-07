@@ -1,11 +1,12 @@
 # Speed: 1 mm/min | Pitch: 8 mm/rev | SPR: 3200 | Direction: Forward
 # Saved: 2026-05-16T05:14:56.898Z
 # Sand Type: LHS1
-# Normal Force: 2.24649 N
+# Normal Force: 2.246 N
 # Shear Speed: 1 mm/min
 # Operator: Luke
 # Setup Description: V2
 # Notes: At mietas house outside
+# Metadata edited: 2026-09-12T02:05:29.000Z
 Displacement (mm),Shear Force (N)
 0.0016,-0.0116
 0.0032,-0.0128

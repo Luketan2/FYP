@@ -1,0 +1,54 @@
+# label: Millwater et al. (2022)
+# ref: 41
+# simulant: LHS-1
+# condition: ambient
+# condition_detail: Laboratory atmosphere (Florida), as stored (0.095 wt% water)
+# pressure_mbar: atmospheric
+# moisture: 0.095 wt% adsorbed water
+# moisture_note: Gravimetric, before and after oven drying (Long-Fox et al., 2022); stored in plastic buckets in an ambient lab (Florida).
+# pool_densities: yes
+# origin: raw test rows from Data/literature/long_fox/20210927_JLF-CM_LHS-1_9_23.xlsx
+#   ("Data Collection"). Published as Long-Fox et al. (2023), Adv. Space Res.,
+#   doi:10.1016/j.asr.2023.02.034, Fig. 7 (c = 0.311 +/- 0.027 kPa, phi = 31.49 +/- 3.67 deg,
+#   95% CI, 1.32 g/cm3); also in Millwater et al. (2022) LPSC 53 #2038 and as the undried
+#   set of Long-Fox et al. (2022) ASCE Earth & Space, Fig. 3.
+# notes: Exolith Lab (UCF) direct shear, tested 2021-09-23 by C. Millwater. 103.43 cm2 box,
+#   dead-weight normal loads 1-7 N, 5 repeats each. Density was not controlled; it is
+#   computed per test from the sample mass (1.27-1.36 g/cm3), so all 35 tests are pooled
+#   into one envelope at their mean density.
+Density (g/cm3),Normal Stress (kPa),Shear Strength (kPa)
+1.3419,0.09840,0.47376
+1.3093,0.09840,0.36740
+1.2994,0.09840,0.32873
+1.2734,0.09840,0.32873
+1.3085,0.09840,0.33840
+1.3124,0.19341,0.44475
+1.3208,0.19341,0.41574
+1.3158,0.19341,0.41574
+1.3399,0.19341,0.41574
+1.3584,0.19341,0.42541
+1.3096,0.28828,0.43508
+1.3378,0.28828,0.48342
+1.3225,0.28828,0.51243
+1.3150,0.28828,0.51243
+1.3191,0.28828,0.46409
+1.3543,0.38321,0.64779
+1.3274,0.38321,0.56077
+1.3030,0.38321,0.54143
+1.3382,0.38321,0.54143
+1.3044,0.38321,0.55110
+1.3115,0.47793,0.61878
+1.3152,0.47793,0.58978
+1.3236,0.47793,0.58978
+1.3427,0.47793,0.62845
+1.3150,0.47793,0.64779
+1.3178,0.57306,0.61878
+1.3393,0.57306,0.66712
+1.3131,0.57306,0.64779
+1.3229,0.57306,0.67679
+1.3159,0.57306,0.64779
+1.3326,0.66813,0.66712
+1.3288,0.66813,0.71547
+1.3244,0.66813,0.72514
+1.3171,0.66813,0.70580
+1.3198,0.66813,0.75414

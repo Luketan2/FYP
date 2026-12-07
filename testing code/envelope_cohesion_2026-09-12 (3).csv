@@ -1,0 +1,97 @@
+﻿# Direct shear export - failure envelope and cohesion vs density
+# Exported: 2026-09-12T02:46:28.090Z
+# Box: 60 x 60 mm (3600 mm2) | Sample height: 60 mm
+# Contact alignment: on (baseline 20 pts, 3 sigma, confirm 5) | Zero force at contact: on
+# Smoothing: Savitzky-Golay window 51 poly 3 | Stepper ripple removal: on (marked runs only, f0 from pitch, 6 harmonics, 6-cycle window)
+# Peak shear stress = maximum of the processed force curve / box area; normal stress = normal force / box area
+
+SHEAR STRESS VS NORMAL STRESS - SELECTED RUNS
+Series,File,Folder,Campaign,Condition,Density (g/cm3),Normal Force (N),Normal Force Source,Normal Stress (kPa),Peak Shear Stress (kPa),Displacement at Peak (mm),Stepper Ripple Removed,In Envelope
+1.4 g/cm³ · 0 N · no vac,shear_test_31-07-2026_15-19-02.csv,campaigns/007_1.4gcm/0N,007_1.4gcm,ambient,1.4,0,file,0,0.35949473,2.8785,no,yes
+1.4 g/cm³ · 0 N · no vac,shear_test_31-07-2026_15-39-21.csv,campaigns/007_1.4gcm/0N,007_1.4gcm,ambient,1.4,0,file,0,0.47432823,1.8267,no,yes
+1.4 g/cm³ · 0 N · no vac,shear_test_31-07-2026_15-53-05.csv,campaigns/007_1.4gcm/0N,007_1.4gcm,ambient,1.4,0,file,0,0.38976296,3.8934,no,yes
+1.4 g/cm³ · 0.53955 N · no vac,shear_test_31-07-2026_16-19-28.csv,campaigns/007_1.4gcm/0.5N,007_1.4gcm,ambient,1.4,0.53955,file,0.149875,0.4983055,3.3334,no,yes
+1.4 g/cm³ · 0.53955 N · no vac,shear_test_31-07-2026_16-26-01.csv,campaigns/007_1.4gcm/0.5N,007_1.4gcm,ambient,1.4,0.53955,file,0.149875,0.37442162,3.0168,no,yes
+1.4 g/cm³ · 0.53955 N · no vac,shear_test_31-07-2026_16-32-47.csv,campaigns/007_1.4gcm/0.5N,007_1.4gcm,ambient,1.4,0.53955,file,0.149875,0.47841475,3.2184,no,yes
+1.4 g/cm³ · 0.53955 N · no vac,shear_test_31-07-2026_16-39-41.csv,campaigns/007_1.4gcm/0.5N,007_1.4gcm,ambient,1.4,0.53955,file,0.149875,0.46412604,2.5785,no,yes
+1.4 g/cm³ · 1.393 N · no vac,shear_test_31-07-2026_16-46-52.csv,campaigns/007_1.4gcm/1.4N,007_1.4gcm,ambient,1.4,1.393,file,0.38694444,0.62799243,3.7768,no,yes
+1.4 g/cm³ · 1.393 N · no vac,shear_test_31-07-2026_16-53-20.csv,campaigns/007_1.4gcm/1.4N,007_1.4gcm,ambient,1.4,1.393,file,0.38694444,0.54194842,3.1184,no,yes
+1.4 g/cm³ · 1.393 N · no vac,shear_test_31-07-2026_16-59-55.csv,campaigns/007_1.4gcm/1.4N,007_1.4gcm,ambient,1.4,1.393,file,0.38694444,0.58042846,3.6535,no,yes
+1.4 g/cm³ · 2.246 N · no vac,shear_test_31-07-2026_17-06-24.csv,campaigns/007_1.4gcm/2.2N,007_1.4gcm,ambient,1.4,2.246,file,0.62388889,0.73769452,3.6768,no,yes
+1.4 g/cm³ · 2.246 N · no vac,shear_test_31-07-2026_17-12-40.csv,campaigns/007_1.4gcm/2.2N,007_1.4gcm,ambient,1.4,2.246,file,0.62388889,0.75930356,3.6567,no,yes
+1.4 g/cm³ · 2.246 N · no vac,shear_test_31-07-2026_17-18-55.csv,campaigns/007_1.4gcm/2.2N,007_1.4gcm,ambient,1.4,2.246,file,0.62388889,0.72956501,3.4584,no,yes
+1.5 g/cm³ · 0 N · no vac,shear_test_31-07-2026_11-59-25.csv,campaigns/006_1.5gcm/0N,006_1.5gcm,ambient,1.5,0,file,0,0.42563676,3.3018,no,yes
+1.5 g/cm³ · 0 N · no vac,shear_test_31-07-2026_12-07-26.csv,campaigns/006_1.5gcm/0N,006_1.5gcm,ambient,1.5,0,file,0,0.45265519,2.0533,no,yes
+1.5 g/cm³ · 0 N · no vac,shear_test_31-07-2026_12-21-43.csv,campaigns/006_1.5gcm/0N,006_1.5gcm,ambient,1.5,0,file,0,0.47864328,2.6567,no,yes
+1.5 g/cm³ · 0.53955 N · no vac,shear_test_31-07-2026_12-32-04.csv,campaigns/006_1.5gcm/0.5N,006_1.5gcm,ambient,1.5,0.53955,file,0.149875,0.6440392,2.3934,no,yes
+1.5 g/cm³ · 0.53955 N · no vac,shear_test_31-07-2026_12-41-29.csv,campaigns/006_1.5gcm/0.5N,006_1.5gcm,ambient,1.5,0.53955,file,0.149875,0.58909884,3.0784,no,yes
+1.5 g/cm³ · 0.53955 N · no vac,shear_test_31-07-2026_12-49-30.csv,campaigns/006_1.5gcm/0.5N,006_1.5gcm,ambient,1.5,0.53955,file,0.149875,0.64751636,2.5783,no,yes
+1.5 g/cm³ · 1.393 N · no vac,shear_test_31-07-2026_13-07-36.csv,campaigns/006_1.5gcm/1.4N,006_1.5gcm,ambient,1.5,1.393,file,0.38694444,0.8590296,2.3001,no,yes
+1.5 g/cm³ · 1.393 N · no vac,shear_test_31-07-2026_13-23-44.csv,campaigns/006_1.5gcm/1.4N,006_1.5gcm,ambient,1.5,1.393,file,0.38694444,0.81073515,2.2534,no,yes
+1.5 g/cm³ · 1.393 N · no vac,shear_test_31-07-2026_13-32-24.csv,campaigns/006_1.5gcm/1.4N,006_1.5gcm,ambient,1.5,1.393,file,0.38694444,0.75169299,2.8217,no,yes
+1.5 g/cm³ · 1.4 N ·vac,shear_test_08-09-2026_16-46-14.csv,campaigns/011_1.5gcm_vac/1.4N,011_1.5gcm_vac,ambient,1.5,1.393,file,0.38694444,0.71115652,4.5752,no,yes
+1.5 g/cm³ · 2.246 N · no vac,shear_test_31-07-2026_13-45-15.csv,campaigns/006_1.5gcm/2.2N,006_1.5gcm,ambient,1.5,2.246,file,0.62388889,1.0170806,3.2667,no,yes
+1.5 g/cm³ · 2.246 N · no vac,shear_test_31-07-2026_14-05-48.csv,campaigns/006_1.5gcm/2.2N,006_1.5gcm,ambient,1.5,2.246,file,0.62388889,1.0865529,2.6401,no,yes
+1.5 g/cm³ · 2.246 N · no vac,shear_test_31-07-2026_14-14-19.csv,campaigns/006_1.5gcm/2.2N,006_1.5gcm,ambient,1.5,2.246,file,0.62388889,0.99908902,2.7368,no,yes
+1.7 g/cm³ · 0 N · no vac,shear_test_15-05-2026_12-31-33.csv,campaigns/005_1.7gcm/0N,005_1.7gcm,ambient,1.7,0,file,0,0.88091875,1.01,no,yes
+1.7 g/cm³ · 0 N · no vac,shear_test_15-05-2026_13-08-26.csv,campaigns/005_1.7gcm/0N,005_1.7gcm,ambient,1.7,0,file,0,0.90084332,1.3833,no,yes
+1.7 g/cm³ · 0 N · no vac,shear_test_15-05-2026_13-24-27.csv,campaigns/005_1.7gcm/0N,005_1.7gcm,ambient,1.7,0,file,0,0.96334163,0.9934,no,yes
+1.7 g/cm³ · 0.53955 N · no vac,shear_test_15-05-2026_15-55-18.csv,campaigns/005_1.7gcm/0.5N,005_1.7gcm,ambient,1.7,0.53955,file,0.149875,1.1504261,1.3567,no,yes
+1.7 g/cm³ · 0.53955 N · no vac,shear_test_16-05-2026_12-56-07.csv,campaigns/005_1.7gcm/0.5N,005_1.7gcm,ambient,1.7,0.53955,file,0.149875,1.301917,1.0133,no,yes
+1.7 g/cm³ · 0.53955 N · no vac,shear_test_16-05-2026_13-14-20.csv,campaigns/005_1.7gcm/0.5N,005_1.7gcm,ambient,1.7,0.53955,file,0.149875,1.2637688,1.4067,no,yes
+1.7 g/cm³ · 1.393 N · no vac,shear_test_16-05-2026_13-49-54.csv,campaigns/005_1.7gcm/1.4N,005_1.7gcm,ambient,1.7,1.393,file,0.38694444,1.6457347,1.5101,no,yes
+1.7 g/cm³ · 1.393 N · no vac,shear_test_16-05-2026_14-08-32.csv,campaigns/005_1.7gcm/1.4N,005_1.7gcm,ambient,1.7,1.393,file,0.38694444,1.6917295,1.3417,no,yes
+1.7 g/cm³ · 1.393 N · no vac,shear_test_16-05-2026_14-27-42.csv,campaigns/005_1.7gcm/1.4N,005_1.7gcm,ambient,1.7,1.393,file,0.38694444,1.7601225,0.7651,no,yes
+1.7 g/cm³ · 2.246 N · no vac,shear_test_16-05-2026_14-41-11.csv,campaigns/005_1.7gcm/2.2N,005_1.7gcm,ambient,1.7,2.246,file,0.62388889,2.153246,1.3417,no,yes
+1.7 g/cm³ · 2.246 N · no vac,shear_test_16-05-2026_14-58-03.csv,campaigns/005_1.7gcm/2.2N,005_1.7gcm,ambient,1.7,2.246,file,0.62388889,2.2022554,1.5283,no,yes
+1.7 g/cm³ · 2.246 N · no vac,shear_test_16-05-2026_15-06-47.csv,campaigns/005_1.7gcm/2.2N,005_1.7gcm,ambient,1.7,2.246,file,0.62388889,2.0016224,1.1934,no,yes
+1.5 g/cm³ · 0 N · vac,shear_test_01-09-2026_12-15-27.csv,campaigns/011_1.5gcm_vac/0N,011_1.5gcm_vac,vacuum,1.5,0,file,0,0.31470285,3.8151,yes,yes
+1.5 g/cm³ · 0 N · vac,shear_test_01-09-2026_13-06-50.csv,campaigns/011_1.5gcm_vac/0N,011_1.5gcm_vac,vacuum,1.5,0,file,0,0.41563807,2.1568,yes,yes
+1.5 g/cm³ · 0 N · vac,shear_test_08-09-2026_12-01-28.csv,campaigns/011_1.5gcm_vac/0N,011_1.5gcm_vac,vacuum,1.5,0,file,0,0.43546413,1.5483,no,yes
+1.5 g/cm³ · 0 N · vac,shear_test_09-09-2026_12-07-50.csv,campaigns/011_1.5gcm_vac/0N,011_1.5gcm_vac,vacuum,1.5,0,file,0,0.45419457,4.56,no,yes
+1.5 g/cm³ · 0.53955 N · vac,shear_test_09-09-2026_12-58-17.csv,campaigns/011_1.5gcm_vac/0.5N,011_1.5gcm_vac,vacuum,1.5,0.53955,file,0.149875,0.53602505,3.7001,no,yes
+1.5 g/cm³ · 0.53955 N · vac,shear_test_09-09-2026_13-44-17.csv,campaigns/011_1.5gcm_vac/0.5N,011_1.5gcm_vac,vacuum,1.5,0.53955,file,0.149875,0.70105877,2.46,no,yes
+LHS1 1.5gcm· 0.5 N · vac,shear_test_09-09-2026_16-17-16.csv,campaigns/011_1.5gcm_vac/0.5N,011_1.5gcm_vac,vacuum,1.5,0.53955,file,0.149875,0.61631246,2.2916,no,yes
+1.5 g/cm³ · 1.393 N · vac,shear_test_01-09-2026_15-46-31.csv,campaigns/011_1.5gcm_vac/1.4N,011_1.5gcm_vac,vacuum,1.5,1.393,file,0.38694444,0.58830943,5.0884,yes,yes
+1.5 g/cm³ · 1.393 N · vac,shear_test_08-09-2026_17-38-44.csv,campaigns/011_1.5gcm_vac/1.4N,011_1.5gcm_vac,vacuum,1.5,1.393,file,0.38694444,0.79288162,1.8484,no,yes
+1.5 g/cm³ · 1.393 N · vac,shear_test_09-09-2026_17-02-08.csv,campaigns/011_1.5gcm_vac/1.4N,011_1.5gcm_vac,vacuum,1.5,1.393,file,0.38694444,0.82440279,2.7384,no,yes
+1.5 g/cm³ · 2.246 N · vac,shear_test_04-09-2026_17-23-05.csv,campaigns/011_1.5gcm_vac/2.2N,011_1.5gcm_vac,vacuum,1.5,2.246,file,0.62388889,0.98220519,4.7801,no,yes
+1.5 g/cm³ · 2.246 N · vac,shear_test_08-09-2026_13-16-12.csv,campaigns/011_1.5gcm_vac/2.2N,011_1.5gcm_vac,vacuum,1.5,2.246,file,0.62388889,0.9535463,2.4351,no,yes
+1.5 g/cm³ · 2.246 N · vac,shear_test_08-09-2026_14-17-13.csv,campaigns/011_1.5gcm_vac/2.2N,011_1.5gcm_vac,vacuum,1.5,2.246,file,0.62388889,0.85914815,4.0301,no,yes
+1.7 g/cm³ · 0 N · vac,shear_test_01-09-2026_14-40-45.csv,campaigns/012_1.7gcm_vac/0N,012_1.7gcm_vac,vacuum,1.7,0,file,0,0.70578789,1.4717,yes,yes
+1.7 g/cm³ · 0 N · vac,shear_test_03-09-2026_11-49-35.csv,campaigns/012_1.7gcm_vac/0N,012_1.7gcm_vac,vacuum,1.7,0,file,0,0.91755606,0.74,no,yes
+1.7 g/cm³ · 0 N · vac,shear_test_04-09-2026_18-14-43.csv,campaigns/012_1.7gcm_vac/0N,012_1.7gcm_vac,vacuum,1.7,0,file,0,0.95624664,0.5083,no,yes
+1.7 g/cm³ · 0.53955 N · vac,shear_test_03-09-2026_13-26-41.csv,campaigns/012_1.7gcm_vac/0.5N,012_1.7gcm_vac,vacuum,1.7,0.53955,file,0.149875,0.73428665,1.0184,no,yes
+1.7 g/cm³ · 0.53955 N · vac,shear_test_04-09-2026_14-22-49.csv,campaigns/012_1.7gcm_vac/0.5N,012_1.7gcm_vac,vacuum,1.7,0.53955,file,0.149875,1.2065156,0.9667,no,yes
+1.7 g/cm³ · 0.53955 N · vac,shear_test_10-09-2026_13-23-31.csv,campaigns/012_1.7gcm_vac/0.5N,012_1.7gcm_vac,vacuum,1.7,0.53955,file,0.149875,0.90495022,0.9034,no,yes
+1.7 g/cm³ · 1.393 N · vac,shear_test_03-09-2026_15-39-26.csv,campaigns/012_1.7gcm_vac/1.4N,012_1.7gcm_vac,vacuum,1.7,1.393,file,0.38694444,1.3566662,1.65,no,yes
+1.7 g/cm³ · 1.393 N · vac,shear_test_04-09-2026_15-13-45.csv,campaigns/012_1.7gcm_vac/1.4N,012_1.7gcm_vac,vacuum,1.7,1.393,file,0.38694444,1.3216637,1.1321,no,yes
+1.7 g/cm³ · 1.393 N · vac,shear_test_04-09-2026_18-48-42.csv,campaigns/012_1.7gcm_vac/1.4N,012_1.7gcm_vac,vacuum,1.7,1.393,file,0.38694444,1.587856,1.1551,no,yes
+1.7 g/cm³ · 2.246 N · vac,shear_test_10-09-2026_14-15-27.csv,campaigns/012_1.7gcm_vac/2.2N,012_1.7gcm_vac,vacuum,1.7,2.246,file,0.62388889,1.528018,1.6084,no,yes
+1.7 g/cm³ · 2.246 N · vac,shear_test_10-09-2026_15-10-20.csv,campaigns/012_1.7gcm_vac/2.2N,012_1.7gcm_vac,vacuum,1.7,2.246,file,0.62388889,1.3389722,1.8068,no,yes
+1.7 g/cm³ · 2.246 N · vac,shear_test_11-09-2026_13-07-39.csv,campaigns/012_1.7gcm_vac/2.2N,012_1.7gcm_vac,vacuum,1.7,2.246,file,0.62388889,1.5009283,0.7083,no,yes
+
+FAILURE ENVELOPE FIT - PER CAMPAIGN FOLDER
+Campaign,Runs,Distinct Normal Stresses,Normal Stress Min (kPa),Normal Stress Max (kPa),Cohesion c (kPa),c Std Error (kPa),Friction Angle phi (deg),tan(phi),R2
+005_1.7gcm,12,4,0,0.62388889,0.93456153,0.031780515,62.542347,1.9244535,0.98094025
+006_1.5gcm,12,4,0,0.62388889,0.46655001,0.018438185,42.252075,0.90840213,0.97148434
+007_1.4gcm,13,4,0,0.62388889,0.38691228,0.020246184,28.669219,0.54678597,0.89696266
+011_1.5gcm_vac,14,4,0,0.62388889,0.43501581,0.034474094,38.655916,0.79988859,0.85459019
+012_1.7gcm_vac,12,4,0,0.62388889,0.86042638,0.080357263,47.001599,1.0724287,0.71427586
+
+FAILURE ENVELOPE FIT - ALL SELECTED RUNS POOLED
+Cohesion c (kPa),c Std Error (kPa),Friction Angle phi (deg),tan(phi),R2,Runs
+0.59926007,0.076034152,46.908247,1.0689316,0.30650098,63
+
+COHESION VS DENSITY - ONE ENVELOPE PER DENSITY
+Condition,Density (g/cm3),Runs,Distinct Normal Stresses,Normal Stress Min (kPa),Normal Stress Max (kPa),Cohesion c (kPa),c Std Error (kPa),Friction Angle phi (deg),Envelope R2,In Exponential Fit
+ambient,1.4,13,4,0,0.62388889,0.38691228,0.020246184,28.669219,0.89696266,yes
+ambient,1.5,13,4,0,0.62388889,0.46249115,0.022414503,41.809825,0.95331725,yes
+ambient,1.7,12,4,0,0.62388889,0.93456153,0.031780515,62.542347,0.98094025,yes
+vacuum,1.5,13,4,0,0.62388889,0.43616649,0.035855157,38.840199,0.85589928,yes
+vacuum,1.7,12,4,0,0.62388889,0.86042638,0.080357263,47.001599,0.71427586,yes
+
+COHESION VS DENSITY - EXPONENTIAL FIT c = A * exp(B * density)
+Condition,A (kPa),B (cm3/g),R2 (ln c),Densities,Note
+ambient,0.0053533206,3.0221199,0.98026575,3,
+vacuum,0.0026711092,3.3970201,,2,only 2 densities - curve passes through both exactly

@@ -1,0 +1,736 @@
+<title>LHS-1 Shear Literature</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --ground: #F3F5F7;
+    --panel: #FFFFFF;
+    --ink: #18202C;
+    --muted: #5A6575;
+    --faint: #8792A2;
+    --rule: #D5DBE2;
+    --grid: #E6EAEE;
+    --focus: #1F4E9C;
+    --hover: #EEF2F6;
+    --amb-bg: #F4EBDC; --amb-ink: #7A5410;
+    --vac-bg: #E3E6F7; --vac-ink: #2E3A8C;
+    --dry-bg: #F7E3DC; --dry-ink: #8A3A1C;
+    --serif: "Source Serif 4", "Times New Roman", Georgia, serif;
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #10141A; --panel: #171C24; --ink: #E3E8EF; --muted: #9AA5B5; --faint: #6F7A8A;
+      --rule: #2B333F; --grid: #232A34; --focus: #82A8F0; --hover: #1E2530;
+      --amb-bg: #3A2F1C; --amb-ink: #E9C98A;
+      --vac-bg: #262B4A; --vac-ink: #B3BCF5;
+      --dry-bg: #402820; --dry-ink: #F1B39A;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #10141A; --panel: #171C24; --ink: #E3E8EF; --muted: #9AA5B5; --faint: #6F7A8A;
+    --rule: #2B333F; --grid: #232A34; --focus: #82A8F0; --hover: #1E2530;
+    --amb-bg: #3A2F1C; --amb-ink: #E9C98A;
+    --vac-bg: #262B4A; --vac-ink: #B3BCF5;
+    --dry-bg: #402820; --dry-ink: #F1B39A;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 14px/1.5 var(--sans); }
+  .wrap { max-width: 1480px; margin: 0 auto; padding-inline: 20px; padding-block: 20px 36px; display: grid; gap: 16px; }
+  header { display: grid; gap: 4px; }
+  h1 { margin: 0; font: 650 26px/1.2 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); max-width: 82ch; }
+
+  .layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1020px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+  .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+  .side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px);
+          display: flex; flex-direction: column; overflow-y: auto; }
+  @media (max-width: 1020px) { .side { position: static; max-height: none; } }
+  .side-head { padding: 14px 14px 10px; display: grid; gap: 12px; border-bottom: 1px solid var(--rule); }
+  details.filters { padding: 0; font-size: 13px; color: var(--ink); display: grid; gap: 12px; }
+  details.filters[open] { padding-bottom: 2px; }
+  details.filters > summary { cursor: pointer; color: var(--muted); width: fit-content; margin-bottom: 10px; }
+  details.filters .group + .group { margin-top: 12px; }
+  .read { font: 500 12px var(--mono); color: var(--ink); text-transform: none; letter-spacing: 0; margin-left: 6px; }
+  .dual { position: relative; height: 24px; margin: 0 7px; }
+  .dual::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 3px; border-radius: 2px; background: var(--rule); }
+  .dual .fill { position: absolute; top: 11px; height: 3px; border-radius: 2px; background: var(--ink); }
+  .dual input[type=range] { position: absolute; inset: 0; width: 100%; height: 24px; margin: 0; background: none;
+                            pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .dual input[type=range]::-webkit-slider-runnable-track { background: transparent; height: 24px; }
+  .dual input[type=range]::-moz-range-track { background: transparent; }
+  .dual input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 16px; height: 16px;
+                            margin-top: 4px; border-radius: 50%; background: var(--ink); border: 2px solid var(--panel); cursor: pointer; }
+  .dual input[type=range]::-moz-range-thumb { pointer-events: auto; width: 13px; height: 13px; border-radius: 50%;
+                            background: var(--ink); border: 2px solid var(--panel); cursor: pointer; }
+  .dual input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .dual input[type=range]:focus-visible::-moz-range-thumb { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .unk { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .match { font-size: 12.5px; color: var(--muted); }
+  .match b { color: var(--ink); font-weight: 600; }
+  .envs label.out { opacity: 0.4; text-decoration: line-through; }
+  .side-list { padding: 6px 6px 10px; }
+
+  .label { font: 600 11.5px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .group { display: grid; gap: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+          border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer;
+          font: 500 12.5px/1.2 var(--sans); user-select: none; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip .n { font: 400 11.5px var(--mono); color: var(--muted); }
+  .chip:has(input:checked) { border-color: var(--ink); }
+  .chip:has(input:not(:checked)) { color: var(--faint); border-style: dashed; }
+  .chip.cat-ambient:has(input:checked) { background: var(--amb-bg); color: var(--amb-ink); border-color: transparent; }
+  .chip.cat-vacuum:has(input:checked)  { background: var(--vac-bg); color: var(--vac-ink); border-color: transparent; }
+  .chip.cat-dried:has(input:checked)   { background: var(--dry-bg); color: var(--dry-ink); border-color: transparent; }
+  .row-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn { font: 500 12.5px/1.2 var(--sans); padding: 6px 10px; border-radius: 4px; border: 1px solid var(--rule);
+         background: var(--panel); color: var(--ink); cursor: pointer; }
+  .btn:hover { background: var(--hover); }
+  .chip:has(input:focus-visible), .btn:focus-visible, .src input:focus-visible, select:focus-visible,
+  .envs input:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .src { border-radius: 5px; padding: 8px 8px 8px 6px; display: grid; gap: 4px; }
+  .src:hover { background: var(--hover); }
+  .src.off { opacity: 0.55; }
+  .src.filtered { opacity: 0.35; }
+  .src-top { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .src-top input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+  .sym { width: 18px; height: 18px; display: block; }
+  .src-name { font-weight: 500; line-height: 1.3; min-width: 0; }
+  .only { font: 500 11px var(--sans); color: var(--muted); background: none; border: 0; cursor: pointer; padding: 2px 4px; border-radius: 3px; }
+  .only:hover { color: var(--ink); background: var(--rule); }
+  .src-env { padding-left: 52px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .src-env b { color: var(--ink); font-weight: 500; }
+  .src-meta { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center; padding-left: 52px; font-size: 12px; color: var(--muted); }
+  .badge { font: 600 10.5px/1.6 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; padding: 0 7px; border-radius: 3px; }
+  .badge.ambient { background: var(--amb-bg); color: var(--amb-ink); }
+  .badge.vacuum { background: var(--vac-bg); color: var(--vac-ink); }
+  .badge.dried { background: var(--dry-bg); color: var(--dry-ink); }
+  .envs { display: flex; flex-wrap: wrap; gap: 4px 10px; padding-left: 52px; font: 12px var(--mono); }
+  .envs label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+  details { padding-left: 52px; font-size: 12px; color: var(--muted); }
+  details summary { cursor: pointer; color: var(--muted); width: fit-content; }
+  details p { margin: 4px 0 0; max-width: 60ch; }
+  details b { color: var(--ink); font-weight: 500; }
+
+  /* one plot per row: at half width the axes and legends get too small to read */
+  .plots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .plot-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; padding: 12px 14px 0; }
+  .plot-head h2 { margin: 0; font: 600 15px/1.3 var(--serif); }
+  .plot-head .ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+  .plot-head select { font: 12.5px var(--sans); padding: 3px 6px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--ink); }
+  .plot-head label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+  .plot { width: 100%; height: 600px; }
+  @media (max-width: 600px) { .plot { height: 420px; } }
+  .under { padding: 0 14px 12px; display: grid; gap: 6px; font-size: 12.5px; color: var(--muted); }
+  .under:empty { display: none; }
+  .eqs { display: grid; gap: 3px; }
+  .eq { display: flex; gap: 8px; align-items: baseline; }
+  .eq .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; transform: translateY(1px); }
+  .eq i { font-family: var(--serif); color: var(--ink); }
+  .note { color: var(--muted); }
+  .note b { color: var(--ink); font-weight: 500; }
+
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th:nth-child(-n+5), td:nth-child(-n+5) { text-align: left; }
+  td:nth-child(5) { white-space: normal; min-width: 14ch; max-width: 26ch; }
+  /* no uppercase here: it turns ρ, σ and φ into P, Σ and Φ */
+  th { font: 600 12px/1.3 var(--sans); color: var(--muted); cursor: pointer; user-select: none; }
+  th[aria-sort="ascending"]::after { content: " \25B2"; }
+  th[aria-sort="descending"]::after { content: " \25BC"; }
+  td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  td:first-child, td:nth-child(2), td:nth-child(3), td:nth-child(5) { font-family: var(--sans); }
+  footer { color: var(--muted); font-size: 12px; max-width: 100ch; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>LHS-1 shear strength literature</h1>
+    <p class="lede">Direct shear results for LHS-1 from this study and the literature, plus one basalt
+      simulant for context. Turn sources, test conditions and individual densities on and off, or narrow
+      everything by pressure, moisture, normal stress and density with the range filters; all four
+      plots and the table follow the selection. Line style marks the test condition:
+      solid = ambient, dashed = vacuum, dotted = dried at atmospheric pressure.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="panel side" aria-label="Data selection">
+      <div class="side-head">
+        <div class="group">
+          <span class="label">Test condition</span>
+          <div class="chips" id="cats"></div>
+        </div>
+        <div class="group">
+          <span class="label">Simulant</span>
+          <div class="chips" id="sims"></div>
+        </div>
+        <div class="group">
+          <span class="label">Data</span>
+          <div class="chips" id="kinds"></div>
+        </div>
+        <details class="filters" id="filters" open>
+          <summary class="label">Range filters</summary>
+          <div class="group">
+            <span class="label">Pressure</span>
+            <div class="chips" id="press"></div>
+          </div>
+          <div class="group">
+            <span class="label">Moisture</span>
+            <div class="chips" id="moist"></div>
+          </div>
+          <div class="group">
+            <span class="label">Normal stress tested</span>
+            <div class="chips" id="stress"></div>
+          </div>
+          <div class="group">
+            <span class="label">Density<span class="read" id="rho-read"></span></span>
+            <div class="dual">
+              <div class="fill" id="rho-fill"></div>
+              <input type="range" id="rho-lo" step="0.01" aria-label="Minimum density (g/cm³)">
+              <input type="range" id="rho-hi" step="0.01" aria-label="Maximum density (g/cm³)">
+            </div>
+            <label class="unk" for="rho-unk"><input type="checkbox" id="rho-unk"> Include sources that report no density</label>
+          </div>
+        </details>
+        <div class="match" id="match" aria-live="polite"></div>
+        <div class="row-btns">
+          <button type="button" class="btn" id="clearf">Clear filters</button>
+          <button type="button" class="btn" id="all">Select all</button>
+          <button type="button" class="btn" id="none">Clear all</button>
+          <button type="button" class="btn" id="reset">Reset view</button>
+        </div>
+      </div>
+      <div class="side-list" id="list"></div>
+    </aside>
+
+    <main style="display:grid; gap:16px; min-width:0">
+      <div class="plots">
+        <section class="panel" aria-labelledby="h-env">
+          <div class="plot-head">
+            <h2 id="h-env">Failure envelopes</h2>
+            <div class="ctl">
+              <label for="window">Stress window
+                <select id="window">
+                  <option value="own">This study's range</option>
+                  <option value="all">Fit all selected</option>
+                </select>
+              </label>
+              <label for="colourby">Colour
+                <select id="colourby">
+                  <option value="source">by source</option>
+                  <option value="density">by density</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="plot" id="p-env"></div>
+          <div class="under" id="u-env"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-log">
+          <div class="plot-head">
+            <h2 id="h-log">Failure envelopes, log–log (every stress range)</h2>
+            <div class="ctl"><span>Dotted grey: τ = σₙ</span></div>
+          </div>
+          <div class="plot" id="p-log"></div>
+          <div class="under" id="u-log"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-coh">
+          <div class="plot-head">
+            <h2 id="h-coh">Cohesion vs density</h2>
+            <div class="ctl">
+              <label for="cohlog"><input type="checkbox" id="cohlog"> Log scale</label>
+              <label for="cohhigh"><input type="checkbox" id="cohhigh"> Include high-stress tests</label>
+            </div>
+          </div>
+          <div class="plot" id="p-coh"></div>
+          <div class="under" id="u-coh"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-phi">
+          <div class="plot-head">
+            <h2 id="h-phi">Internal friction angle vs density</h2>
+            <div class="ctl"><label for="phifit"><input type="checkbox" id="phifit" checked> Show fits</label></div>
+          </div>
+          <div class="plot" id="p-phi"></div>
+          <div class="under" id="u-phi"></div>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="h-tbl">
+        <div class="plot-head"><h2 id="h-tbl">Selected envelopes</h2><div class="ctl"><span id="tbl-count"></span></div></div>
+        <div class="tbl-wrap" style="padding: 4px 4px 10px"><table id="tbl"></table></div>
+      </section>
+      <footer id="foot"></footer>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script>
+const DATA = {"sources": [{"key": "ambient", "label": "This study, ambient", "simulant": "LHS-1", "category": "ambient", "condition_detail": "Laboratory atmosphere", "p_lo": 1013.25, "p_hi": 1013.25, "p_atm": true, "pressure_note": "", "moisture": "Not measured", "moisture_note": "LHS-1 as received; 21-22 C. Drying and humidity were not recorded.", "moisture_state": "unknown", "kind": "tests", "marker": "o", "pool": false, "density_known": true, "zero_intercept": false, "stress_lo": 0.0, "stress_hi": 0.62388889, "high_stress": false, "n_tests": 37, "origin": "Direct Shear GUI export, plotting/combined/envelope_combined.csv", "notes": "60 x 60 mm box; runs marked In Envelope in the export, applied loads up to 2.2 N, excluded runs left out.", "density_note": "", "envelopes": [{"dens": 1.4, "rho_lo": 1.4, "rho_hi": 1.4, "n": 13, "c": 0.3869122768092452, "se_c": 0.020246182978848386, "phi": 28.669219586611387, "se_phi": 2.464637271915202, "r2": 0.8969626679180597, "sig_lo": null, "sig_hi": null, "pts": [[0.0, 0.3595], [0.0, 0.4743], [0.0, 0.3898], [0.1499, 0.4983], [0.1499, 0.3744], [0.1499, 0.4784], [0.1499, 0.4641], [0.3869, 0.628], [0.3869, 0.5419], [0.3869, 0.5804], [0.6239, 0.7377], [0.6239, 0.7593], [0.6239, 0.7296]]}, {"dens": 1.5, "rho_lo": 1.5, "rho_hi": 1.5, "n": 12, "c": 0.4665500125711129, "se_c": 0.01843818728858742, "phi": 42.252074368162944, "se_phi": 1.544953848027541, "r2": 0.9714843326911752, "sig_lo": null, "sig_hi": null, "pts": [[0.0, 0.4256], [0.0, 0.4527], [0.0, 0.4786], [0.1499, 0.644], [0.1499, 0.5891], [0.1499, 0.6475], [0.3869, 0.859], [0.3869, 0.8107], [0.3869, 0.7517], [0.6239, 1.0171], [0.6239, 1.0866], [0.6239, 0.9991]]}, {"dens": 1.7, "rho_lo": 1.7, "rho_hi": 1.7, "n": 12, "c": 0.9345615292793594, "se_c": 0.03178050967170082, "phi": 62.54234698122851, "se_phi": 1.0333421704302945, "r2": 0.9809402591477367, "sig_lo": null, "sig_hi": null, "pts": [[0.0, 0.8809], [0.0, 0.9008], [0.0, 0.9633], [0.1499, 1.1504], [0.1499, 1.3019], [0.1499, 1.2638], [0.3869, 1.6457], [0.3869, 1.6917], [0.3869, 1.7601], [0.6239, 2.1532], [0.6239, 2.2023], [0.6239, 2.0016]]}]}, {"key": "vacuum", "label": "This study, vacuum", "simulant": "LHS-1", "category": "vacuum", "condition_detail": "Vacuum chamber, about 2-6 mbar at the start of each run (run notes)", "p_lo": 2.3, "p_hi": 5.9, "p_atm": false, "pressure_note": "Chamber pressure at the start of each run, from the run notes (2.3-5.9 mbar); it fell further during some runs.", "moisture": "Not measured", "moisture_note": "LHS-1 as received, not baked; outgassed only during pump-down (one run held 28 min before starting).", "moisture_state": "unknown", "kind": "tests", "marker": "s", "pool": false, "density_known": true, "zero_intercept": false, "stress_lo": 0.0, "stress_hi": 0.62388889, "high_stress": false, "n_tests": 25, "origin": "Direct Shear GUI export, plotting/combined/envelope_combined.csv", "notes": "60 x 60 mm box; runs marked In Envelope in the export, applied loads up to 2.2 N, excluded runs left out.", "density_note": "", "envelopes": [{"dens": 1.5, "rho_lo": 1.5, "rho_hi": 1.5, "n": 13, "c": 0.4361664880915288, "se_c": 0.03585515701207758, "phi": 38.84019891294025, "se_phi": 3.4625849930375177, "r2": 0.8558992776061022, "sig_lo": null, "sig_hi": null, "pts": [[0.0, 0.3147], [0.0, 0.4156], [0.0, 0.4355], [0.0, 0.4542], [0.1499, 0.536], [0.1499, 0.7011], [0.1499, 0.6163], [0.3869, 0.5883], [0.3869, 0.7929], [0.3869, 0.8244], [0.6239, 0.9822], [0.6239, 0.9535], [0.6239, 0.8591]]}, {"dens": 1.7, "rho_lo": 1.7, "rho_hi": 1.7, "n": 12, "c": 0.8604263768797185, "se_c": 0.08035726361109952, "phi": 47.00159988932654, "se_phi": 5.715736653791334, "r2": 0.7142758597208394, "sig_lo": null, "sig_hi": null, "pts": [[0.0, 0.7058], [0.0, 0.9176], [0.0, 0.9562], [0.1499, 0.7343], [0.1499, 1.2065], [0.1499, 0.905], [0.3869, 1.3567], [0.3869, 1.3217], [0.3869, 1.5879], [0.6239, 1.528], [0.6239, 1.339], [0.6239, 1.5009]]}]}, {"key": "agarwal_2023_LHS-1", "label": "Agarwal et al. (2023)", "simulant": "LHS-1", "category": "ambient", "condition_detail": "Laboratory atmosphere, 22 +/- 3 C, 40 +/- 10% RH", "p_lo": 1013.25, "p_hi": 1013.25, "p_atm": true, "pressure_note": "", "moisture": "Oven-dried (residual not reported)", "moisture_note": "All equipment and simulant oven-dried before testing (Section 3); tested in air at 22 +/- 3 C, 40 +/- 10% RH.", "moisture_state": "dried", "kind": "tests", "marker": "D", "pool": true, "density_known": true, "zero_intercept": false, "stress_lo": 49.86, "stress_hi": 99.91, "high_stress": true, "n_tests": 6, "origin": "Agarwal, Kuo, Jaksa, Scott (2023), 14th ANZ Conference on Geomechanics, Cairns, Fig. 3, read exactly from the PDF's vector graphics (LHS-1 series); reproduces Table 7 (c = 5.8 kPa, phi = 38.6 deg).", "notes": "Direct shear to AS 1289.6.2.2 at 50 and 100 kPa normal stress, 3 tests each, in atmosphere (22 +/- 3 C, 40 +/- 10% RH). Stresses ~100x those of this study. Triaxial tests in the same paper gave negligible cohesion and phi = 42-52 deg.", "density_note": "Not stated. Derived from the reported initial relative density of 15% and the paper's own min/max densities (1.47 / 2.02 g/cm3, Table 5): rho = rho_min rho_max / (rho_max - Dr (rho_max - rho_min)) = 1.53 g/cm3.", "envelopes": [{"dens": 1.53, "rho_lo": 1.53, "rho_hi": 1.53, "n": 6, "c": 5.958084582084589, "se_c": 4.396883596386637, "phi": 38.55261676958654, "se_phi": 1.9513599020602392, "r2": 0.9808427041151412, "sig_lo": null, "sig_hi": null, "pts": [[49.86, 42.93], [49.86, 44.12], [49.86, 50.03], [99.91, 88.73], [99.91, 82.82], [99.91, 85.19]]}]}, {"key": "dotson_2023_LHS-1_published", "label": "Dotson et al. (2024)", "simulant": "LHS-1", "category": "ambient", "condition_detail": "Laboratory atmosphere", "p_lo": 1013.25, "p_hi": 1013.25, "p_atm": true, "pressure_note": "", "moisture": "Not reported", "moisture_note": "Dotson et al. (2024, LPSC) note that absorbed water content influences shear strength, but give no value.", "moisture_state": "unknown", "kind": "parameters", "marker": "v", "pool": false, "density_known": true, "zero_intercept": false, "stress_lo": null, "stress_hi": null, "high_stress": false, "n_tests": null, "origin": "LHS-1 atmosphere points of Dotson et al. (2024), Icarus 411, 115943, as replotted in Dotson et al. (2024), LPSC #1726 LPSC #1726 Figs. 1 and 2 (digitised). No error bars are drawn on the cohesion points. Deliberately left out: Fig. 2 of the 2024 abstract shows two more blue \"LHS-1, Atmosphere\" markers, at 1.321 g/cm3, 31.4 deg and 1.353 g/cm3, 30.0 deg (read from its pixels). The 2023 paper's own Fig. 6 has no LHS-1 marker at either place: at 1.32 g/cm3 it plots the value it quotes from Millwater et al. (31.5 deg, the diamond), which is already a separate source here, and at 1.35 g/cm3 it plots nothing. They were added on 2026-10-11 and removed the same day for that reason.", "notes": "Compare with the \"Dotson\" source (the tabulated data supplied separately, fitted here): cohesion agrees within 3% at 1.4-1.7 g/cm3, but friction angle differs at 1.4 (32.4 published vs 36.2 from the table), 1.5 (36.7 vs 31.6) and 1.8 (60.3 vs 45.3), and cohesion at 1.8 (1457 vs 1621 Pa). The table is probably a subset or summary of the data behind the published fits. Their atmosphere fit c = 0.4483 e^(4.4625 rho) Pa is for LHS-1; their phi(rho) = 20.86 rho^2 - 33.932 rho + 38.93 is fitted to all simulants in atmosphere.", "density_note": "", "envelopes": [{"dens": 1.4, "rho_lo": 1.4, "rho_hi": 1.4, "n": null, "c": 0.242, "se_c": null, "phi": 32.4, "se_phi": 1.9, "r2": null, "sig_lo": null, "sig_hi": null, "pts": []}, {"dens": 1.5, "rho_lo": 1.5, "rho_hi": 1.5, "n": null, "c": 0.353, "se_c": null, "phi": 36.7, "se_phi": null, "r2": null, "sig_lo": null, "sig_hi": null, "pts": []}, {"dens": 1.6, "rho_lo": 1.6, "rho_hi": 1.6, "n": null, "c": 0.535, "se_c": null, "phi": 38.7, "se_phi": 1.6, "r2": null, "sig_lo": null, "sig_hi": null, "pts": []}, {"dens": 1.7, "rho_lo": 1.7, "rho_hi": 1.7, "n": null, "c": 0.868, "se_c": null, "phi": 50.1, "se_phi": 2.2, "r2": null, "sig_lo": null, "sig_hi": null, "pts": []}, {"dens": 1.8, "rho_lo": 1.8, "rho_hi": 1.8, "n": null, "c": 1.457, "se_c": null, "phi": 60.3, "se_phi": 5.9, "r2": null, "sig_lo": null, "sig_hi": null, "pts": []}]}, {"key": "dotson_2024_LHS-1_vacuum", "label": "Dotson et al. (2024), vacuum", "simulant": "LHS-1", "category": "vacuum", "condition_detail": "Vacuum, 160-170 mTorr (0.21-0.23 mbar); not baked", "p_lo": 0.21, "p_hi": 0.23, "p_atm": false, "pressure_note": "160-170 mTorr", "moisture": "Not reported (not baked)", "moisture_note": "Samples were not baked or purged before testing; sample temperature not controlled or monitored.", "moisture_state": "unknown", "kind": "parameters", "marker": "P", "pool": false, "density_known": true, "zero_intercept": false, "stress_lo": 0.012, "stress_hi": 0.83, "high_stress": false, "n_tests": null, "origin": "Dotson, McNair, Cox, Dove, Britt, Metzger (2024), 55th LPSC, abstract #1726, Figs. 1 (cohesion) and 2 (friction angle), digitised. Axes calibrated on the gridlines; the atmosphere points in the same figures land on 1.400/1.499/1.600/1.699/1.800 g/cm3. Error = half the plotted error bar (its definition is not stated in the abstract).", "notes": "9 x 9 x 9 cm aluminium box, ASTM D3080, 160-170 mTorr, normal loads 0.1-6.7 N (about 0.01-0.83 kPa), density set by vibration at 20-40 Hz before pump-down; samples not baked. Authors report c = 280-471 Pa and phi = 63-82 deg; their fits: c = 2.763 e^(2.921 rho) Pa (R2 0.75), phi = 23.76 rho^2 - 17.984 rho + 38.93 (R2 0.74).", "density_note": "", "envelopes": [{"dens": 1.516, "rho_lo": 1.516, "rho_hi": 1.516, "n": null, "c": 0.324, "se_c": 0.062, "phi": 62.9, "se_phi": 9.1, "r2": null, "sig_lo": 0.012, "sig_hi": 0.83, "pts": []}, {"dens": 1.586, "rho_lo": 1.586, "rho_hi": 1.586, "n": null, "c": 0.278, "se_c": 0.034, "phi": 75.8, "se_phi": 5.5, "r2": null, "sig_lo": 0.012, "sig_hi": 0.83, "pts": []}, {"dens": 1.654, "rho_lo": 1.654, "rho_hi": 1.654, "n": null, "c": 0.341, "se_c": 0.027, "phi": 70.7, "se_phi": 7.7, "r2": null, "sig_lo": 0.012, "sig_hi": 0.83, "pts": []}, {"dens": 1.723, "rho_lo": 1.723, "rho_hi": 1.723, "n": null, "c": 0.353, "se_c": 0.041, "phi": 80.6, "se_phi": 6.3, "r2": null, "sig_lo": 0.012, "sig_hi": 0.83, "pts": []}, {"dens": 1.791, "rho_lo": 1.791, "rho_hi": 1.791, "n": null, "c": 0.47, "se_c": 0.094, "phi": 81.5, "se_phi": 8.4, "r2": null, "sig_lo": 0.012, "sig_hi": 0.83, "pts": []}]}, {"key": "johnson_1973_basalt_atmosphere", "label": "Johnson et al. (1973), basalt, atmosphere", "simulant": "Basalt SLS (non-LHS-1)", "category": "ambient", "condition_detail": "Laboratory atmosphere, dehumidified (<35% RH)", "p_lo": 1013.25, "p_hi": 1013.25, "p_atm": true, "pressure_note": "", "moisture": "Not reported", "moisture_note": "Dehumidified laboratory held below 35% RH (6.8 g/m3) at 21 +/- 1 C.", "moisture_state": "unknown", "kind": "tests", "marker": "X", "pool": true, "density_known": false, "zero_intercept": false, "stress_lo": 1.5, "stress_hi": 8.9, "high_stress": true, "n_tests": 13, "origin": "Johnson, Roepke, Strebig (1973), US Bureau of Mines RI 7814, Table 1, 6-kg consolidation series (13 tests), stresses as tabulated (N/m2, to 100 Pa).", "notes": "Crushed Columbia River tholeiitic basalt, Apollo 11-like grading; torsional vane shear (Walker type), not direct shear; density not reported. UHV samples baked 1 month at 135 C / 10^-2 torr and tested at 2-8 x 10^-9 torr; atmosphere tests at <35% RH. Shear strength in UHV exceeded atmosphere in every test (+6 to +47%). Full Table 1 in Data/literature/bureau_of_mines_1973/table1.csv.", "density_note": "", "envelopes": [{"dens": null, "rho_lo": null, "rho_hi": null, "n": 13, "c": -1.3590823882275724, "se_c": 0.17746256240706673, "phi": 49.59428619112769, "se_phi": 0.639283836075251, "r2": 0.9944104315970678, "sig_lo": null, "sig_hi": null, "pts": [[8.9, 9.2], [8.9, 9.2], [8.9, 9.2], [8.9, 9.2], [8.9, 9.2], [7.5, 7.3], [6.0, 5.2], [4.5, 3.9], [4.5, 3.9], [4.5, 3.9], [4.5, 3.9], [3.0, 1.9], [1.5, 0.9]]}]}, {"key": "johnson_1973_basalt_uhv", "label": "Johnson et al. (1973), basalt, UHV", "simulant": "Basalt SLS (non-LHS-1)", "category": "vacuum", "condition_detail": "Ultrahigh vacuum, 2-8 x 10^-9 torr; baked 1 month at 135 C", "p_lo": 2.7e-09, "p_hi": 1.1e-08, "p_atm": false, "pressure_note": "2-8 x 10^-9 torr", "moisture": "Baked 1 month at 135 C, 10^-2 torr", "moisture_note": "Baked in a low-vacuum oven, inserted straight from the oven, and stirred during pump-down to maximise outgassing.", "moisture_state": "dried", "kind": "tests", "marker": "h", "pool": true, "density_known": false, "zero_intercept": false, "stress_lo": 1.5, "stress_hi": 8.9, "high_stress": true, "n_tests": 13, "origin": "Johnson, Roepke, Strebig (1973), US Bureau of Mines RI 7814, Table 1, 6-kg consolidation series (13 tests), stresses as tabulated (N/m2, to 100 Pa).", "notes": "Crushed Columbia River tholeiitic basalt, Apollo 11-like grading; torsional vane shear (Walker type), not direct shear; density not reported. UHV samples baked 1 month at 135 C / 10^-2 torr and tested at 2-8 x 10^-9 torr; atmosphere tests at <35% RH. Shear strength in UHV exceeded atmosphere in every test (+6 to +47%). Full Table 1 in Data/literature/bureau_of_mines_1973/table1.csv.", "density_note": "", "envelopes": [{"dens": null, "rho_lo": null, "rho_hi": null, "n": 13, "c": -1.5021557784234663, "se_c": 0.207671413592366, "phi": 52.13253350702096, "se_phi": 0.6708993996314752, "r2": 0.9936181693961665, "sig_lo": null, "sig_hi": null, "pts": [[8.9, 10.1], [8.9, 10.1], [8.9, 10.1], [8.9, 10.1], [8.9, 10.1], [7.5, 7.7], [6.0, 5.8], [4.5, 4.2], [4.5, 4.2], [4.5, 4.2], [4.5, 4.2], [3.0, 2.2], [1.5, 1.0]]}]}, {"key": "long_fox_2021_LHS-1", "label": "Long-Fox et al. (2021)", "simulant": "LHS-1", "category": "ambient", "condition_detail": "Laboratory atmosphere (Florida), as stored", "p_lo": 1013.25, "p_hi": 1013.25, "p_atm": true, "pressure_note": "", "moisture": "Not reported", "moisture_note": "Stored in ambient laboratory conditions (Florida).", "moisture_state": "unknown", "kind": "parameters", "marker": "<", "pool": false, "density_known": true, "zero_intercept": false, "stress_lo": 0.097, "stress_hi": 0.485, "high_stress": false, "n_tests": null, "origin": "Long-Fox, Landsman, Britt, Morales Gonzalez, Schultz (2021), Space Resources Week, Luxembourg, abstract. Values as reported in the text (1-sigma).", "notes": "An earlier Exolith Lab LHS-1 series than the 2023 paper: 25 tests (5 normal loads x 5, 0.097-0.485 kPa), density 1391.27 +/- 7.81 kg/m3. Markers in its Fig. 1 overlap too much to digitise individual tests. Its phi of 45.3 deg differs markedly from the 31.5 deg of the later 35-test series at 1.32 g/cm3 (Long-Fox et al., 2023).", "density_note": "", "envelopes": [{"dens": 1.391, "rho_lo": 1.391, "rho_hi": 1.391, "n": null, "c": 0.301, "se_c": 0.013, "phi": 45.34, "se_phi": 2.39, "r2": null, "sig_lo": 0.097, "sig_hi": 0.485, "pts": []}]}, {"key": "long_fox_2022_LHS-1_dried", "label": "Long-Fox et al. (2022), oven-dried", "simulant": "LHS-1", "category": "dried", "condition_detail": "Oven-dried 70 C / 24 h, tested at atmospheric pressure", "p_lo": 1013.25, "p_hi": 1013.25, "p_atm": true, "pressure_note": "", "moisture": "Oven-dried 70 C / 24 h (residual not reported)", "moisture_note": "Tested immediately after removal from the oven; simulant exposed to air for more than 4 h was discarded. The same stock undried held 0.095 wt% adsorbed water.", "moisture_state": "dried", "kind": "tests", "marker": ">", "pool": true, "density_known": true, "zero_intercept": false, "stress_lo": 0.0984, "stress_hi": 0.6681, "high_stress": false, "n_tests": 35, "origin": "Long-Fox et al. (2022), ASCE Earth & Space 2022, Fig. 4 (digitised); c and phi from Table 1", "notes": "Oven-dried 24 h at 70 C and tested immediately (ambient pressure, not vacuum). Digitised from the embedded raster figure: axes calibrated on tick marks (<0.15 px residual), markers fitted as discs in each normal-stress column, shear stress snapped to the gauge resolution (0.1 N / 103.43 cm2 = 0.00967 kPa). Markers that coincide exactly are invisible; of the 256 ways to restore them only one reproduces the reported c = 0.299 kPa and phi = 31.67 deg, and that one is used. The same method on Fig. 3 recovered every distinct value of the undried workbook exactly.", "density_note": "1.58 g/cm3 is the paper's graduated-cylinder bulk density of dried LHS-1 (ASTM D7263, Table 1); the density in the shear box was not reported. For the undried material the box density (1.32) was ~5% below the cylinder value (1.39), so treat 1.58 as an upper estimate.", "envelopes": [{"dens": 1.5799999999999998, "rho_lo": 1.58, "rho_hi": 1.58, "n": 35, "c": 0.2992282883547223, "se_c": 0.017474234348479428, "phi": 31.67212875114687, "se_phi": 1.6957120128537795, "r2": 0.8735498482647923, "sig_lo": null, "sig_hi": null, "pts": [[0.0984, 0.3094], [0.0984, 0.3191], [0.0984, 0.3384], [0.0984, 0.4447], [0.0984, 0.4447], [0.1934, 0.3771], [0.1934, 0.3964], [0.1934, 0.3964], [0.1934, 0.4061], [0.1934, 0.4254], [0.2883, 0.4641], [0.2883, 0.4931], [0.2883, 0.4931], [0.2883, 0.5028], [0.2883, 0.5414], [0.3832, 0.4641], [0.3832, 0.4931], [0.3832, 0.5028], [0.3832, 0.5318], [0.3832, 0.5414], [0.4779, 0.5608], [0.4779, 0.5704], [0.4779, 0.5994], [0.4779, 0.6091], [0.4779, 0.6381], [0.5731, 0.6091], [0.5731, 0.6285], [0.5731, 0.6478], [0.5731, 0.6768], [0.5731, 0.8025], [0.6681, 0.6575], [0.6681, 0.6865], [0.6681, 0.7155], [0.6681, 0.7155], [0.6681, 0.7445]]}]}, {"key": "long_fox_2023_LHS-1", "label": "Millwater et al. (2022)", "simulant": "LHS-1", "category": "ambient", "condition_detail": "Laboratory atmosphere (Florida), as stored (0.095 wt% water)", "p_lo": 1013.25, "p_hi": 1013.25, "p_atm": true, "pressure_note": "", "moisture": "0.095 wt% adsorbed water", "moisture_note": "Gravimetric, before and after oven drying (Long-Fox et al., 2022); stored in plastic buckets in an ambient lab (Florida).", "moisture_state": "measured", "kind": "tests", "marker": "*", "pool": true, "density_known": true, "zero_intercept": false, "stress_lo": 0.0984, "stress_hi": 0.66813, "high_stress": false, "n_tests": 35, "origin": "raw test rows from Data/literature/long_fox/20210927_JLF-CM_LHS-1_9_23.xlsx (\"Data Collection\"). Published as Long-Fox et al. (2023), Adv. Space Res.,", "notes": "Exolith Lab (UCF) direct shear, tested 2021-09-23 by C. Millwater. 103.43 cm2 box, dead-weight normal loads 1-7 N, 5 repeats each. Density was not controlled; it is computed per test from the sample mass (1.27-1.36 g/cm3), so all 35 tests are pooled into one envelope at their mean density.", "density_note": "", "envelopes": [{"dens": 1.3214514285714285, "rho_lo": 1.2734, "rho_hi": 1.3584, "n": 35, "c": 0.3111385689506893, "se_c": 0.013455032145434517, "phi": 31.487869596043375, "se_phi": 1.31084672754299, "r2": 0.9199057133019626, "sig_lo": null, "sig_hi": null, "pts": [[0.0984, 0.4738], [0.0984, 0.3674], [0.0984, 0.3287], [0.0984, 0.3287], [0.0984, 0.3384], [0.1934, 0.4447], [0.1934, 0.4157], [0.1934, 0.4157], [0.1934, 0.4157], [0.1934, 0.4254], [0.2883, 0.4351], [0.2883, 0.4834], [0.2883, 0.5124], [0.2883, 0.5124], [0.2883, 0.4641], [0.3832, 0.6478], [0.3832, 0.5608], [0.3832, 0.5414], [0.3832, 0.5414], [0.3832, 0.5511], [0.4779, 0.6188], [0.4779, 0.5898], [0.4779, 0.5898], [0.4779, 0.6284], [0.4779, 0.6478], [0.5731, 0.6188], [0.5731, 0.6671], [0.5731, 0.6478], [0.5731, 0.6768], [0.5731, 0.6478], [0.6681, 0.6671], [0.6681, 0.7155], [0.6681, 0.7251], [0.6681, 0.7058], [0.6681, 0.7541]]}]}, {"key": "yin_2023_LHS-1", "label": "Yin et al. (2023)", "simulant": "LHS-1", "category": "dried", "condition_detail": "Dry, atmospheric pressure (drying method not stated)", "p_lo": 1013.25, "p_hi": 1013.25, "p_atm": true, "pressure_note": "", "moisture": "Dry (method and residual not stated)", "moisture_note": "", "moisture_state": "dried", "kind": "tests", "marker": "p", "pool": true, "density_known": true, "zero_intercept": true, "stress_lo": 25.0, "stress_hi": 75.0, "high_stress": true, "n_tests": 3, "origin": "Yin, Cheng, Liu, Chen (2023), Shear properties of LHS-1 and LMS-1 Lunar regolith simulants, Planetary and Space Science 226, 105630, doi:10.1016/j.pss.2022.105630. Peak shear stress digitised from Fig. 2: 25 and 75 kPa from the LHS-1 markers in (b) (75 kPa agrees with the curve maximum in (a) to 0.2 kPa); 50 kPa from the curve maximum in (a), its marker in (b) being hidden under the LMS-1 markers. About +/-0.3 kPa.", "notes": "Dry LHS-1 tamped to 1.85 g/cm3 (Dr = 86%) in a 100 x 100 mm box, one test per normal stress (25, 50, 75 kPa), 0.5 mm/min. The paper reports peak c = 0 kPa and phi = 45.1 deg: a free fit to these points gives c = -1.8 kPa, and a fit through the origin gives phi = 45.05 deg, so the authors fixed c = 0; \"intercept: zero\" reproduces that. Residual (critical state) values reported: c = 1.7 kPa, phi = 40.3 deg. Normal stresses ~100x those of this study.", "density_note": "", "envelopes": [{"dens": 1.8500000000000003, "rho_lo": 1.85, "rho_hi": 1.85, "n": 3, "c": 0.0, "se_c": null, "phi": 45.045799973868526, "se_phi": 0.5824843100769672, "r2": 0.9945843820320184, "sig_lo": null, "sig_hi": null, "pts": [[25.0, 24.97], [50.0, 47.85], [75.0, 76.63]]}]}], "own_limit": 0.6862777790000001, "generated": "2026-10-19"};
+const $ = (id) => document.getElementById(id);
+
+// ── fixed encodings ────────────────────────────────────────────────────────
+const CAT = {
+  ambient: { name: "Ambient", long: "Ambient atmosphere", dash: "solid" },
+  vacuum:  { name: "Vacuum", long: "Vacuum", dash: "dash" },
+  dried:   { name: "Dried", long: "Dried, atmospheric pressure", dash: "dot" },
+};
+// mid-tone colours that read on both light and dark grounds
+const FIXED = { ambient: "#2F6FDB", vacuum: "#D8483F", dotson: "#8C96A8" };
+const PALETTE = ["#2E9E6A", "#9B5DE5", "#D99A1E", "#1FA3B0", "#C4663A", "#E0559A",
+                 "#6BA4E8", "#A3A31C", "#EE8A3C", "#7C68C6"];
+const SYM = { "o": "circle", "s": "square", "^": "triangle-up", "D": "diamond", "v": "triangle-down",
+              "P": "cross", "X": "x", "h": "hexagon", "<": "triangle-left", ">": "triangle-right",
+              "*": "star", "p": "pentagon", "d": "diamond-tall" };
+const VIRIDIS = ["#440154", "#482777", "#3F4A8A", "#31678E", "#26838F", "#1F9D8A", "#6CCE5A", "#B6DE2B"];
+
+let pi = 0;
+for (const s of DATA.sources) {
+  s.colour = FIXED[s.key] || PALETTE[pi++ % PALETTE.length];
+  s.symbol = SYM[s.marker] || "circle";
+  s.envelopes.forEach((e, i) => { e.id = s.key + ":" + i; e.src = s; });
+}
+
+// ── state (remembered per viewer) ─────────────────────────────────────────
+// range filters: pressure band per source (standard vacuum ranges, by the
+// highest pressure the source reports), moisture state per source, normal
+// stress band and density per envelope
+const PBAND = { atm: "Atmospheric", low: "Low vacuum, 1–1000 mbar", medium: "Medium vacuum, 10⁻³–1 mbar",
+                high: "High vacuum, 10⁻⁷–10⁻³ mbar", uhv: "Ultra-high vacuum, below 10⁻⁷ mbar" };
+function pBand(s) {
+  if (!Number.isFinite(s.p_lo) || s.p_atm) return "atm";
+  const p = s.p_hi;
+  return p >= 1 ? "low" : p >= 1e-3 ? "medium" : p >= 1e-7 ? "high" : "uhv";
+}
+const MSTATE = { measured: "Water content measured", dried: "Dried or baked", unknown: "Not reported" };
+const SBAND = { low: ["≤ 1 kPa", 0, 1], mid: ["1–10 kPa", 1, 10], high: ["> 10 kPa", 10, Infinity] };
+function envStress(e) {
+  if (e.pts.length) { const x = e.pts.map((p) => p[0]); return [Math.min(...x), Math.max(...x)]; }
+  return [e.sig_lo, e.sig_hi];
+}
+const RHO_ALL = (() => {
+  const d = DATA.sources.flatMap((s) => s.envelopes.map((e) => e.dens)).filter(Number.isFinite);
+  return [Math.floor(Math.min(...d) * 100) / 100, Math.ceil(Math.max(...d) * 100) / 100];
+})();
+
+const DEFAULT = () => ({
+  src: Object.fromEntries(DATA.sources.map((s) => [s.key, true])),
+  env: {}, cats: { ambient: true, vacuum: true, dried: true },
+  sims: Object.fromEntries([...new Set(DATA.sources.map((s) => simGroup(s)))].map((k) => [k, true])),
+  kinds: { tests: true, parameters: true },
+  press: Object.fromEntries(Object.keys(PBAND).map((k) => [k, true])),
+  moist: Object.fromEntries(Object.keys(MSTATE).map((k) => [k, true])),
+  stress: Object.fromEntries(Object.keys(SBAND).map((k) => [k, true])),
+  rho: null, rhoUnk: true,
+  window: "own", colourby: "source", cohlog: false, cohhigh: false, phifit: true,
+  sort: { col: -1, dir: 1 },
+});
+function simGroup(s) { return /^LHS-1$/i.test(s.simulant) ? "LHS-1" : "Other simulants"; }
+let state = DEFAULT();
+try {
+  const saved = JSON.parse(localStorage.getItem("lhs1-literature") || "null");
+  if (saved) state = Object.assign(DEFAULT(), saved);
+} catch (e) {}
+function save() { try { localStorage.setItem("lhs1-literature", JSON.stringify(state)); } catch (e) {} }
+
+const passes = (s) => state.cats[s.category] && state.sims[simGroup(s)] && state.kinds[s.kind]
+  && state.press[pBand(s)] && state.moist[s.moisture_state || "unknown"];
+const rhoRange = () => state.rho || RHO_ALL;
+function rhoOk(e) {
+  if (!Number.isFinite(e.dens)) return state.rhoUnk;
+  const [a, b] = rhoRange();
+  return e.dens >= a - 1e-9 && e.dens <= b + 1e-9;
+}
+function stressOk(e) {
+  const [lo, hi] = envStress(e);
+  if (!Number.isFinite(lo)) return true;          // reported c, phi with no stated range
+  return Object.entries(SBAND).some(([k, [, a, b]]) => state.stress[k] && lo <= b && hi >= a);
+}
+const envPass = (e) => rhoOk(e) && stressOk(e);
+const shown = (s) => state.src[s.key] && passes(s);
+const envOn = (e) => state.env[e.id] !== false;
+const liveEnvs = () => DATA.sources.filter(shown).flatMap((s) => s.envelopes.filter((e) => envOn(e) && envPass(e)));
+
+// ── theme ─────────────────────────────────────────────────────────────────
+function tok() {
+  const cs = getComputedStyle(document.documentElement);
+  const t = (n) => cs.getPropertyValue(n).trim();
+  return { panel: t("--panel"), ink: t("--ink"), muted: t("--muted"), grid: t("--grid"), rule: t("--rule"), faint: t("--faint") };
+}
+const FONT = "IBM Plex Sans, Segoe UI, system-ui, sans-serif";
+function densColour(d, lo, hi) {
+  if (!Number.isFinite(d)) return "#9A9A9A";
+  const f = hi > lo ? Math.min(1, Math.max(0, (d - lo) / (hi - lo))) : 0.5;
+  return VIRIDIS[Math.round(f * (VIRIDIS.length - 1))];
+}
+function markerFor(s, colour, size) {
+  const vac = s.category === "vacuum";
+  return { symbol: s.symbol + (vac ? "-open" : ""), size, color: colour,
+           line: { color: vac ? colour : "rgba(0,0,0,0.55)", width: vac ? 1.8 : 0.7 } };
+}
+const fmt = (v, d) => (Number.isFinite(v) ? v.toFixed(d) : "n/a");
+// test pressure: "Atmospheric", or mbar with powers of ten written out for UHV
+const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+function mbar(v) {
+  if (v >= 0.01) return String(+v.toPrecision(2));
+  const e = Math.floor(Math.log10(v));
+  return `${+(v / 10 ** e).toPrecision(2)}×10${String(e).replace(/./g, (c) => SUP[c])}`;
+}
+function pressureText(s) {
+  if (!Number.isFinite(s.p_lo)) return "not stated";
+  if (s.p_atm) return "Atmospheric";
+  return (s.p_lo === s.p_hi ? mbar(s.p_lo) : `${mbar(s.p_lo)}–${mbar(s.p_hi)}`) + " mbar";
+}
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ── sidebar ───────────────────────────────────────────────────────────────
+function chip(group, key, text, n, cls) {
+  const id = "f-" + group + "-" + key.replace(/\W/g, "");
+  return `<label class="chip ${cls || ""}" for="${id}"><input type="checkbox" id="${id}" data-g="${group}" data-k="${esc(key)}" ${state[group][key] ? "checked" : ""}>${esc(text)} <span class="n">${n}</span></label>`;
+}
+function symbolSvg(s) {
+  const c = s.colour, vac = s.category === "vacuum", fill = vac ? "none" : c, sw = vac ? 1.8 : 0.8;
+  const stroke = vac ? c : "rgba(0,0,0,0.55)";
+  const shapes = {
+    "circle": `<circle cx="9" cy="9" r="5.5"/>`, "square": `<rect x="4" y="4" width="10" height="10"/>`,
+    "triangle-up": `<path d="M9 3.5 15 14H3z"/>`, "triangle-down": `<path d="M9 14.5 15 4H3z"/>`,
+    "triangle-left": `<path d="M3.5 9 14 3v12z"/>`, "triangle-right": `<path d="M14.5 9 4 3v12z"/>`,
+    "diamond": `<path d="M9 3 15 9 9 15 3 9z"/>`, "diamond-tall": `<path d="M9 2.5 13.5 9 9 15.5 4.5 9z"/>`,
+    "cross": `<path d="M7 3h4v4h4v4h-4v4H7v-4H3V7h4z"/>`, "x": `<path d="M4 6l2-2 3 3 3-3 2 2-3 3 3 3-2 2-3-3-3 3-2-2 3-3z"/>`,
+    "hexagon": `<path d="M9 3l5.2 3v6L9 15l-5.2-3V6z"/>`, "pentagon": `<path d="M9 3l6 4.4-2.3 7H5.3L3 7.4z"/>`,
+    "star": `<path d="M9 2.5l1.9 4.2 4.6.4-3.5 3 1.1 4.5L9 12.3l-4.1 2.3L6 10.1l-3.5-3 4.6-.4z"/>`,
+  };
+  const line = `<line x1="0" y1="17" x2="18" y2="17" stroke="${c}" stroke-width="1.6" stroke-dasharray="${{ solid: "none", dash: "4 2", dot: "1.2 2" }[CAT[s.category].dash]}"/>`;
+  return `<svg class="sym" viewBox="0 0 18 18" aria-hidden="true"><g fill="${fill}" stroke="${stroke}" stroke-width="${sw}">${shapes[s.symbol] || shapes.circle}</g>${line}</svg>`;
+}
+function buildSidebar() {
+  const count = (fn) => DATA.sources.filter(fn).length;
+  $("cats").innerHTML = Object.keys(CAT).filter((k) => count((s) => s.category === k))
+    .map((k) => chip("cats", k, CAT[k].long, count((s) => s.category === k), "cat-" + k)).join("");
+  $("sims").innerHTML = Object.keys(state.sims).map((k) => chip("sims", k, k, count((s) => simGroup(s) === k))).join("");
+  $("kinds").innerHTML = [["tests", "Test points"], ["parameters", "Reported c, φ only"]]
+    .filter(([k]) => count((s) => s.kind === k)).map(([k, t]) => chip("kinds", k, t, count((s) => s.kind === k))).join("");
+  const allEnvs = DATA.sources.flatMap((s) => s.envelopes);
+  $("press").innerHTML = Object.keys(PBAND).filter((k) => count((s) => pBand(s) === k))
+    .map((k) => chip("press", k, PBAND[k], count((s) => pBand(s) === k))).join("");
+  $("moist").innerHTML = Object.keys(MSTATE).filter((k) => count((s) => (s.moisture_state || "unknown") === k))
+    .map((k) => chip("moist", k, MSTATE[k], count((s) => (s.moisture_state || "unknown") === k))).join("");
+  const inBand = (e, k) => { const [lo, hi] = envStress(e), [, a, b] = SBAND[k]; return Number.isFinite(lo) && lo <= b && hi >= a; };
+  $("stress").innerHTML = Object.keys(SBAND).filter((k) => allEnvs.some((e) => inBand(e, k)))
+    .map((k) => chip("stress", k, SBAND[k][0], allEnvs.filter((e) => inBand(e, k)).length)).join("");
+  $("list").innerHTML = DATA.sources.map((s) => {
+    const dens = s.envelopes.filter((e) => Number.isFinite(e.dens));
+    const envs = s.envelopes.length > 1 ? `<div class="envs">${s.envelopes.map((e) =>
+      `<label data-envlabel="${esc(e.id)}" for="e-${esc(e.id).replace(/\W/g, "_")}"><input type="checkbox" id="e-${esc(e.id).replace(/\W/g, "_")}" data-env="${esc(e.id)}" ${envOn(e) ? "checked" : ""}>ρ ${fmt(e.dens, 2)}</label>`).join("")}</div>` : "";
+    const rho = !dens.length ? "density not reported"
+      : dens.length === 1 ? `ρ ${fmt(dens[0].dens, 2)} g/cm³` : `ρ ${fmt(Math.min(...dens.map((e) => e.dens)), 2)}–${fmt(Math.max(...dens.map((e) => e.dens)), 2)} g/cm³`;
+    const stress = Number.isFinite(s.stress_lo) ? ` · σₙ ${s.stress_lo < 1 ? fmt(s.stress_lo, 2) : fmt(s.stress_lo, 0)}–${s.stress_hi < 1 ? fmt(s.stress_hi, 2) : fmt(s.stress_hi, 0)} kPa` : "";
+    const pressure = pressureText(s) + (s.pressure_note ? ` (${s.pressure_note})` : "");
+    const moisture = [s.moisture, s.moisture_note].filter(Boolean).join(". ");
+    const info = [["Condition", s.condition_detail], ["Pressure", pressure], ["Moisture", moisture], ["Simulant", s.simulant], ["Data", s.kind === "parameters" ? "reported c and φ (no test points)" : `${s.n_tests} tests`],
+                  ["Density", s.density_note], ["Source", s.origin], ["Notes", s.notes]]
+      .filter(([, v]) => v).map(([k, v]) => `<p><b>${k}:</b> ${esc(v)}</p>`).join("");
+    return `<div class="src" data-key="${esc(s.key)}">
+      <div class="src-top">
+        <input type="checkbox" id="s-${esc(s.key)}" data-src="${esc(s.key)}" ${state.src[s.key] ? "checked" : ""}>
+        ${symbolSvg(s)}
+        <label class="src-name" for="s-${esc(s.key)}">${esc(s.label)}</label>
+        <button type="button" class="only" data-only="${esc(s.key)}" title="Show only this source">only</button>
+      </div>
+      <div class="src-meta"><span class="badge ${s.category}">${CAT[s.category].name}</span><span>${rho}${stress}</span></div>
+      <div class="src-env"><b>Pressure</b> ${esc(pressureText(s))} · <b>Moisture</b> ${esc(s.moisture || "not stated")}</div>
+      ${envs}
+      <details><summary>Details</summary>${info}</details>
+    </div>`;
+  }).join("");
+  syncSidebar();
+}
+function syncSidebar() {
+  document.querySelectorAll(".src").forEach((el) => {
+    const s = DATA.sources.find((x) => x.key === el.dataset.key);
+    el.classList.toggle("off", !state.src[s.key]);
+    const hidden = state.src[s.key] && (!passes(s) || !s.envelopes.some(envPass));
+    el.classList.toggle("filtered", hidden);
+    el.title = hidden ? "Hidden by a filter above" : "";
+  });
+  document.querySelectorAll("[data-envlabel]").forEach((el) => {
+    const e = DATA.sources.flatMap((s) => s.envelopes).find((x) => x.id === el.dataset.envlabel);
+    el.classList.toggle("out", !envPass(e));
+  });
+  const total = DATA.sources.reduce((n, s) => n + s.envelopes.length, 0), live = liveEnvs();
+  $("match").innerHTML = `<b>${live.length}</b> of ${total} envelopes from <b>${new Set(live.map((e) => e.src.key)).size}</b> of ${DATA.sources.length} sources match`;
+}
+
+document.addEventListener("change", (ev) => {
+  const t = ev.target;
+  if (t.dataset.g) state[t.dataset.g][t.dataset.k] = t.checked;
+  else if (t.dataset.src) state.src[t.dataset.src] = t.checked;
+  else if (t.dataset.env) state.env[t.dataset.env] = t.checked;
+  else if (["window", "colourby"].includes(t.id)) state[t.id] = t.value;
+  else if (["cohlog", "cohhigh", "phifit"].includes(t.id)) state[t.id] = t.checked;
+  else if (t.id === "rho-unk") state.rhoUnk = t.checked;
+  else if (t.id === "rho-lo" || t.id === "rho-hi") {}  // state already set on input
+  else return;
+  save(); syncSidebar(); render();
+});
+// density slider: live while dragging, the handles cannot cross
+document.addEventListener("input", (ev) => {
+  const t = ev.target;
+  if (t.id !== "rho-lo" && t.id !== "rho-hi") return;
+  let lo = +$("rho-lo").value, hi = +$("rho-hi").value;
+  if (lo > hi) { if (t.id === "rho-lo") lo = hi; else hi = lo; }
+  state.rho = lo <= RHO_ALL[0] && hi >= RHO_ALL[1] ? null : [lo, hi];
+  syncRho(); syncSidebar(); render();
+});
+function clearFilters() {
+  const d = DEFAULT();
+  for (const g of ["press", "moist", "stress"]) state[g] = d[g];
+  state.rho = null; state.rhoUnk = true;
+}
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("button");
+  if (!t) return;
+  if (t.dataset.only) { for (const k in state.src) state.src[k] = k === t.dataset.only; }
+  else if (t.id === "all") { for (const k in state.src) state.src[k] = true; for (const g of ["cats", "sims", "kinds"]) for (const k in state[g]) state[g][k] = true; state.env = {}; clearFilters(); }
+  else if (t.id === "clearf") { clearFilters(); }
+  else if (t.id === "none") { for (const k in state.src) state.src[k] = false; }
+  else if (t.id === "reset") { state = DEFAULT(); }
+  else if (t.dataset.sort !== undefined) {
+    const c = +t.dataset.sort; state.sort = { col: c, dir: state.sort.col === c ? -state.sort.dir : 1 };
+  } else return;
+  save(); buildSidebar(); syncControls(); render();
+});
+function syncRho() {
+  const [a, b] = RHO_ALL, [lo, hi] = rhoRange();
+  for (const id of ["rho-lo", "rho-hi"]) { $(id).min = a; $(id).max = b; }
+  $("rho-lo").value = lo; $("rho-hi").value = hi;
+  $("rho-read").textContent = `${lo.toFixed(2)}–${hi.toFixed(2)} g/cm³`;
+  const pct = (v) => (b > a ? (v - a) / (b - a) * 100 : 0);
+  $("rho-fill").style.left = pct(lo) + "%"; $("rho-fill").style.right = (100 - pct(hi)) + "%";
+  $("rho-unk").checked = state.rhoUnk;
+}
+function syncControls() {
+  syncRho();
+  $("window").value = state.window; $("colourby").value = state.colourby;
+  $("cohlog").checked = state.cohlog; $("cohhigh").checked = state.cohhigh; $("phifit").checked = state.phifit;
+}
+
+// ── plotting helpers ──────────────────────────────────────────────────────
+function baseLayout(T, xTitle, yTitle, extra) {
+  const ax = (title) => ({ title: { text: title, font: { size: 13, color: T.ink }, standoff: 8 },
+    gridcolor: T.grid, zeroline: false, linecolor: T.ink, linewidth: 1, mirror: true, showline: true,
+    ticks: "outside", tickcolor: T.muted, tickfont: { size: 11.5, color: T.ink }, automargin: true });
+  return Object.assign({
+    paper_bgcolor: T.panel, plot_bgcolor: T.panel, font: { family: FONT, color: T.ink, size: 12 },
+    margin: { l: 62, r: 14, t: 10, b: 54 }, hovermode: "closest",
+    xaxis: ax(xTitle), yaxis: ax(yTitle),
+    legend: { orientation: "h", x: 0, y: -0.2, yanchor: "top", font: { size: 11.5 }, itemclick: false, itemdoubleclick: false, tracegroupgap: 2 },
+    hoverlabel: { font: { family: FONT } },
+  }, extra || {});
+}
+const CFG = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"],
+              toImageButtonOptions: { format: "png", scale: 3 } };
+function legendStub(s, T) {
+  return { type: "scatter", mode: s.kind === "parameters" ? "lines" : "lines+markers", x: [null], y: [null], name: s.label,
+           legendgroup: s.key, showlegend: true, hoverinfo: "skip",
+           line: { color: state.colourby === "density" ? T.muted : s.colour, dash: CAT[s.category].dash, width: 2 },
+           marker: markerFor(s, state.colourby === "density" ? T.muted : s.colour, 8) };
+}
+function envColour(e, lo, hi) { return state.colourby === "density" ? densColour(e.dens, lo, hi) : e.src.colour; }
+function densRange(envs) {
+  const d = envs.map((e) => e.dens).filter(Number.isFinite);
+  return d.length ? [Math.min(...d), Math.max(...d)] : [1.3, 1.9];
+}
+const hoverEnv = (e) => `<b>${esc(e.src.label)}</b><br>${CAT[e.src.category].long}<br>ρ ${fmt(e.dens, 2)} g/cm³<br>c ${fmt(e.c * 1000, 0)} Pa, φ ${fmt(e.phi, 1)}°`;
+
+function envelopeTraces(envs, log, T) {
+  const traces = [], [lo, hi] = densRange(envs), seen = new Set();
+  for (const e of envs) {
+    const s = e.src, col = envColour(e, lo, hi);
+    if (!seen.has(s.key)) { traces.push(legendStub(s, T)); seen.add(s.key); }
+    if (!Number.isFinite(e.c) || !Number.isFinite(e.phi)) continue;
+    const tanp = Math.tan(e.phi * Math.PI / 180);
+    let x0, x1;
+    if (e.pts.length) { x0 = log ? Math.min(...e.pts.map((p) => p[0]).filter((v) => v > 0)) * 0.9 : 0; x1 = Math.max(...e.pts.map((p) => p[0])) * (log ? 1.1 : 1.04); }
+    else if (Number.isFinite(e.sig_lo)) { x0 = e.sig_lo; x1 = e.sig_hi; }
+    else continue;
+    const n = 50, xs = [], ys = [];
+    for (let i = 0; i < n; i++) {
+      const x = log ? x0 * Math.pow(x1 / x0, i / (n - 1)) : x0 + (x1 - x0) * i / (n - 1);
+      const y = e.c + x * tanp;
+      if (!log || y > 0) { xs.push(x); ys.push(y); }
+    }
+    traces.push({ type: "scatter", mode: "lines", x: xs, y: ys, legendgroup: s.key, showlegend: false,
+      line: { color: col, dash: CAT[s.category].dash, width: s.kind === "parameters" ? 2.2 : 1.8 },
+      hovertemplate: hoverEnv(e) + "<extra></extra>" });
+    if (e.pts.length) {
+      const pts = log ? e.pts.filter((p) => p[0] > 0 && p[1] > 0) : e.pts;
+      traces.push({ type: "scatter", mode: "markers", x: pts.map((p) => p[0]), y: pts.map((p) => p[1]),
+        legendgroup: s.key, showlegend: false, marker: markerFor(s, col, 7), opacity: 0.9,
+        hovertemplate: `<b>${esc(s.label)}</b><br>${CAT[s.category].long}<br>ρ ${fmt(e.dens, 2)} g/cm³<br>σₙ %{x:.3f} kPa<br>τ %{y:.3f} kPa<extra></extra>` });
+    }
+  }
+  return traces;
+}
+function colourNote(envs) {
+  if (state.colourby !== "density") return "";
+  const [lo, hi] = densRange(envs);
+  const stops = VIRIDIS.map((c, i) => `<span style="display:inline-block;width:18px;height:10px;background:${c}"></span>`).join("");
+  return `<div class="note">Colour = density: ${fmt(lo, 2)} ${stops} ${fmt(hi, 2)} g/cm³; grey = not reported.</div>`;
+}
+
+// ── plot 1: envelopes, linear ─────────────────────────────────────────────
+function plotEnv(T) {
+  let envs = liveEnvs();
+  const out = [];
+  if (state.window === "own") {
+    const keep = [];
+    for (const e of envs) {
+      const lo = e.pts.length ? Math.min(...e.pts.map((p) => p[0])) : e.sig_lo;
+      if (!Number.isFinite(lo)) continue;
+      (lo > DATA.own_limit ? out : keep).push(e);
+    }
+    envs = keep;
+  }
+  const layout = baseLayout(T, "Normal stress σₙ (kPa)", "Peak shear stress τ (kPa)");
+  if (state.window === "own") {
+    layout.xaxis.range = [0, DATA.own_limit];
+    const ys = envs.flatMap((e) => e.pts.filter((p) => p[0] <= DATA.own_limit).map((p) => p[1])
+      .concat(Number.isFinite(e.c) ? [e.c + Math.min(DATA.own_limit, e.pts.length ? Math.max(...e.pts.map((p) => p[0])) * 1.04 : e.sig_hi) * Math.tan(e.phi * Math.PI / 180)] : []));
+    layout.yaxis.range = [0, (ys.length ? Math.max(...ys) : 1) * 1.06];
+  } else {
+    layout.xaxis.rangemode = "tozero"; layout.yaxis.rangemode = "tozero";
+  }
+  Plotly.react($("p-env"), envelopeTraces(envs, false, T), layout, CFG);
+  const srcOut = [...new Set(out.map((e) => e.src))];
+  $("u-env").innerHTML = colourNote(envs) + (srcOut.length ? `<div class="note"><b>Outside this window</b> (tested above ${fmt(DATA.own_limit, 2)} kPa; see the log–log plot or choose “Fit all selected”): ${srcOut.map((s) => esc(s.label)).join("; ")}</div>` : "");
+}
+
+// ── plot 2: envelopes, log-log ────────────────────────────────────────────
+function plotLog(T) {
+  const envs = liveEnvs();
+  const traces = envelopeTraces(envs, true, T);
+  const vals = traces.flatMap((t) => (t.x || []).concat(t.y || [])).filter((v) => v > 0);
+  const lo = vals.length ? Math.pow(10, Math.floor(Math.log10(Math.min(...vals)))) : 0.01;
+  const hi = vals.length ? Math.pow(10, Math.ceil(Math.log10(Math.max(...vals)))) : 100;
+  traces.unshift({ type: "scatter", mode: "lines", x: [lo, hi], y: [lo, hi], showlegend: false, hoverinfo: "skip",
+                   line: { color: T.faint, dash: "dot", width: 1 } });
+  const layout = baseLayout(T, "Normal stress σₙ (kPa)", "Peak shear stress τ (kPa)");
+  Object.assign(layout.xaxis, { type: "log", range: [Math.log10(lo), Math.log10(hi)], dtick: 1, minor: { showgrid: true, gridcolor: T.grid } });
+  Object.assign(layout.yaxis, { type: "log", range: [Math.log10(lo), Math.log10(hi)], dtick: 1, minor: { showgrid: true, gridcolor: T.grid } });
+  Plotly.react($("p-log"), traces, layout, CFG);
+  const neg = envs.filter((e) => e.c < 0);
+  $("u-log").innerHTML = colourNote(envs) + (neg.length ? `<div class="note">Envelopes with a negative fitted intercept curve down at their low-stress end on log axes: ${[...new Set(neg.map((e) => esc(e.src.label)))].join("; ")}.</div>` : "");
+}
+
+// ── plots 3 and 4: parameters vs density ──────────────────────────────────
+function paramPlot(which, T) {
+  const coh = which === "coh";
+  const traces = [], eqs = [], notes = new Map(), fitOn = coh || state.phifit;
+  for (const s of DATA.sources.filter(shown)) {
+    let es = s.envelopes.filter(envOn);
+    if (!es.length) continue;
+    const why = !s.density_known || !es.some((e) => Number.isFinite(e.dens)) ? "density not reported"
+      : coh && s.zero_intercept ? "c fixed at 0 by the authors"
+      : coh && s.high_stress && !state.cohhigh ? `tested at ${fmt(s.stress_lo, 0)}–${fmt(s.stress_hi, 0)} kPa (tick “Include high-stress tests”)`
+      : null;
+    if (why) { notes.set(s.label, why); continue; }
+    es = es.filter((e) => Number.isFinite(e.dens) && Number.isFinite(coh ? e.c : e.phi));
+    if (!es.length) continue;
+    es.sort((a, b) => a.dens - b.dens);
+    const x = es.map((e) => e.dens), y = es.map((e) => (coh ? e.c * 1000 : e.phi));
+    const err = es.map((e) => { const v = coh ? e.se_c * 1000 : e.se_phi; return Number.isFinite(v) ? v : 0; });
+    const pooled = s.pool && es.some((e) => e.rho_hi > e.rho_lo);
+    traces.push({ type: "scatter", mode: "markers", x, y, name: s.label, legendgroup: s.key,
+      marker: markerFor(s, s.colour, 10),
+      error_y: { type: "data", array: err, visible: true, color: T.muted, thickness: 1, width: 3 },
+      error_x: pooled ? { type: "data", symmetric: false, array: es.map((e) => e.rho_hi - e.dens), arrayminus: es.map((e) => e.dens - e.rho_lo), visible: true, color: T.muted, thickness: 1, width: 3 } : undefined,
+      hovertemplate: `<b>${esc(s.label)}</b><br>${CAT[s.category].long}<br>ρ %{x:.3f} g/cm³<br>${coh ? "c %{y:.0f} Pa" : "φ %{y:.1f}°"}<extra></extra>` });
+    if (fitOn && x.length >= 2 && new Set(x).size >= 2 && (!coh || y.every((v) => v > 0))) {
+      const X = x, Y = coh ? y.map(Math.log) : y, n = X.length;
+      const mx = X.reduce((a, b) => a + b) / n, my = Y.reduce((a, b) => a + b) / n;
+      const b = X.reduce((a, xi, i) => a + (xi - mx) * (Y[i] - my), 0) / X.reduce((a, xi) => a + (xi - mx) ** 2, 0);
+      const a = my - b * mx;
+      const xs = [], ys = [];
+      for (let i = 0; i <= 40; i++) { const xv = Math.min(...x) - 0.03 + (Math.max(...x) - Math.min(...x) + 0.06) * i / 40; xs.push(xv); ys.push(coh ? Math.exp(a + b * xv) : a + b * xv); }
+      traces.push({ type: "scatter", mode: "lines", x: xs, y: ys, legendgroup: s.key, showlegend: false, hoverinfo: "skip",
+                    line: { color: s.colour, dash: CAT[s.category].dash, width: 1.6 } });
+      const tag = n === 2 ? " (Only two values, exact fit)" : "";
+      eqs.push(`<div class="eq"><span class="sw" style="background:${s.colour}"></span><span>${esc(s.label)}: <i>${coh ? `c = ${Math.exp(a).toPrecision(3)} e<sup>${b.toFixed(3)}ρ</sup> Pa` : `φ = ${a.toFixed(1)} ${b < 0 ? "−" : "+"} ${Math.abs(b).toFixed(1)}ρ °`}</i>${tag}</span></div>`);
+    }
+  }
+  const layout = baseLayout(T, "Density ρ (g/cm³)", coh ? "Cohesion c (Pa)" : "Internal friction angle φ (°)");
+  if (coh && state.cohlog) { layout.yaxis.type = "log"; layout.yaxis.minor = { showgrid: true, gridcolor: T.grid }; }
+  else layout.yaxis.rangemode = "tozero";
+  Plotly.react($(coh ? "p-coh" : "p-phi"), traces, layout, CFG);
+  $(coh ? "u-coh" : "u-phi").innerHTML =
+    (eqs.length ? `<div class="eqs">${eqs.join("")}</div>` : "") +
+    (notes.size ? `<div class="note"><b>Not plotted:</b> ${[...notes].map(([l, w]) => `${esc(l)} (${esc(w)})`).join("; ")}</div>` : "") +
+    (coh ? `<div class="note">Error bars: standard error of the fitted intercept, or as reported. Horizontal bars: density spread of pooled tests.</div>` : "");
+}
+
+// ── table ─────────────────────────────────────────────────────────────────
+const COLS = [
+  ["Source", (e) => e.src.label], ["Condition", (e) => CAT[e.src.category].name], ["Simulant", (e) => e.src.simulant],
+  ["Pressure", (e) => (Number.isFinite(e.src.p_lo) ? e.src.p_lo : NaN)], ["Moisture", (e) => e.src.moisture || ""],
+  ["ρ (g/cm³)", (e) => e.dens, 3], ["σₙ range (kPa)", (e) => (e.pts.length ? Math.min(...e.pts.map((p) => p[0])) : e.sig_lo), null],
+  ["Tests", (e) => e.n], ["c (Pa)", (e) => e.c * 1000, 0], ["± c", (e) => e.se_c * 1000, 0],
+  ["φ (°)", (e) => e.phi, 1], ["± φ", (e) => e.se_phi, 1], ["R²", (e) => e.r2, 3],
+];
+function table() {
+  const envs = liveEnvs();
+  const { col, dir } = state.sort;
+  if (col >= 0) envs.sort((a, b) => {
+    const va = COLS[col][1](a), vb = COLS[col][1](b);
+    if (typeof va === "string") return dir * String(va).localeCompare(String(vb));
+    return dir * ((Number.isFinite(va) ? va : Infinity) - (Number.isFinite(vb) ? vb : Infinity));
+  });
+  const stressText = (e) => {
+    const [lo, hi] = envStress(e);
+    if (!Number.isFinite(lo)) return "n/a";
+    const f = (v) => (v < 1 ? v.toFixed(2) : v.toFixed(0));
+    return `${f(lo)}–${f(hi)}`;
+  };
+  $("tbl").innerHTML = `<thead><tr>${COLS.map((c, i) => `<th scope="col" aria-sort="${i === col ? (dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${i}" style="all:inherit;cursor:pointer">${c[0]}</button></th>`).join("")}</tr></thead><tbody>` +
+    envs.map((e) => `<tr><td>${esc(e.src.label)}</td><td><span class="badge ${e.src.category}">${CAT[e.src.category].name}</span></td><td>${esc(e.src.simulant)}</td>` +
+      `<td>${esc(pressureText(e.src))}</td><td>${esc(e.src.moisture || "not stated")}</td>` +
+      `<td>${fmt(e.dens, 3)}</td><td>${stressText(e)}</td><td>${e.n ?? "reported"}</td><td>${fmt(e.c * 1000, 0)}</td><td>${fmt(e.se_c * 1000, 0)}</td>` +
+      `<td>${fmt(e.phi, 1)}</td><td>${fmt(e.se_phi, 1)}</td><td>${fmt(e.r2, 3)}</td></tr>`).join("") + `</tbody>`;
+  $("tbl-count").textContent = `${envs.length} envelope${envs.length === 1 ? "" : "s"} from ${new Set(envs.map((e) => e.src.key)).size} sources`;
+}
+
+// ── render ────────────────────────────────────────────────────────────────
+let frame = 0;
+function render() {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(() => {
+    const T = tok();
+    plotEnv(T); plotLog(T); paramPlot("coh", T); paramPlot("phi", T); table();
+  });
+}
+$("foot").innerHTML = `Envelopes are least-squares Mohr–Coulomb fits to each source's tests (or the values the paper reports). ` +
+  `Digitised and derived values, and every caveat, are recorded in the header of each source file in plotting/extended_overlay/sources/. ` +
+  `Generated ${esc(DATA.generated)} by plot_overlay.py.`;
+
+buildSidebar(); syncControls();
+new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render); } catch (e) {}
+if (window.Plotly) render();
+else for (const id of ["p-env", "p-log", "p-coh", "p-phi"]) $(id).innerHTML = '<p style="padding:16px;color:var(--muted)">The plotting library could not load. It comes from cdn.jsdelivr.net, so this page needs an internet connection.</p>';
+</script>

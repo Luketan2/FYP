@@ -1,0 +1,57 @@
+# label: Long-Fox et al. (2022), oven-dried
+# ref: 40
+# simulant: LHS-1
+# condition: oven-dried
+# condition_detail: Oven-dried 70 C / 24 h, tested at atmospheric pressure
+# pressure_mbar: atmospheric
+# moisture: Oven-dried 70 C / 24 h (residual not reported)
+# moisture_note: Tested immediately after removal from the oven; simulant exposed to air for more than 4 h was discarded. The same stock undried held 0.095 wt% adsorbed water.
+# pool_densities: yes
+# origin: Long-Fox et al. (2022), ASCE Earth & Space 2022, Fig. 4 (digitised); c and phi from Table 1
+# density_note: 1.58 g/cm3 is the paper's graduated-cylinder bulk density of dried LHS-1
+#   (ASTM D7263, Table 1); the density in the shear box was not reported. For the undried
+#   material the box density (1.32) was ~5% below the cylinder value (1.39), so treat 1.58
+#   as an upper estimate.
+# notes: Oven-dried 24 h at 70 C and tested immediately (ambient pressure, not vacuum).
+#   Digitised from the embedded raster figure: axes calibrated on tick marks (<0.15 px
+#   residual), markers fitted as discs in each normal-stress column, shear stress snapped
+#   to the gauge resolution (0.1 N / 103.43 cm2 = 0.00967 kPa). Markers that coincide
+#   exactly are invisible; of the 256 ways to restore them only one reproduces the
+#   reported c = 0.299 kPa and phi = 31.67 deg, and that one is used. The same method on
+#   Fig. 3 recovered every distinct value of the undried workbook exactly.
+Density (g/cm3),Normal Stress (kPa),Shear Strength (kPa)
+1.58,0.0984,0.3094
+1.58,0.0984,0.3191
+1.58,0.0984,0.3384
+1.58,0.0984,0.4447
+1.58,0.0984,0.4447
+1.58,0.1934,0.3771
+1.58,0.1934,0.3964
+1.58,0.1934,0.3964
+1.58,0.1934,0.4061
+1.58,0.1934,0.4254
+1.58,0.2883,0.4641
+1.58,0.2883,0.4931
+1.58,0.2883,0.4931
+1.58,0.2883,0.5028
+1.58,0.2883,0.5414
+1.58,0.3832,0.4641
+1.58,0.3832,0.4931
+1.58,0.3832,0.5028
+1.58,0.3832,0.5318
+1.58,0.3832,0.5414
+1.58,0.4779,0.5608
+1.58,0.4779,0.5704
+1.58,0.4779,0.5994
+1.58,0.4779,0.6091
+1.58,0.4779,0.6381
+1.58,0.5731,0.6091
+1.58,0.5731,0.6285
+1.58,0.5731,0.6478
+1.58,0.5731,0.6768
+1.58,0.5731,0.8025
+1.58,0.6681,0.6575
+1.58,0.6681,0.6865
+1.58,0.6681,0.7155
+1.58,0.6681,0.7155
+1.58,0.6681,0.7445

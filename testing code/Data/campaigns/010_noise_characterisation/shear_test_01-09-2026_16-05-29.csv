@@ -2,10 +2,11 @@
 # Saved: 2026-09-01T06:05:29.472Z
 # HX711 Gain: 128
 # Sand Type: noise_test_6_no_stepper_fr
-# Normal Force: 1.41 N
+# Normal Force: 1.393 N
 # Shear Speed: 3 mm/min
 # Operator: LT
 # Notes: pressure just under 6mbar, did not change much throughout the test
+# Metadata edited: 2026-09-12T02:05:29.000Z
 Displacement (mm),Shear Force (N)
 0.0047,-0.0038
 0.0096,-0.0009

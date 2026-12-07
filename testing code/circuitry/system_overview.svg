@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 30 1180 700"
+     font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#111"/></marker>
+    <marker id="arr-pwr" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#C2410C"/></marker>
+    <marker id="arr-mech" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#666"/></marker>
+  </defs>
+
+  <rect y="30" width="1180" height="700" fill="#FFFFFF"/>
+
+  <!-- Vacuum chamber: everything right of its wall is under vacuum; the
+       feedthroughs sit on the wall -->
+  <rect x="620" y="225" width="540" height="395" rx="10" fill="#F3F6FB" stroke="#1F4E9C"
+        stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="1148" y="252" font-size="16" font-weight="600" fill="#1F4E9C" text-anchor="end">Vacuum chamber</text>
+
+  <!-- Connections -->
+  <g fill="none" stroke-width="2.5">
+    <path d="M410,190 V278" stroke="#C2410C" marker-end="url(#arr-pwr)"/>
+    <path d="M115,212 V258" stroke="#111" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <path d="M190,335 H303" stroke="#111" marker-end="url(#arr)"/>
+    <path d="M505,335 H558" stroke="#111" marker-end="url(#arr)"/>
+    <path d="M670,335 H758" stroke="#111" marker-end="url(#arr)"/>
+    <path d="M770,535 H682" stroke="#111" marker-end="url(#arr)"/>
+    <path d="M570,535 H517" stroke="#111" marker-end="url(#arr)"/>
+    <path d="M315,535 H202" stroke="#111" marker-end="url(#arr)"/>
+    <g stroke="#666" stroke-dasharray="8 6">
+      <path d="M1010,395 H995 V335 H940" marker-start="url(#arr-mech)"/>
+      <path d="M952,535 H995 V465 H1034" marker-start="url(#arr-mech)"/>
+    </g>
+  </g>
+
+  <!-- Line labels -->
+  <g font-size="14" fill="#333" text-anchor="middle">
+    <text x="420" y="243" text-anchor="start" fill="#C2410C">motor power</text>
+    <text x="127" y="240" text-anchor="start">USB serial</text>
+    <text x="252" y="322" font-size="12.5">SPI + STEP/DIR/EN</text>
+    <text x="720" y="322" font-size="13">motor phases</text>
+    <text x="720" y="522" font-size="13">analog signal</text>
+    <text x="252" y="522">24-bit data</text>
+  </g>
+
+  <!-- Blocks -->
+  <g fill="#FFFFFF" stroke="#111" stroke-width="2">
+    <rect x="25"  y="110" width="180" height="90"  rx="4"/>
+    <rect x="40"  y="270" width="150" height="330" rx="4"/>
+    <rect x="315" y="110" width="190" height="80"  rx="4" stroke="#C2410C"/>
+    <rect x="315" y="290" width="190" height="90"  rx="4"/>
+    <rect x="570" y="300" width="100" height="70"  rx="4" stroke="#1F4E9C"/>
+    <rect x="770" y="290" width="170" height="90"  rx="4"/>
+    <rect x="315" y="490" width="190" height="90"  rx="4"/>
+    <rect x="570" y="500" width="100" height="70"  rx="4" stroke="#1F4E9C"/>
+    <rect x="770" y="490" width="170" height="90"  rx="4"/>
+  </g>
+
+  <g font-size="21" font-weight="600" fill="#111" text-anchor="middle">
+    <text x="115" y="151">Laptop</text>
+    <text x="115" y="442">ESP32</text>
+    <text x="410" y="146">Motor PSU</text>
+    <text x="410" y="331">Stepper Driver</text>
+    <text x="855" y="331">Stepper Motor</text>
+    <text x="410" y="531">HX711</text>
+    <text x="855" y="531">Load Cell</text>
+  </g>
+  <g font-size="15" font-weight="600" fill="#1F4E9C" text-anchor="middle">
+    <text x="620" y="331">Vacuum</text>
+    <text x="620" y="350">feedthrough</text>
+    <text x="620" y="531">Vacuum</text>
+    <text x="620" y="550">feedthrough</text>
+  </g>
+  <g font-size="15" fill="#555" text-anchor="middle">
+    <text x="115" y="176">HTML web GUI</text>
+    <text x="410" y="171">24 V DC</text>
+    <text x="410" y="356">TMC5160</text>
+    <text x="855" y="356">NEMA 23</text>
+    <text x="410" y="556">Load-cell amplifier</text>
+    <text x="855" y="556">200 N S-type</text>
+  </g>
+
+  <!-- Shear box -->
+  <g stroke="#111" stroke-width="2" fill="#EDE3D1">
+    <rect x="1022" y="360" width="100" height="70"/>
+    <rect x="1034" y="430" width="100" height="70"/>
+  </g>
+  <line x1="1010" y1="430" x2="1146" y2="430" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1078" y="532" font-size="21" font-weight="600" fill="#111" text-anchor="middle">Shear Box</text>
+
+  <!-- Legend -->
+  <g font-size="15" fill="#333">
+    <line x1="40" y1="670" x2="80" y2="670" stroke="#111" stroke-width="2.5"/>
+    <text x="90" y="675">Signal</text>
+    <line x1="180" y1="670" x2="220" y2="670" stroke="#C2410C" stroke-width="2.5"/>
+    <text x="230" y="675">Power</text>
+    <line x1="320" y1="670" x2="360" y2="670" stroke="#666" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="370" y="675">Mechanical</text>
+    <rect x="490" y="660" width="40" height="20" rx="3" fill="#F3F6FB" stroke="#1F4E9C" stroke-width="2" stroke-dasharray="7 4"/>
+    <text x="540" y="675">Vacuum chamber</text>
+  </g>
+</svg>

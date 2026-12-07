@@ -5,7 +5,10 @@
 # Shear Speed: 1 mm/min
 # Density/Condition: 1.7
 # Normal Force: 0 N
-# Metadata edited: 2026-09-08T01:36:34.000Z
+# Metadata edited: 2026-10-04T05:28:20.000Z
+# Pressure Start: 3.5 mbar
+# Pressure End: 3.7 mbar
+# Degassing Time: 60 min
 Displacement (mm),Shear Force (N)
 0.0015,0.0552
 0.0032,0.0572

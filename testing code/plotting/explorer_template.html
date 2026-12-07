@@ -1,0 +1,564 @@
+<title>Shear Strength Explorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --ground: #F4F6F8;
+    --panel: #FFFFFF;
+    --ink: #18202C;
+    --muted: #5B6676;
+    --rule: #D6DCE3;
+    --grid: #E3E7EC;
+    --plane: #6B7686;
+    --focus: #1F4E9C;
+    --ambient: #1F4E9C;
+    --vacuum: #C00000;
+    --dotson: #3F434A;
+    --dotson_fit: #B8700A;
+    --serif: "Source Serif 4", "Times New Roman", Georgia, serif;
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #11151B;
+      --panel: #181D25;
+      --ink: #E3E8EF;
+      --muted: #97A2B2;
+      --rule: #2C3440;
+      --grid: #252C36;
+      --plane: #A7B1C0;
+      --focus: #7FA6EE;
+      --ambient: #6F9BEB;
+      --vacuum: #F07070;
+      --dotson: #C3C9D2;
+      --dotson_fit: #E8A640;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #11151B;
+    --panel: #181D25;
+    --ink: #E3E8EF;
+    --muted: #97A2B2;
+    --rule: #2C3440;
+    --grid: #252C36;
+    --plane: #A7B1C0;
+    --focus: #7FA6EE;
+    --ambient: #6F9BEB;
+    --vacuum: #F07070;
+    --dotson: #C3C9D2;
+    --dotson_fit: #E8A640;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 14px/1.5 var(--sans);
+  }
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 22px 32px;
+    display: grid;
+    gap: 18px;
+  }
+  header { display: grid; gap: 4px; }
+  h1 {
+    margin: 0;
+    font: 650 26px/1.2 var(--serif);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .lede { margin: 0; color: var(--muted); max-width: 72ch; }
+  .model {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    min-width: 0;
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 14px;
+    padding: 12px 16px 0;
+  }
+  .panel-head h2 {
+    margin: 0;
+    font: 600 12px/1.3 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  /* Greek symbols must not be uppercased: ρ would read as P, σ as Σ */
+  .panel-head h2#section-title {
+    text-transform: none;
+    letter-spacing: 0;
+    font: 600 13.5px/1.3 var(--sans);
+    color: var(--ink);
+  }
+  .hint { font-size: 12px; color: var(--muted); }
+  #plot3d { height: 600px; width: 100%; }
+  #section { height: 340px; width: 100%; }
+  @media (max-width: 600px) {
+    #plot3d { height: 440px; }
+    #section { height: 300px; }
+  }
+
+  .side { display: grid; gap: 18px; min-width: 0; }
+  .controls { padding: 14px 16px 16px; display: grid; gap: 14px; }
+  .field { display: grid; gap: 7px; }
+  .field > .label {
+    font: 600 12px/1.3 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .seg button {
+    font: 500 13px/1.2 var(--sans);
+    padding: 9px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+
+  .slider-row { display: flex; align-items: center; gap: 12px; }
+  .slider-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--ink); }
+  .value {
+    font: 500 15px/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+    min-width: 11ch;
+    text-align: right;
+  }
+  .snaps { display: flex; flex-wrap: wrap; gap: 6px; }
+  .snaps button {
+    font: 400 12px/1 var(--mono);
+    padding: 5px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .snaps button.on { border-color: var(--ink); background: var(--ground); }
+
+  .sources { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px;
+  }
+  .source input { position: absolute; opacity: 0; pointer-events: none; }
+  .swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 2px solid var(--c); }
+  .source:has(input:not(:checked)) { color: var(--muted); border-style: dashed; }
+  .source:has(input:not(:checked)) .swatch { background: transparent; }
+  .source:has(input:focus-visible),
+  button:focus-visible,
+  input[type="range"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .readout { overflow-x: auto; padding: 4px 16px 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th {
+    font: 600 11px/1.3 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+  }
+  td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  td:first-child { font-family: var(--sans); }
+  .tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font: 500 10.5px/1.5 var(--sans);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px dashed var(--muted);
+  }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 7px; }
+
+  footer { color: var(--muted); font-size: 12px; max-width: 90ch; display: grid; gap: 4px; }
+  footer p { margin: 0; }
+  .eq { font-family: var(--serif); font-style: italic; color: var(--ink); }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Shear strength explorer</h1>
+    <p class="lede">
+      Mohr–Coulomb surfaces <span class="model">τ<sub>f</sub> = c(ρ) + σ<sub>n</sub> tan φ(ρ)</span>
+      for LHS-1. Move the section plane through the surfaces to read a cut at one density or one normal stress.
+    </p>
+  </header>
+
+  <div class="layout">
+    <section class="panel" aria-label="3D shear strength surfaces">
+      <div class="panel-head">
+        <h2>Surfaces</h2>
+        <span class="hint">Drag to rotate · scroll to zoom · grey plane is the section</span>
+      </div>
+      <div id="plot3d"></div>
+    </section>
+
+    <div class="side">
+      <section class="panel" aria-label="Section controls">
+        <div class="controls">
+          <div class="field">
+            <span class="label">Cut at constant</span>
+            <div class="seg" role="group" aria-label="Section direction">
+              <button type="button" id="mode-density" aria-pressed="true">Density ρ</button>
+              <button type="button" id="mode-stress" aria-pressed="false">Normal stress σ<sub>n</sub></button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="slice">Section position</label>
+            <div class="slider-row">
+              <input type="range" id="slice">
+              <span class="value" id="slice-value"></span>
+            </div>
+            <div class="snaps" id="snaps" aria-label="Tested levels"></div>
+          </div>
+          <div class="field">
+            <span class="label">Sources</span>
+            <div class="sources" id="sources"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Section view">
+        <div class="panel-head">
+          <h2 id="section-title">Section</h2>
+          <span class="hint">Dotted = outside the tested range</span>
+        </div>
+        <div id="section"></div>
+        <div class="readout"><table id="readout"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <footer id="notes"></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script>
+const DATA = __DATA__;
+
+const $ = (id) => document.getElementById(id);
+const deg = Math.PI / 180;
+const state = {
+  mode: "density",
+  value: { density: 1.6, stress: 0.4 },
+  show: Object.fromEntries(DATA.sources.map((s) => [s.key, true])),
+};
+
+// ── model ────────────────────────────────────────────────────────────────
+const cohesion = (s, rho) => s.A * Math.exp(s.B * rho);                // kPa
+const phi = (s, rho) => s.phi_poly.reduce((acc, c, i) => acc + c * rho ** i, 0);  // degrees
+const tau = (s, sig, rho) => cohesion(s, rho) + sig * Math.tan(phi(s, rho) * deg);
+const linspace = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
+const inRho = (s, r) => r >= s.rho_lo - 1e-9 && r <= s.rho_hi + 1e-9;
+const inSig = (s, v) => v >= -1e-9 && v <= s.sig_hi + 1e-9;
+
+const RHO = [Math.min(...DATA.sources.map((s) => s.rho_lo)), Math.max(...DATA.sources.map((s) => s.rho_hi))];
+const SIG = [0, Math.max(...DATA.sources.map((s) => s.sig_hi))];
+const ZMAX = 1.05 * Math.max(...DATA.sources.flatMap((s) => [
+  tau(s, s.sig_hi, s.rho_hi), ...s.points.map((p) => p[2])]));
+const RANGE = {
+  density: { lo: RHO[0], hi: RHO[1], step: 0.005, tol: DATA.rho_tol, fmt: (v) => v.toFixed(3) + " g/cm³", snaps: DATA.rho_levels },
+  stress:  { lo: SIG[0], hi: SIG[1], step: 0.001, tol: DATA.sig_tol, fmt: (v) => v.toFixed(3) + " kPa", snaps: DATA.sig_levels },
+};
+
+// ── theme ────────────────────────────────────────────────────────────────
+function tokens() {
+  const cs = getComputedStyle(document.documentElement);
+  const t = (n) => cs.getPropertyValue(n).trim();
+  return {
+    panel: t("--panel"), ink: t("--ink"), muted: t("--muted"), grid: t("--grid"),
+    rule: t("--rule"), plane: t("--plane"),
+    colour: Object.fromEntries(DATA.sources.map((s) => [s.key, t("--" + s.key) || "#777"])),
+  };
+}
+function hexA(hex, a) {
+  const h = hex.replace("#", "");
+  const n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16);
+  return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+}
+const FONT = "IBM Plex Sans, Segoe UI, system-ui, sans-serif";
+
+// ── 3D view ──────────────────────────────────────────────────────────────
+function traces3d(T) {
+  const out = [];
+  for (const s of DATA.sources) {
+    if (!state.show[s.key]) continue;
+    const c = T.colour[s.key];
+    const rr = linspace(s.rho_lo, s.rho_hi, 30), ss = linspace(0, s.sig_hi, 30);
+    out.push({
+      type: "surface", x: rr, y: ss, z: ss.map((v) => rr.map((r) => tau(s, v, r))),
+      colorscale: [[0, c], [1, c]], showscale: false, opacity: 0.5, name: s.label,
+      hovertemplate: "ρ %{x:.3f} g/cm³<br>σₙ %{y:.3f} kPa<br>τ %{z:.3f} kPa<extra>" + s.label + "</extra>",
+      contours: {
+        x: { show: true, start: s.rho_lo, end: s.rho_hi, size: (s.rho_hi - s.rho_lo) / 8, color: c, width: 1 },
+        y: { show: true, start: 0, end: s.sig_hi, size: s.sig_hi / 8, color: c, width: 1 },
+      },
+      lighting: { ambient: 0.9, diffuse: 0.3, specular: 0.05 },
+    });
+    out.push({
+      type: "scatter3d", mode: "markers", name: s.label,
+      x: s.points.map((p) => p[0]), y: s.points.map((p) => p[1]), z: s.points.map((p) => p[2]),
+      marker: { size: 3.6, color: s.filled ? c : T.panel, symbol: s.symbol3d, line: { color: c, width: 1.5 } },
+      hovertemplate: "ρ %{x:.2f} g/cm³<br>σₙ %{y:.3f} kPa<br>τ %{z:.3f} kPa<extra>" + s.label + " run</extra>",
+    });
+    // the cut drawn onto this surface, inside its tested range only
+    const cut = cutCurve(s, 60).filter((p) => p.tested);
+    if (cut.length) {
+      out.push({
+        type: "scatter3d", mode: "lines", hoverinfo: "skip", showlegend: false,
+        x: cut.map((p) => p.rho), y: cut.map((p) => p.sig), z: cut.map((p) => p.tau),
+        line: { color: c, width: 7 },
+      });
+    }
+  }
+  // the section plane itself
+  const v = state.value[state.mode];
+  const zs = [0, ZMAX];
+  const plane = state.mode === "density"
+    ? { x: [[v, v], [v, v]], y: [[SIG[0], SIG[1]], [SIG[0], SIG[1]]], z: [[zs[0], zs[0]], [zs[1], zs[1]]] }
+    : { x: [[RHO[0], RHO[1]], [RHO[0], RHO[1]]], y: [[v, v], [v, v]], z: [[zs[0], zs[0]], [zs[1], zs[1]]] };
+  out.push({
+    type: "surface", ...plane, showscale: false, opacity: 0.18, hoverinfo: "skip",
+    colorscale: [[0, T.plane], [1, T.plane]], showlegend: false,
+    lighting: { ambient: 1, diffuse: 0, specular: 0 },
+  });
+  return out;
+}
+
+function axis3d(T, title, range) {
+  return {
+    title: { text: title, font: { size: 13, color: T.ink } }, range,
+    gridcolor: T.grid, zerolinecolor: T.rule, linecolor: T.rule,
+    tickfont: { size: 11, color: T.muted }, backgroundcolor: T.panel, showbackground: true,
+  };
+}
+
+let cameraKept = null;
+function draw3d(T) {
+  const el = $("plot3d");
+  if (el._fullLayout && el._fullLayout.scene) cameraKept = el._fullLayout.scene.camera;
+  Plotly.react(el, traces3d(T), {
+    paper_bgcolor: T.panel, font: { family: FONT, color: T.ink },
+    margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false, uirevision: "keep",
+    scene: {
+      xaxis: axis3d(T, "Density ρ (g/cm³)", [RHO[0] - 0.02, RHO[1] + 0.02]),
+      yaxis: axis3d(T, "Normal stress σₙ (kPa)", [0, SIG[1] * 1.03]),
+      zaxis: axis3d(T, "Shear strength τ (kPa)", [0, ZMAX]),
+      // origin nearest the viewer, as in the static figures
+      camera: cameraKept || { eye: { x: -1.45, y: -1.45, z: 0.85 } },
+      aspectmode: "manual", aspectratio: { x: 1, y: 1, z: 0.8 },
+    },
+  }, { responsive: true, displaylogo: false, modeBarButtonsToRemove: ["toImage"] });
+}
+
+// ── section view ─────────────────────────────────────────────────────────
+function cutCurve(s, n) {
+  const v = state.value[state.mode];
+  if (state.mode === "density") {
+    return linspace(0, SIG[1], n).map((sig) => ({
+      rho: v, sig, tau: tau(s, sig, v), tested: inRho(s, v) && inSig(s, sig) }));
+  }
+  return linspace(RHO[0], RHO[1], n).map((rho) => ({
+    rho, sig: v, tau: tau(s, v, rho), tested: inRho(s, rho) && inSig(s, v) }));
+}
+
+function drawSection(T) {
+  const dens = state.mode === "density";
+  const v = state.value[state.mode];
+  const tol = RANGE[state.mode].tol;
+  const traces = [];
+  for (const s of DATA.sources) {
+    if (!state.show[s.key]) continue;
+    const c = T.colour[s.key];
+    const pts = cutCurve(s, 120);
+    const xk = dens ? "sig" : "rho";
+    // one solid trace for the tested span, one dotted trace for the rest
+    traces.push({
+      type: "scatter", mode: "lines", name: s.label, showlegend: false,
+      x: pts.map((p) => p[xk]), y: pts.map((p) => (p.tested ? null : p.tau)),
+      line: { color: c, width: 1.6, dash: "dot" }, hoverinfo: "skip",
+    });
+    traces.push({
+      type: "scatter", mode: "lines", name: s.label,
+      x: pts.map((p) => p[xk]), y: pts.map((p) => (p.tested ? p.tau : null)),
+      line: { color: c, width: 2.6 },
+      hovertemplate: (dens ? "σₙ %{x:.3f} kPa" : "ρ %{x:.3f} g/cm³") + "<br>τ %{y:.3f} kPa<extra>" + s.label + "</extra>",
+    });
+    const near = s.points.filter((p) => Math.abs((dens ? p[0] : p[1]) - v) <= tol);
+    if (near.length) {
+      traces.push({
+        type: "scatter", mode: "markers", name: s.label + " runs", showlegend: false,
+        x: near.map((p) => (dens ? p[1] : p[0])), y: near.map((p) => p[2]),
+        marker: { size: 8, symbol: s.symbol2d, color: s.filled ? c : T.panel, line: { color: s.filled ? T.ink : c, width: s.filled ? 0.6 : 1.6 } },
+        hovertemplate: "ρ %{customdata[0]:.2f} g/cm³<br>σₙ %{customdata[1]:.3f} kPa<br>τ %{y:.3f} kPa<extra>" + s.label + " run</extra>",
+        customdata: near,
+      });
+    }
+  }
+  const axis = (text, range) => ({
+    title: { text, font: { size: 12.5, color: T.ink } }, range,
+    gridcolor: T.grid, zeroline: false, linecolor: T.rule, mirror: true, showline: true,
+    tickfont: { size: 11, color: T.muted },
+  });
+  Plotly.react($("section"), traces, {
+    paper_bgcolor: T.panel, plot_bgcolor: T.panel, font: { family: FONT, color: T.ink },
+    margin: { l: 58, r: 16, t: 10, b: 50 }, showlegend: false, hovermode: "closest",
+    xaxis: dens ? axis("Normal stress σₙ (kPa)", [0, SIG[1] * 1.03]) : axis("Density ρ (g/cm³)", [RHO[0] - 0.01, RHO[1] + 0.01]),
+    yaxis: axis("Shear strength τ (kPa)", [0, ZMAX]),
+  }, { responsive: true, displaylogo: false, modeBarButtonsToRemove: ["toImage", "lasso2d", "select2d"] });
+}
+
+// ── readout ──────────────────────────────────────────────────────────────
+const fmt = (x, d) => (Number.isFinite(x) ? x.toFixed(d) : "n/a");
+function drawReadout(T) {
+  const dens = state.mode === "density";
+  const v = state.value[state.mode];
+  const tol = RANGE[state.mode].tol;
+  const rows = DATA.sources.filter((s) => state.show[s.key]).map((s) => {
+    const dot = `<span class="dot" style="--c:${T.colour[s.key]}"></span>`;
+    const near = s.points.filter((p) => Math.abs((dens ? p[0] : p[1]) - v) <= tol).length;
+    if (dens) {
+      const tag = inRho(s, v) ? "" : '<span class="tag">extrapolated</span>';
+      return `<tr><td>${dot}${s.label}${tag}</td><td>${fmt(cohesion(s, v) * 1000, 0)}</td>`
+        + `<td>${fmt(phi(s, v), 1)}</td><td>${fmt(Math.tan(phi(s, v) * deg), 3)}</td><td>${near}</td></tr>`;
+    }
+    const tag = inSig(s, v) ? "" : '<span class="tag">extrapolated</span>';
+    const lo = tau(s, v, s.rho_lo), hi = tau(s, v, s.rho_hi);
+    return `<tr><td>${dot}${s.label}${tag}</td><td>${fmt(s.rho_lo, 2)}–${fmt(s.rho_hi, 2)}</td>`
+      + `<td>${fmt(lo, 3)}</td><td>${fmt(hi, 3)}</td><td>${near}</td></tr>`;
+  });
+  const head = dens
+    ? "<tr><th>Source</th><th>c (Pa)</th><th>φ (°)</th><th>tan φ</th><th>Runs</th></tr>"
+    : "<tr><th>Source</th><th>ρ range</th><th>τ at low ρ</th><th>τ at high ρ</th><th>Runs</th></tr>";
+  $("readout").innerHTML = "<thead>" + head + "</thead><tbody>" + rows.join("") + "</tbody>";
+  $("section-title").textContent = dens
+    ? `Section at ρ = ${v.toFixed(3)} g/cm³: τ vs σₙ`
+    : `Section at σₙ = ${v.toFixed(3)} kPa: τ vs ρ`;
+}
+
+// ── controls ─────────────────────────────────────────────────────────────
+function syncSlider() {
+  const R = RANGE[state.mode];
+  const el = $("slice");
+  el.min = R.lo; el.max = R.hi; el.step = R.step;
+  el.value = state.value[state.mode];
+  $("slice-value").textContent = R.fmt(state.value[state.mode]);
+  $("mode-density").setAttribute("aria-pressed", state.mode === "density");
+  $("mode-stress").setAttribute("aria-pressed", state.mode === "stress");
+  $("snaps").innerHTML = R.snaps.map((x) => {
+    const on = Math.abs(x - state.value[state.mode]) < R.step / 2 ? " on" : "";
+    return `<button type="button" class="${on.trim()}" data-v="${x}" title="Tested level">${state.mode === "density" ? x.toFixed(2) : x.toFixed(3)}</button>`;
+  }).join("");
+}
+
+let frame = 0;
+function render(full) {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(() => {
+    const T = tokens();
+    syncSlider();
+    drawSection(T);
+    drawReadout(T);
+    draw3d(T);
+  });
+}
+
+function setMode(m) { state.mode = m; render(); }
+$("mode-density").addEventListener("click", () => setMode("density"));
+$("mode-stress").addEventListener("click", () => setMode("stress"));
+$("slice").addEventListener("input", (e) => { state.value[state.mode] = +e.target.value; render(); });
+$("snaps").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-v]");
+  if (b) { state.value[state.mode] = +b.dataset.v; render(); }
+});
+
+$("sources").innerHTML = DATA.sources.map((s) =>
+  `<label class="source" style="--c:var(--${s.key})"><input type="checkbox" id="show-${s.key}" data-k="${s.key}" checked>`
+  + `<span class="swatch"></span>${s.label}</label>`).join("");
+$("sources").addEventListener("change", (e) => {
+  if (e.target.dataset.k) { state.show[e.target.dataset.k] = e.target.checked; render(); }
+});
+
+function phiText(poly) {
+  const sup = ["", "ρ", "ρ<sup>2</sup>", "ρ<sup>3</sup>"];
+  return poly.map((c, i) => [c, i]).reverse().map(([c, i], k) =>
+    (k === 0 ? (c < 0 ? "−" : "") : (c < 0 ? " − " : " + ")) + Math.abs(c).toFixed(2) + sup[i]).join("");
+}
+$("notes").innerHTML = DATA.sources.map((s) => {
+  const eq = `<span class="eq">τ<sub>f</sub> = σ<sub>n</sub> tan(${phiText(s.phi_poly)})° + ${(s.A * 1000).toPrecision(3)} e<sup>${s.B.toFixed(3)}ρ</sup> Pa</span>`;
+  const detail = s.published
+    ? `Dotson's published equation (cohesion term in Pa). Points are his tabulated data, shown as a rough reference: R² = ${s.r2.toFixed(3)} against them, ${s.n_points} points at ${s.n_dens} densities.`
+    : s.external
+    ? `the same model form as this study, fitted to Dotson's tabulated points: R² = ${s.r2.toFixed(3)}, ${s.n_points} points at ${s.n_dens} densities.`
+    : `fitted to this study's runs, R² = ${s.r2.toFixed(3)}, ${s.n_points} points at ${s.n_dens} densities (${s.rho_lo.toFixed(2)}–${s.rho_hi.toFixed(2)} g/cm³), σₙ up to ${s.sig_hi.toFixed(3)} kPa.`
+      + (s.n_dens < 3 ? " Two densities only, so the fit passes exactly through both and the curve between them is assumed." : "");
+  return `<p><b>${s.label}</b>: ${eq}, ${detail}</p>`;
+}).join("")
+  + `<p>Points shown in the section are runs within ±${DATA.rho_tol} g/cm³ or ±${DATA.sig_tol} kPa of the cut. Generated ${DATA.generated} by plot_envelope.py.</p>`;
+
+// redraw when the viewer's theme changes
+new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => render()); } catch (e) {}
+
+if (window.Plotly) {
+  render();
+} else {
+  for (const id of ["plot3d", "section"]) {
+    $(id).innerHTML = '<p style="padding:16px;color:var(--muted)">The plotting library could not load. '
+      + "It comes from cdn.jsdelivr.net, so this page needs an internet connection.</p>";
+  }
+}
+</script>

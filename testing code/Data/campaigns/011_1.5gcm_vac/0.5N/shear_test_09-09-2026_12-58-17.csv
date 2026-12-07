@@ -3,8 +3,11 @@
 # HX711 Gain: 128
 # Sand Type: 1.5 (0.5 N) Vacuum 09/09
 # Shear Speed: 1 mm/min
-# Normal Force: 0.5 N
-# Metadata edited: 2026-09-09T04:00:13.901Z
+# Normal Force: 0.53955 N
+# Metadata edited: 2026-10-04T05:28:20.000Z
+# Pressure Start: 2.9 mbar
+# Pressure End: 2.9 mbar
+# Degassing Time: 32 min
 Displacement (mm),Shear Force (N)
 0.0016,-0.0031
 0.0033,-0.0028

@@ -6,7 +6,11 @@
 # Shear Speed: 1 mm/min
 # Operator: LT
 # Density/Condition: 1.5
-# Metadata edited: 2026-09-08T01:36:34.000Z
+# Metadata edited: 2026-10-04T05:28:20.000Z
+# Stepper Ripple: yes
+# Pressure Start: 5.8 mbar
+# Pressure End: 6 mbar
+# Degassing Time: 25 min
 Displacement (mm),Shear Force (N)
 0.0015,0.0290
 0.0032,0.0136

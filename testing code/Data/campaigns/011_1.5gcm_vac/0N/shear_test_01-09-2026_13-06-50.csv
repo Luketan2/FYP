@@ -7,7 +7,11 @@
 # Operator: LT
 # Notes: degassed for 28 mins, started once below 6mbar, pressure continued to go down during test
 # Density/Condition: 1.5
-# Metadata edited: 2026-09-08T01:36:34.000Z
+# Metadata edited: 2026-10-04T05:28:20.000Z
+# Stepper Ripple: yes
+# Pressure Start: 5.8 mbar
+# Pressure End: 5.5 mbar
+# Degassing Time: 28 min
 Displacement (mm),Shear Force (N)
 0.0015,-0.0416
 0.0032,-0.0422

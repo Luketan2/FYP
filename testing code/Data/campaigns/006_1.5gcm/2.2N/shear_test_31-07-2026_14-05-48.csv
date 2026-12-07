@@ -3,9 +3,10 @@
 # Sand Type: dry
 # Density/Condition: 1.5
 # Temperature: 22 °C
-# Normal Force: 2.24 N
+# Normal Force: 2.246 N
 # Shear Speed: 1 mm/min
 # Operator: jordyn
+# Metadata edited: 2026-09-12T02:05:29.000Z
 Displacement (mm),Shear Force (N)
 0.0016,-0.0354
 0.0033,-0.0358

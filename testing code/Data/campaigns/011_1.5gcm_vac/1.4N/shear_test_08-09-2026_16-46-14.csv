@@ -3,9 +3,13 @@
 # HX711 Gain: 128
 # Sand Type: LHS-1
 # Density/Condition: 1.5
-# Normal Force: 1.4 N
+# Normal Force: 1.393 N
 # Shear Speed: 1 mm/min
 # Replicate: 2
+# Metadata edited: 2026-10-04T05:28:20.000Z
+# Pressure Start: 2.7 mbar
+# Pressure End: 2.7 mbar
+# Degassing Time: 30 min
 Displacement (mm),Shear Force (N)
 0.0015,0.0585
 0.0032,0.0579

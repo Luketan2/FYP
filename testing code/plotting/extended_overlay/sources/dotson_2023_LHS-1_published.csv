@@ -1,0 +1,30 @@
+# label: Dotson et al. (2024)
+# ref: 3
+# simulant: LHS-1
+# condition: ambient
+# condition_detail: Laboratory atmosphere
+# pressure_mbar: atmospheric
+# moisture: Not reported
+# moisture_note: Dotson et al. (2024, LPSC) note that absorbed water content influences shear strength, but give no value.
+# type: parameters
+# cohesion_fit: 0.4483, 4.4625
+# origin: LHS-1 atmosphere points of Dotson et al. (2024), Icarus 411, 115943, as replotted in Dotson et al. (2024), LPSC #1726
+#   LPSC #1726 Figs. 1 and 2 (digitised). No error bars are drawn on the cohesion points.
+#   Deliberately left out: Fig. 2 of the 2024 abstract shows two more blue "LHS-1,
+#   Atmosphere" markers, at 1.321 g/cm3, 31.4 deg and 1.353 g/cm3, 30.0 deg (read from its
+#   pixels). The 2023 paper's own Fig. 6 has no LHS-1 marker at either place: at 1.32 g/cm3
+#   it plots the value it quotes from Millwater et al. (31.5 deg, the diamond), which is
+#   already a separate source here, and at 1.35 g/cm3 it plots nothing. They were added on
+#   2026-10-11 and removed the same day for that reason.
+# notes: Compare with the "Dotson" source (the tabulated data supplied separately, fitted
+#   here): cohesion agrees within 3% at 1.4-1.7 g/cm3, but friction angle differs at 1.4
+#   (32.4 published vs 36.2 from the table), 1.5 (36.7 vs 31.6) and 1.8 (60.3 vs 45.3), and
+#   cohesion at 1.8 (1457 vs 1621 Pa). The table is probably a subset or summary of the data
+#   behind the published fits. Their atmosphere fit c = 0.4483 e^(4.4625 rho) Pa is for LHS-1;
+#   their phi(rho) = 20.86 rho^2 - 33.932 rho + 38.93 is fitted to all simulants in atmosphere.
+Density (g/cm3),Cohesion (Pa),Cohesion Error (Pa),Friction Angle (deg),Friction Error (deg)
+1.40,242,,32.4,1.9
+1.50,353,,36.7,
+1.60,535,,38.7,1.6
+1.70,868,,50.1,2.2
+1.80,1457,,60.3,5.9

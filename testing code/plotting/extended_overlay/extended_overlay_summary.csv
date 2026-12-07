@@ -1,0 +1,23 @@
+Source,Simulant,Condition,Data,Density (g/cm3),Density range (g/cm3),Tests,Normal stress range (kPa),Cohesion c (Pa),c Std Error (Pa),Friction Angle phi (deg),phi Std Error (deg),R2,Pressure (mbar),Moisture,Density note
+"This study, ambient",LHS-1,ambient,fitted to tests,1.400,1.400-1.400,13,0-0.623889,386.9,20.2,28.67,2.46,0.8970,atmospheric,Not measured,
+"This study, ambient",LHS-1,ambient,fitted to tests,1.500,1.500-1.500,12,0-0.623889,466.6,18.4,42.25,1.54,0.9715,atmospheric,Not measured,
+"This study, ambient",LHS-1,ambient,fitted to tests,1.700,1.700-1.700,12,0-0.623889,934.6,31.8,62.54,1.03,0.9809,atmospheric,Not measured,
+"This study, vacuum",LHS-1,vacuum,fitted to tests,1.500,1.500-1.500,13,0-0.623889,436.2,35.9,38.84,3.46,0.8559,2.3-5.9,Not measured,
+"This study, vacuum",LHS-1,vacuum,fitted to tests,1.700,1.700-1.700,12,0-0.623889,860.4,80.4,47.00,5.72,0.7143,2.3-5.9,Not measured,
+Agarwal et al. (2023),LHS-1,ambient,fitted to tests,1.530,1.530-1.530,6,49.86-99.91,5958.1,4396.9,38.55,1.95,0.9808,atmospheric,Oven-dried (residual not reported),"Not stated. Derived from the reported initial relative density of 15% and the paper's own min/max densities (1.47 / 2.02 g/cm3, Table 5): rho = rho_min rho_max / (rho_max - Dr (rho_max - rho_min)) = 1.53 g/cm3."
+Dotson et al. (2024),LHS-1,ambient,"reported c, phi",1.400,1.400-1.400,,,242.0,,32.40,1.90,,atmospheric,Not reported,
+Dotson et al. (2024),LHS-1,ambient,"reported c, phi",1.500,1.500-1.500,,,353.0,,36.70,,,atmospheric,Not reported,
+Dotson et al. (2024),LHS-1,ambient,"reported c, phi",1.600,1.600-1.600,,,535.0,,38.70,1.60,,atmospheric,Not reported,
+Dotson et al. (2024),LHS-1,ambient,"reported c, phi",1.700,1.700-1.700,,,868.0,,50.10,2.20,,atmospheric,Not reported,
+Dotson et al. (2024),LHS-1,ambient,"reported c, phi",1.800,1.800-1.800,,,1457.0,,60.30,5.90,,atmospheric,Not reported,
+"Dotson et al. (2024), vacuum",LHS-1,vacuum,"reported c, phi",1.516,1.516-1.516,,0.012-0.83,324.0,62.0,62.90,9.10,,0.21-0.23,Not reported (not baked),
+"Dotson et al. (2024), vacuum",LHS-1,vacuum,"reported c, phi",1.586,1.586-1.586,,0.012-0.83,278.0,34.0,75.80,5.50,,0.21-0.23,Not reported (not baked),
+"Dotson et al. (2024), vacuum",LHS-1,vacuum,"reported c, phi",1.654,1.654-1.654,,0.012-0.83,341.0,27.0,70.70,7.70,,0.21-0.23,Not reported (not baked),
+"Dotson et al. (2024), vacuum",LHS-1,vacuum,"reported c, phi",1.723,1.723-1.723,,0.012-0.83,353.0,41.0,80.60,6.30,,0.21-0.23,Not reported (not baked),
+"Dotson et al. (2024), vacuum",LHS-1,vacuum,"reported c, phi",1.791,1.791-1.791,,0.012-0.83,470.0,94.0,81.50,8.40,,0.21-0.23,Not reported (not baked),
+"Johnson et al. (1973), basalt, atmosphere",Basalt SLS (non-LHS-1),ambient,fitted to tests,,,13,1.5-8.9,-1359.1,177.5,49.59,0.64,0.9944,atmospheric,Not reported,
+"Johnson et al. (1973), basalt, UHV",Basalt SLS (non-LHS-1),vacuum,fitted to tests,,,13,1.5-8.9,-1502.2,207.7,52.13,0.67,0.9936,2.7e-09-1.1e-08,"Baked 1 month at 135 C, 10^-2 torr",
+Long-Fox et al. (2021),LHS-1,ambient,"reported c, phi",1.391,1.391-1.391,,0.097-0.485,301.0,13.0,45.34,2.39,,atmospheric,Not reported,
+"Long-Fox et al. (2022), oven-dried",LHS-1,oven-dried,fitted to tests,1.580,1.580-1.580,35,0.0984-0.6681,299.2,17.5,31.67,1.70,0.8735,atmospheric,Oven-dried 70 C / 24 h (residual not reported),"1.58 g/cm3 is the paper's graduated-cylinder bulk density of dried LHS-1 (ASTM D7263, Table 1); the density in the shear box was not reported. For the undried material the box density (1.32) was ~5% below the cylinder value (1.39), so treat 1.58 as an upper estimate."
+Millwater et al. (2022),LHS-1,ambient,fitted to tests,1.321,1.273-1.358,35,0.0984-0.66813,311.1,13.5,31.49,1.31,0.9199,atmospheric,0.095 wt% adsorbed water,
+Yin et al. (2023),LHS-1,dry,fitted to tests,1.850,1.850-1.850,3,25-75,0.0,,45.05,0.58,0.9946,atmospheric,Dry (method and residual not stated),

@@ -4,8 +4,11 @@
 # Sand Type: 1.7 1.4 N Vacuum T1
 # Shear Speed: 1 mm/min
 # Density/Condition: 1.7
-# Normal Force: 1.4 N
-# Metadata edited: 2026-09-08T01:36:34.000Z
+# Normal Force: 1.393 N
+# Metadata edited: 2026-10-04T05:28:20.000Z
+# Pressure Start: 4.8 mbar
+# Pressure End: 4.7 mbar
+# Degassing Time: 32 min
 Displacement (mm),Shear Force (N)
 0.0015,-0.0217
 0.0032,-0.0209

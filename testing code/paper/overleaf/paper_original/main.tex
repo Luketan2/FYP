@@ -1,0 +1,1038 @@
+% Development of tools to study the geotechnical properties of dry lunar regolith
+% under varying conditions. IEEEtran journal template; every figure is single-column, as in the Google Doc.
+% Compile with pdfLaTeX, twice (the second run resolves references).
+\documentclass{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage[T1]{fontenc}   % for the accented author names in the references
+\usepackage{url}           % line-breaks long URLs in the references
+\usepackage{array}         % ragged-right table columns
+\usepackage{xcolor}        % grey document ID in the header
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\newcommand{\gcm}{g/cm\textsuperscript{3}}
+\newcommand{\Rsq}{R\textsuperscript{2}}
+\begin{document}
+\title{Development of tools to study the geotechnical properties of dry lunar regolith under varying conditions (2026).}
+\author{Mietta Levingston, Luke Tan, Shannen Wedding, and Jordyn Nel
+% \thanks{Add the submission date and the authors' affiliations and e-mail
+% addresses here, as in the IEEE template.}
+}
+
+\maketitle
+% Document ID, top left of every page header (page number on the right).
+% Set directly rather than with \markboth, which would capitalise it.
+\def\leftmark{\textcolor{gray}{2026S2-4702-Keenan.Granland-E}}
+\makeatletter
+\def\@IEEEheaderstyle{\normalfont\footnotesize}   % header 8 pt (IEEEtran default 7 pt)
+\makeatother
+
+\begin{abstract}
+The geotechnical properties of lunar regolith are critical for the design and
+operation of systems for future lunar exploration, including excavation, mobility
+and in-situ resource utilisation (ISRU). Future missions are also expected to
+increasingly target Permanently Shadowed Regions (PSRs) found in the lunar
+highlands, where regolith properties are critical to resource extraction. However,
+the mechanical behaviour of regolith under lunar conditions remains insufficiently
+characterised, as existing studies primarily test dry regolith at terrestrial
+atmospheric pressure, with comparatively little research conducted under vacuum.
+This study investigates the effect of pressure conditions on the geotechnical
+properties of Lunar Highlands Simulant 1 (\mbox{LHS-1}), focusing on shear strength,
+cohesion and internal friction angle. A custom direct shear apparatus was designed
+and manufactured to enable testing under both terrestrial atmospheric and vacuum
+conditions. Dry \mbox{LHS-1} samples were tested at multiple bulk densities, and the
+resulting shear stress data were used to determine geotechnical parameters using
+the Mohr-Coulomb failure criterion. The results of this study showed that peak
+shear strength, cohesion and internal friction angle of \mbox{LHS-1} all increased with
+bulk density under both ambient and vacuum conditions. Under rough vacuum
+conditions, cohesion was slightly lower than ambient but within measurement
+uncertainty. The internal friction angle was found to be similar to the ambient
+data at the lowest density tested, with the angle decreasing at the highest density
+tested. The outcomes of this research aim to improve the geotechnical understanding
+of polar lunar soils and support the future design of ISRU technologies and lunar
+surface systems.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Direct shear, geomechanics, geotechnical engineering, geotechnical properties,
+lunar regolith simulants, Moon.
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+\label{sec:introduction}
+\IEEEPARstart{T}{he} Moon has long been a central focus of space exploration, with its
+significance evolving from early exploratory missions toward its potential to
+enable long-duration missions beyond Earth. Space agencies worldwide are pursuing
+an expanded human presence in the solar system, with the lunar vicinity and
+surface targeted prior to exploration of Mars~\cite{ger2018}. As these objectives
+advance, a more comprehensive understanding of the lunar environment is required
+to support the design and validation of the systems needed for sustained surface
+operations. The geotechnical properties of lunar regolith, such as the cohesion
+and friction angle, are critical design inputs for systems and infrastructure
+operating on the lunar surface, including those used for excavation,
+construction, sampling and surface mobility~\cite{yin2023}, \cite{dotson2024icarus}.
+
+During the Apollo missions, a limited understanding of lunar soils and dust was
+found to negatively affect extra-vehicular activity (EVA) systems, with the
+severity of dust problems consistently underestimated by terrestrial testing~\cite{gaier2005}. Apollo drilling was impacted by regolith that was more densely
+compacted than anticipated, and poor chip transport caused the drill to become
+stuck in the lunar surface and require manual removal by astronauts~\cite{zacny2023}. Martian regolith has also introduced mission challenges;
+termination of the \textit{Spirit} mission was due to wheel slippage in soft soil~\cite{dotson2024icarus}, \cite{phystoday2009}, and InSight’s
+HP\textsuperscript{3} probe struggled to burrow to its target depth~\cite{dotson2024icarus}. These examples collectively demonstrate how inadequate
+understanding of regolith behaviour can have mission critical consequences for
+surface systems~\cite{zacny2010}.
+
+Reliable characterisation of geotechnical properties depends first on the testing
+method used. A range of methods have been developed to determine the geotechnical
+characteristics of soil and regolith, including direct shear, triaxial, vane
+shear and static and dynamic cone penetrometer testing~\cite{carrier1991},
+\cite{slumba2026}. Of these methodologies, direct shear testing and cone
+penetrometer testing were considered suitable for this study, as both are widely
+applied to regolith and can be adapted to apparatus suitable for use with a
+vacuum chamber. Direct shear devices produce discrete measurements of shear
+strength parameters that can be used to predict trafficability parameters~\cite{ricardo2025}, but require a consistent loading configuration to ensure
+valid results. Cone penetrometers have successfully been deployed on the lunar
+surface during multiple missions, returning data on regolith strength~\cite{atkinson2019}. While more suitable for in-situ deployment due to low weight
+and increased mechanical simplicity~\cite{zimmermann2025}, results derived via
+cone penetrometry require interpretation through empirical correlations rather
+than providing direct property measurements~\cite{ricardo2025}. Direct shear
+testing was therefore selected for this research.
+
+Compared to Earth, the Moon differs substantially from Earth in its gravity,
+temperature range and atmospheric pressure (Table~\ref{tab:1}). While existing geotechnical
+studies seek to characterise the geomechanical properties of lunar regolith under
+terrestrial atmospheric conditions, comparatively little research has been
+conducted under vacuum conditions. This represents a significant limitation, as
+the mechanical behaviour of regolith has been shown to differ substantially
+between terrestrial and vacuum environments~\cite{slumba2026}, \cite{atkinson2019},
+\cite{vey1965}, \cite{gertsch2006}, \cite{johnson2024}, \cite{mueller2025},
+\cite{wylegala2026}, \cite{dotson2025thesis}, \cite{dotson2024lpsc},
+\cite{longfox2026}.
+
+However, a key limitation of laboratory vacuum testing is that achievable chamber
+pressures generally remain several orders of magnitude above those at the lunar
+surface, and samples may retain adsorbed gases that are absent in situ~\cite{kleinhenz2014}. Vey and Nelson~\cite{vey1965} demonstrated that the vacuum
+level achieved can change the response of materials, finding that quartz powder
+showed a marked increase in stiffness and shear strength under ultra-high vacuum
+(1.33~$\times$~10\textsuperscript{$-$8} to 1.33~$\times$~10\textsuperscript{$-$9}~mbar). This
+was primarily attributed to increased apparent cohesion as adsorbed gas was
+removed from particle surfaces~\cite{vey1965}. At rough vacuum
+(\textasciitilde1.33~$\times$~10\textsuperscript{$-$2}~mbar), strength instead decreased
+slightly due to the loss of moisture-induced surface tension~\cite{vey1965}. They
+noted that strength depends on the amount of gas removed, and therefore on time
+under vacuum and pumpdown history, rather than pressure alone~\cite{vey1965}.
+These findings indicate that the effect of vacuum on shear behaviour is not
+uniform across pressure regimes, and that results obtained under one vacuum
+condition cannot necessarily be extrapolated to another.
+
+Prospective lunar missions are expected to increasingly target permanently
+shadowed regions (PSRs) in the lunar highlands, where accessible resources
+including hydrogen and oxygen could be used to support in-situ resource
+utilisation (ISRU)~\cite{ger2018}, \cite{artemis2020}, \cite{li2018}. The
+presence of water and ice may significantly alter material properties in these
+regions~\cite{gertsch2006}, \cite{liu2024}, and understanding this response is
+essential for the infrastructure, mobility systems and ISRU technologies required
+by increasingly demanding lunar missions~\cite{zhang2023}, \cite{landgraf2021},
+\cite{nasa2024}. However, as no icy regolith has been characterised in situ or
+returned from the Moon, icy regolith simulants remain difficult to develop and
+validate~\cite{ricardo2025}, \cite{johnson2024}. Establishing the pressure
+dependent behaviour of dry highlands simulant therefore provides a necessary
+baseline against which the effects of ice can later be assessed.
+
+The aim of this research is to investigate how pressure conditions influence the
+geotechnical properties of dry lunar highlands regolith simulant 1 (\mbox{LHS-1}). The
+outcomes from this research can be used to improve performance predictions for
+ISRU devices. Icy samples, which are more representative of conditions in PSRs,
+are left for future work.
+
+\begin{table}[!t]
+\caption{Physical properties of the Moon and Earth~\cite{carrier1991}}
+\label{tab:1}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+% \stack{line 1}{line 2}: two lines in one cell (day and night values)
+\newcommand{\stack}[2]{\begin{tabular}[c]{@{}c@{}}#1\\ #2\end{tabular}}
+\begin{tabular}{|l|c|c|}
+\hline
+Property & Moon & Earth \\
+\hline
+Mass (kg) & $7.353\times10^{22}$ & $5.976\times10^{24}$ \\
+\hline
+Mean density (\gcm) & 3.34 & 5.517 \\
+\hline
+Gravity at equator (m/s\textsuperscript{2}) & 1.62 & 9.81 \\
+\hline
+Escape velocity at equator (km/s) & 2.38 & 11.2 \\
+\hline
+Mean surface temperature ($^\circ$C) & \stack{107 (day)}{$-153$ (night)} & 22 \\
+\hline
+Temperature extremes ($^\circ$C) & $-233$ to 123 & $-89$ to 58 \\
+\hline
+Atmosphere (molecules/cm\textsuperscript{3}) & \stack{${\sim}10^{4}$ (day)}{$2\times10^{5}$ (night)} & $2.5\times10^{19}$ \\
+\hline
+Mean surface pressure (bar) & \stack{${\sim}5\times10^{-16}$ (day)}{$3\times10^{-15}$ (night)} & 1.013 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Research Question and Objectives}
+This research features a direct shear testing approach, and will be guided by the
+following research question: \textit{How do pressure conditions affect
+geotechnical properties such as shear strength, friction angle and cohesion of dry
+\mbox{LHS-1}?}
+
+The objectives of this research are to develop and validate a custom direct shear
+testing apparatus for characterising lunar regolith simulant, and to investigate
+the influence of environmental pressure and bulk density on the geotechnical
+properties of dry \mbox{LHS-1}. Direct shear testing is used to determine and compare
+shear strength, cohesion and internal friction angle under both pressure
+conditions, with the results interpreted using the Mohr-Coulomb failure
+criterion. The findings aim to improve the understanding of the geotechnical
+behaviour of \mbox{LHS-1} and provide a foundation for future investigations into the
+effects of ice content and morphology.
+
+From a survey of existing literature, it is hypothesised that the geotechnical
+properties of lunar regolith simulant will be affected by pressure conditions,
+with vacuum conditions producing higher shear strength and altered deformation
+behaviour compared to ambient conditions~\cite{slumba2026}, \cite{atkinson2019},
+\cite{vey1965}, \cite{gertsch2006}, \cite{johnson2024}, \cite{mueller2025},
+\cite{wylegala2026}, \cite{dotson2025thesis}, \cite{dotson2024lpsc},
+\cite{longfox2026}. However, the magnitude and direction of this response may
+depend on the degree of vacuum achieved, as previous research has reported
+differing shear strength responses under rough and ultra-high vacuum conditions~\cite{vey1965}.
+
+\section{Material and Methods}
+\subsection{System Development}
+Due to the nature of the research, the use of a commercial direct shear device
+was deemed unfeasible as these devices are not designed for vacuum compatibility
+and typically accommodate substantially higher peak forces than those expected
+during lunar regolith simulant testing. A custom direct shear system was therefore
+developed (Figs.~\ref{fig:1}--\ref{fig:3}) in place of off-the-shelf equipment, based on devices of
+comparable size and configuration reported in existing literature~\cite{dotson2024icarus} and on the requirements of the vacuum chamber.
+
+The design of the system and the test methodology were further informed by ASTM
+D3080M-23, \textit{Standard Test Method for Direct Shear Test of Soils Under
+Consolidated Drained Conditions} \cite{astmd3080} and ASTM D2216-19, \textit{Test
+Methods for Laboratory Determination of Water (Moisture) Content of Soil and Rock
+by Mass} \cite{astmd2216}\textit{,} ensuring a consistent loading configuration
+and a standardised sample drying procedure, respectively.
+
+The two vertically stacked pieces have interior area dimensions of 60~x~60mm in
+accordance with ASTM standards~\cite{astmd3080}. The shear box and corresponding
+locating plate are professionally machined from aluminium~\cite{astmd3080}, with
+the faces in the plane of shearing smoothed to minimise sliding friction. The
+assembly is securely mounted on a V-slot aluminium extrusion and driven by a NEMA
+23 stepper motor, controlled through a TMC5160 driver. The driver was selected due
+to its StealthChop2\textsuperscript{TM} capability~\cite{tmc5160}, which results in
+smooth motion of the stepper motor. A leadscrew and linear rail actuation system
+pushes a micro S-type load cell (200N capacity) to measure the shear force.
+
+The lower half of the shear box is fixed to the locating plate, and the upper
+half is driven horizontally by the leadscrew through the load cell (Fig.~\ref{fig:6}). The
+upper half is left free to move vertically, so that it can rise as the specimen
+dilates or contracts~\cite{astmd3080}. The drive force is applied centrally and
+the system is symmetrical about the shearing axis, ensuring that no torque is
+applied to the specimen during shearing~\cite{astmd3080}. No lateral movement or
+rotation of the upper half was observed during testing.
+
+The load cell was calibrated in laboratory conditions using 13 forces ranging
+from 0-50N, and the fitted calibration curve had a coefficient of determination
+(\Rsq) of 0.99. The load cell signal is amplified by an HX711 24-bit ADC and read
+by an ESP32 microcontroller. Shearing is performed at a rate of 1mm per minute~\cite{astmd3080}, with data collected via a custom Graphical User Interface (GUI)
+and processed using the standard mathematical relationships discussed in Section~\ref{sec:processing} of this paper.
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=0.99\columnwidth]{figures/fig1.png}}
+\caption{System block diagram of the custom direct
+shear device electronics.}
+\label{fig:1}
+\end{figure}
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=0.999\columnwidth]{figures/fig2.png}}
+\caption{Computer-Aided Design (CAD) model of the
+custom direct shear device.}
+\label{fig:2}
+\end{figure}
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=0.944\columnwidth]{figures/fig3.png}}
+\caption{Custom direct shear device assembly,
+showing shearing motion of the top part of the box.}
+\label{fig:3}
+\end{figure}
+
+\subsection{Simulant preparation}
+To simulate real lunar regolith during testing and data collection, Lunar
+Highlands Simulant 1 (\mbox{LHS-1}) was purchased from Exolith Laboratory; its
+composition is summarised in Table~\ref{tab:2} \cite{exolith2021}. The mineralogy of this
+simulant is based on Apollo 16 sample 67461, a well-characterised lunar highlands
+soil~\cite{longfox2023}. Engineered to simulate the geomechanical and geochemical
+properties of highlands regolith, \mbox{LHS-1} is intended for scientific testing~\cite{longfox2023}, \cite{srt2026}. The bulk density range of this simulant
+(1.27-1.86~\gcm) is similar to that of returned lunar highlands samples (1.1-1.8~\gcm)~\cite{longfox2023}.
+
+For testing of dry \mbox{LHS-1} during this research, simulant was evenly spread in
+metal baking trays and oven-dried at 110~degrees Celsius for 24~hours~\cite{astmd2216} in a Nabertherm TR60/B180 convection oven. The dried simulant was
+then transferred to airtight metal canisters to prevent moisture uptake prior to
+testing~\cite{ricardo2025}, as even small changes in moisture content can alter
+the geotechnical properties of regolith~\cite{gertsch2006}. Exposure to ambient
+laboratory air was restricted to less than five cumulative hours during handling
+and testing to minimise vapour absorption and associated increases in moisture
+content.
+
+\begin{table}[!t]
+\caption{The composition of lunar regolith simulant \mbox{LHS-1}~\cite{exolith2021}}
+\label{tab:2}
+\centering
+\begin{tabular}{|l|c|}
+\hline
+Component & \mbox{LHS-1} (wt.\%) \\
+\hline
+Anorthosite & 74.4 \\
+Glass-rich basalt & 24.7 \\
+Ilmenite & 0.4 \\
+Olivine & 0.3 \\
+Pyroxene & 0.2 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Sample Preparation Methodology}
+The sample density was controlled during direct shear testing by loading a known
+mass of sample into the known volume of the shear box~\cite{dotson2025thesis}. A
+3D printed loading guide, shown in Fig.~\ref{fig:4}, was used to prevent the top piece of
+the shear box from becoming displaced during sample preparation. The sample was
+scooped and poured into the shear box from a known height, and stirred slowly
+between scoops to achieve an uncompressed average bulk density~\cite{dotson2025thesis}. If the sample density was below the desired density, the
+apparatus was lightly tapped to evenly distribute the sample prior to further
+loading. When the entire sample was loaded into the shear box, a custom vibration
+table and 3D printed lid were used to compact the sample to the desired density.
+The vibration table used a 60Hz frequency according to ASTM D4253-00,
+\textit{Test Methods for Maximum Index Density and Unit Weight of Soils Using a
+Vibratory Table} \cite{astmd4253} and the duration of vibration was dependent on
+the desired density, as higher density samples required longer vibration periods.
+For densities of 1.5\gcm{} or below, approximately 5~seconds of vibration were
+required. For 1.7\gcm{} density, \textasciitilde30-60~seconds of vibration were
+required in conjunction with a 0.043kg surcharge mass. Steel weights were then
+placed on the top of the sample to achieve a known normal load.
+
+Following the approach of Dotson~et~al.~\cite{dotson2024icarus}, the normal force
+($F_n$) acting at a given depth was estimated as the product of the regolith bulk
+density ($\rho$), lunar gravitational acceleration ($g$), depth below the surface
+($h$) and the contact area of the shear box ($A$):
+\begin{equation}
+  F_n = \rho\, g\, h\, A
+\label{eq:normalforce}
+\end{equation}
+
+Taking $\rho$ = 1.58~\gcm{}, the average bulk density of the upper 30~cm of
+lunar regolith~\cite{carrier1991}, and g = 1.62~m/s\textsuperscript{2} \cite{carrier1991}, the
+applied loads of 0-2.2~N (0-0.62~kPa) correspond to depths of 0 to approximately
+24~cm below the lunar surface, representing the low normal stresses acting on
+near-surface regolith. Apart from the vibration and surcharge used to set the
+sample density prior to experimental testing, no additional compaction was
+applied during sample preparation.
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=0.991\columnwidth]{figures/fig4.png}}
+\caption{From left to right: custom vibration table,
+direct shear box with loading guides and weights of known mass.}
+\label{fig:4}
+\end{figure}
+
+\subsection{Experimental Data Collection}
+The vacuum chamber used during this research was a custom-built dusty thermal
+vacuum chamber as displayed in Fig.~\ref{fig:5}, originally developed for the vapour
+deposition of ice in granular lunar simulants and designed to emulate established
+setups from previous studies~\cite{ricardo2025}. The chamber is constructed from a
+stainless steel ISO-200 four-way cross with an internal volume of approximately
+16.2~L, and is evacuated using an Edwards RV12 oil roughing pump, with pressure
+monitored by an InstruTech CVM201 convection gauge~\cite{ricardo2025}. A 5~$\mu$m
+particulate filter and a liquid nitrogen cold trap are installed between the
+chamber and the pump to protect it from regolith dust and water vapour
+contamination~\cite{ricardo2025}.
+
+During sample loading, the direct shear box was fixed to the aluminium locating
+plate and the loading guides were removed. Data was collected using the same
+apparatus under both ambient and vacuum conditions, with Fig.~\ref{fig:6} showing a
+cross-sectional view of the direct shear box during data collection. The
+independent variable in this research was the pressure condition; all other test
+parameters were therefore held constant between ambient and vacuum testing, and
+all tests were conducted at ambient laboratory temperature.
+
+Ambient tests were conducted outside the vacuum chamber, with the direct shear
+device placed inside a fume hood in the laboratory to contain airborne dust. These
+tests followed the same procedure as the vacuum tests described below, at
+laboratory pressure.
+
+During vacuum testing, the prepared sample and direct shear device were loaded
+into the chamber, which was then sealed and evacuated. The chamber was pumped down
+for approximately 30~minutes until a pressure between 0.4 and 0.6~mbar was
+reached, corresponding to a rough vacuum level~\cite{vey1965}.
+
+Once this pressure was achieved, direct shear testing was initiated via the GUI.
+Live shear stress and displacement data were reported on the GUI, which was
+monitored by the operator throughout each test. Upon test completion, actuation of
+the direct shear device was stopped and the chamber was vented to return it to
+ambient pressure. The direct shear device and tested sample were then removed from
+the chamber. Between tests, the device was cleaned to remove any residual
+simulant, particularly from the interface between the upper and lower shear box
+halves, as trapped particles could introduce additional friction and affect the
+recorded measurements.
+
+Two separate electrical feedthroughs were used for the load cell and stepper motor
+to ensure they were physically isolated and to minimise any Electromagnetic
+Interference (EMI). To verify that the feedthroughs did not impact the electrical
+performance of the direct shear device, tests at ambient pressure were conducted
+in the chamber and compared with ambient tests conducted outside the chamber, with
+no significant difference in results.
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=0.44\columnwidth]{figures/fig5.jpg}}
+\caption{Dusty Thermal Vacuum Chamber post testing,
+showing the custom direct shear box.}
+\label{fig:5}
+\end{figure}
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=0.796\columnwidth]{figures/fig6.png}}
+\caption{Cross sectional CAD view of direct shear
+test using the custom apparatus.}
+\label{fig:6}
+\end{figure}
+
+\subsection{Data processing}
+\label{sec:processing}
+The shear strength of regolith simulant is modelled using the Mohr-Coulomb failure
+criterion, which dictates that shear strength ($\sigma_s$) is a function of
+internal friction angle ($\phi$), normal stress ($\sigma_n$) and cohesion (c)~\cite{dotson2024icarus}, \cite{jaeger} :
+\begin{equation}
+  \sigma_s = \sigma_n \cdot \tan(\phi) + c
+\label{eq:mohrcoulomb}
+\end{equation}
+
+The Mohr-Coulomb criterion is one of the most widely used failure models in
+geotechnical and soil mechanics applications~\cite{xu2021}. This criterion has
+also been applied extensively to lunar regolith simulants, allowing results to be
+directly compared with published simulant data. The criterion treats shear
+strength as the sum of a frictional component, which increases with normal
+stress, and a cohesive component that is independent of normal stress~\cite{xu2021}. It is an empirical linear approximation, and failure envelopes for
+granular materials can show curvature, particularly at very low normal stresses~\cite{xu2021}. The fitted parameters therefore describe behaviour within the low
+normal stress range (0-0.62~kPa) tested in this study.
+
+Normal stress was calculated as the applied normal load divided by the
+60~$\times$~60~mm shear area. Applied loads of 0-2.2~N therefore returned normal stresses
+of approximately 0-0.62~kPa. Consistent with comparable low-stress studies, the
+self-weight of the sample above the shear plane was not included in the calculated
+normal stress~\cite{dotson2024icarus}.
+
+As the density of regolith is directly related to its mechanical behaviour and
+cohesion~\cite{carrier1991}, it is imperative that the bulk density remains
+consistent across trials. Thus, the mass and volume of each direct shear sample
+were predetermined based on the desired bulk density and controlled for each
+experimental trial. Each direct shear test was conducted in triplicate, to reduce
+random error and allow for reproducible results.
+
+Prior to data collection, blank tests were conducted with no sample material in
+the shear box in order to quantify system friction. The frictional resistance from
+sliding of the shear box halves was found to be negligible, and no correction was
+applied in subsequent analyses.
+
+The raw shear stress-displacement data was processed using a Savitzky-Golay filter
+with a 51-point window and a third-order polynomial. This filter was selected
+because it attenuates high-frequency noise while preserving the height and shape
+of peaks~\cite{schafer2011}, a property of particular importance as the peak shear
+stress at each normal stress forms the basis for deriving the Mohr-Coulomb
+strength parameters. The peak shear stress was taken as the maximum value of the
+filtered curve produced during each test.
+
+In Equation~\eqref{eq:mohrcoulomb}, the intercept of the fitted lines returns the cohesion (c), and
+the slope (m), is equal to $\tan(\phi)$. The internal friction angle was therefore
+calculated as:
+\begin{equation}
+  \phi = \arctan(m)
+\label{eq:friction}
+\end{equation}
+
+Uncertainty in peak shear stress at each normal stress was represented by one
+standard deviation (SD) of the triplicate measurements. Uncertainty in the derived
+cohesion and internal friction angle was represented by the standard error (SE) of
+the regression intercept and slope respectively. The uncertainty in $\phi$ was
+obtained by propagating the slope SE through Equation~\eqref{eq:friction} using a first-order
+approximation. The fit of each failure envelope was assessed using \Rsq.
+
+\section{Results}
+Direct shear tests were conducted using dry \mbox{LHS-1} at bulk densities of 1.4, 1.5
+and 1.7~\gcm{} under ambient conditions, and at 1.5 and 1.7~\gcm{} under vacuum
+(0.4-0.6~mbar). Cohesion and internal friction angle results are summarised in
+Table~\ref{tab:3}.
+
+\begin{table}[!t]
+\caption{Cohesion and internal friction angle of \mbox{LHS-1} from direct shear tests
+under ambient and vacuum conditions}
+\label{tab:3}
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+\begin{tabular}[c]{@{}c@{}}Density,\\ $\rho$ (\gcm)\end{tabular} & Condition & \begin{tabular}[c]{@{}c@{}}Cohesion,\\ $c$ (Pa)\end{tabular} & \begin{tabular}[c]{@{}c@{}}Friction angle,\\ $\phi$ (deg)\end{tabular} \\
+\hline
+1.40 & Ambient & $386.9 \pm 20.2$ & $28.67 \pm 2.46$ \\
+     & Vacuum  & \multicolumn{2}{c|}{Not tested} \\
+\hline
+1.50 & Ambient & $466.6 \pm 18.4$ & $42.25 \pm 1.54$ \\
+     & Vacuum  & $436.2 \pm 35.9$ & $38.84 \pm 3.46$ \\
+\hline
+1.70 & Ambient & $934.6 \pm 31.8$ & $62.54 \pm 1.03$ \\
+     & Vacuum  & $860.4 \pm 80.4$ & $47.00 \pm 5.72$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Shear force-displacement}
+The shear-force displacement curves created from the \mbox{LHS-1} data at 1.7~\gcm{} at
+applied normal loads of 0N and 1.4N under ambient and vacuum conditions are shown
+in Fig.~\ref{fig:7} and Fig.~\ref{fig:8}, with the peak shear force of each test marked.
+
+Ambient triplicates were consistently closely grouped, while vacuum triplicates
+showed greater scatter. The vacuum curves also displayed more noise, with more
+pronounced fluctuations during shearing. Peak shear forces were generally lower
+under vacuum than under ambient conditions.
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=\columnwidth]{figures/fig7.png}}
+\caption{Shear force vs. horizontal displacement for
+\mbox{LHS-1} at 1.7~\gcm{} under ambient conditions, at applied normal loads of 0~N and
+1.4~N. Markers indicate the peak shear force of each test.}
+\label{fig:7}
+\end{figure}
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=\columnwidth]{figures/fig8.png}}
+\caption{Shear force vs. horizontal displacement for
+\mbox{LHS-1} at 1.7~\gcm{} under vacuum conditions, at applied normal loads of 0~N and
+1.4~N. Markers indicate the peak shear force of each test.}
+\label{fig:8}
+\end{figure}
+
+\subsection{Direct Shear Failure Envelope}
+Peak shear stress increased with both bulk density and normal stress under ambient
+and vacuum conditions as shown in Fig.~\ref{fig:9}. Failure envelopes were described using
+the Mohr-Coulomb criterion, which approximates the relationship between shear
+strength and normal stress as a linear one. Over the range of normal stresses
+examined in this study (0-0.62~kPa), the linear approximation fitted the ambient
+data well (\Rsq{} = 0.897 - 0.981) and the vacuum data less well (\Rsq{} = 0.714
+and 0.856).
+
+From Fig.~\ref{fig:9}, the slope of the ambient failure envelopes increased with density,
+with the 1.7~\gcm{} envelope having the largest slope of the densities tested.
+
+Variation between trials was larger in the vacuum tests and at the higher
+densities. Vacuum peak shear stresses were also consistently lower than the
+ambient values at both shared densities, and this gap widened at 1.7~\gcm{},
+consistent with the friction angle trend presented in Fig.~\ref{fig:11}.
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=0.78\columnwidth]{figures/fig9.png}}
+\caption{Direct shear failure envelope vs. density
+under ambient and vacuum conditions. Error bars show the SD of triplicate
+measurements.}
+\label{fig:9}
+\end{figure}
+
+\subsection{Cohesion}
+From Equation~\eqref{eq:mohrcoulomb}, cohesion is given by the intercept of the failure envelopes. As
+shown in Fig.~\ref{fig:10}, the cohesion of \mbox{LHS-1} increased with bulk density under both
+ambient and vacuum conditions. Under ambient conditions it rose from
+386.9~$\pm$~20.2~Pa at 1.4~\gcm{} to 934.6~$\pm$~31.8~Pa at 1.7~\gcm{}.
+
+An exponential fit was applied to the cohesion data, following Dotson~et~al.~\cite{dotson2024icarus}, who demonstrated an exponential relationship between
+cohesion and density for \mbox{LHS-1} as well as other lunar and martian simulants. The
+ambient values collected during this research were well described by an
+exponential relationship (\Rsq{} = 0.983), however, with only three bulk densities
+tested during this study, the form of the trend cannot be independently
+established. As vacuum tests were conducted at only two densities, the fitted
+curve passes through both points with an exact fit and does not provide a measure
+of fit quality.
+
+Vacuum cohesion was slightly lower than ambient at both shared densities: by
+30.4~Pa (6.5\%) at 1.5~\gcm{} and by 74.1~Pa (7.9\%) at 1.7~\gcm{}. Both differences
+lie within the combined standard error of the measurements.
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=0.78\columnwidth]{figures/fig10.png}}
+\caption{Cohesion vs. bulk density under ambient
+and vacuum conditions. Error bars show SE of fitted cohesion.}
+\label{fig:10}
+\end{figure}
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=0.78\columnwidth]{figures/fig11.png}}
+\caption{Internal friction angle vs. density
+under ambient and vacuum conditions. Error bars show SE of the fitted internal
+friction angle.}
+\label{fig:11}
+\end{figure}
+
+\subsection{Internal friction angle}
+Internal friction angle was derived from the slope of the failure envelopes using
+Equation~\eqref{eq:friction}. The internal friction angle of \mbox{LHS-1} increased with bulk density
+under both ambient and vacuum conditions as shown in Fig.~\ref{fig:11}. Under ambient
+conditions, it increased approximately linearly from 28.67~$\pm$~2.46$^\circ$ at 1.4~\gcm{} to
+62.54~$\pm$~1.03$^\circ$ at 1.7~\gcm{}. Under vacuum conditions, the increase was smaller,
+from 38.84~$\pm$~3.46$^\circ$ at 1.5~\gcm{} to 47.00~$\pm$~5.72$^\circ$ at 1.7~\gcm{}.
+
+Linear fits have been applied to the internal friction angle data in Fig.~\ref{fig:11} as a
+representative trend, consistent with Agarwal~et~al.~\cite{agarwal2023} who
+reported an approximately linear relationship between internal friction angle and
+relative density for lunar highlands and mare simulants. The ambient values
+collected during this research were well described by a linear fit
+(\Rsq{} = 0.994), however, with only three bulk densities collected, the form of
+the trend cannot be established from this data alone. Similar to the cohesion,
+only two densities were tested under vacuum, thus, the linear fit of internal
+friction angle data does not indicate the quality of the fit.
+
+The variability in the ambient data was relatively low, however was much higher
+for the vacuum data. At 1.5~\gcm{}, the ambient and vacuum internal friction angles
+are similar (42.25~$\pm$~1.54$^\circ$ and 38.84~$\pm$~3.46$^\circ$ respectively), with the difference
+smaller than the measurement uncertainty. At 1.7~\gcm{} there is a greater
+deviation, with the vacuum friction angle (47.00~$\pm$~5.72$^\circ$) returned as
+15.5~$\pm$~5.8$^\circ$ lower than the ambient value (62.5~$\pm$~1.03$^\circ$), a reduction of
+24.8~$\pm$~9\%. This is the only difference between pressure conditions in this study
+that exceeds the combined measurement uncertainty.
+
+\section{Discussion}
+Cohesion and internal friction angle of \mbox{LHS-1} both increased with bulk density,
+and vacuum values were lower than ambient values, although this reduction only
+exceeded measurement uncertainty for the friction angle at 1.7\gcm. These results
+are compared with previous studies of \mbox{LHS-1}~\cite{dotson2025thesis},
+\cite{dotson2024lpsc}, \cite{longfox2021}, \cite{longfox2022},
+\cite{millwater2022}.
+
+\subsection{Effect of density on cohesion}
+Consistent with literature, cohesion increased with density in this study
+(Fig.~\ref{fig:12}). As seen in the ambient and vacuum data collected by Dotson~et~al.~\cite{dotson2024icarus}, \cite{dotson2024lpsc}, the vacuum data does sit below the
+ambient counterpart for cohesion, which is consistent with the data obtained in
+this study. However, the difference between the vacuum cohesion values between
+this study and Dotson~et~al.’s work~\cite{dotson2024lpsc} are significantly
+different in magnitude.
+
+The ambient cohesion values in this study were higher than those of Dotson~et~al.~\cite{dotson2024icarus} at lower densities. Individual values from Long-Fox~et~al.~\cite{longfox2021}, \cite{longfox2022} and Millwater~et~al.~\cite{millwater2022}
+suggest that these higher values are feasible, and at 1.7~\gcm{}, the cohesion
+values converge with the ambient Dotson~et~al.~\cite{dotson2024icarus} data set.
+
+Differences in experimental setup are likely to contribute to the spread between
+studies, as the studies differ in normal stress range, shear box geometry and
+sample preparation.
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=\columnwidth]{figures/fig12.png}}
+\caption{Cohesion vs. density for \mbox{LHS-1} (ambient
+and vacuum) from this study and similar literature.}
+\label{fig:12}
+\end{figure}
+
+\subsection{Effect of density on internal friction angle}
+The internal friction angle of \mbox{LHS-1} increased with bulk density both in this
+study and in literature (Fig.~\ref{fig:13}). At lower densities (1.4 - 1.5~\gcm{}), the
+ambient values reported here are consistent with those found by Dotson~et~al.~\cite{dotson2024icarus} and Agarwal~et~al.~\cite{agarwal2023}, whereas Long-Fox~et~al.
+~\cite{longfox2021}, \cite{longfox2022} reported a higher value at a comparable
+density.
+
+Agreement diminishes at higher densities, where the friction angles measured in
+this study increase more steeply than the trends demonstrated by existing
+literature. Differences between studies are greatest in this range, which may
+reflect the difficulty of reproducing sample preparation and compaction at higher
+bulk density. Dotson~et~al.~\cite{dotson2024lpsc} reported vacuum friction angles
+exceeding their ambient values, whereas the vacuum values measured here were lower
+than ambient.
+
+\begin{figure}[!t]
+\centerline{\includegraphics[width=\columnwidth]{figures/fig13.png}}
+\caption{Internal friction angle vs. density for
+\mbox{LHS-1} (ambient and vacuum) from this study and similar literature.}
+\label{fig:13}
+\end{figure}
+
+\subsection{Sources of Error}
+As noted in the internal friction angle comparison, the variation between repeats
+increased with sample density, suggesting higher uncertainty. This is likely due
+to differences in preparing higher density samples, as it becomes more difficult
+to compact samples while maintaining homogenous density as the target density
+increases. Although all efforts were made to maintain consistency between trials,
+sample preparation was performed manually, including scooping, tapping and timing
+of vibration, so some operator variation between samples is unavoidable.
+
+More generally, as shear strength is highly dependent on density~\cite{dotson2024icarus}, small errors in sample preparation can propagate into the
+results. Density was set by mass and volume, and slight overshoots during loading
+were difficult to correct; a 1~mm error in sample height corresponds to an error
+in density of approximately 1.7\% for the specific geometry of the system used
+during this research.
+
+Another potential source of error is the compression of lower density
+(<1.40~\gcm{}) samples by normal forces above \textasciitilde0.5~kPa~\cite{dotson2024icarus}. While vibrations and movement of all samples were kept to
+a minimum, it is possible that handling of these samples introduced additional
+unintentional compaction or a non-homogeneous distribution of particles.
+
+Consistent with comparable low-stress studies~\cite{dotson2024icarus}
+\cite{longfox2023}, normal stress in this study was calculated as the applied load
+divided by the shear area, and the self-weight of the simulant above the shear
+plane was not included. A ``zero normal load'' test is therefore one with no added
+mass. Because this self-weight is the same for every test at a given density, it
+does not change the slope of the failure envelope, so the internal friction angle
+is unaffected. It does, however, influence the intercept; the reported cohesion is
+the shear strength at zero applied load rather than at zero total normal stress.
+
+However, the influence of this self-weight depends on the height and density of
+material above the shear plane and therefore varies between apparatus-specific
+geometry. As both the self-weight and the friction angle increase with density,
+this shift also grows with density, which can alter the shape of the
+cohesion-density relationship as well as its magnitude. In the context of this
+research, if the material above the shear plane were 5~mm deeper or shallower at
+the same 1.7\gcm{} density, the self-weight stress would change by approximately
+$\pm$83~Pa. For an ambient friction angle of 62.5$^\circ$, this would shift the reported
+cohesion by approximately $\pm$160~Pa, or $\pm$17\% of the measured 934.6~Pa. Reported
+cohesion values are therefore sensitive to the height of material above the shear
+plane, and should be compared between studies with caution.
+
+Shearing of dense granular samples can cause dilation, which would lower the
+target density of the sample. No dilation was visually observed during the
+experimental data collection detailed in this study, however, the direct shear
+testing apparatus has no vertical displacement measurement, so small changes in
+sample height could not be detected or quantified. Such movement could alter the
+effective shear plane through drift, rotation or tilt of the upper half of the
+shear box, particularly in non-uniform specimens or those with higher shear
+resistance.
+
+Changes in particle size distribution throughout the testing campaign are also
+possible as fine particles may have been lost in sample preparation over time~\cite{longfox2026}. Two batches of \mbox{LHS-1} were used, and the variation between
+particle size distribution may also have contributed to variability in the
+results. Finally, although the simulant was oven dried and stored airtight, with
+exposure to laboratory air limited to less than five hours, moisture content was
+not measured immediately before or after testing. Given the significant influence
+of moisture on the mechanical properties of lunar simulants, even minor changes in
+moisture content may have influenced the results~\cite{gertsch2006},
+\cite{longfox2026}.
+
+\subsection{Limitations}
+While this study aims to collect baseline data to characterise the behaviour of
+\mbox{LHS-1} under ambient and vacuum pressure conditions to inform future lunar surface
+operations, several conditions of the lunar environment were not replicated in
+this study.
+
+Pressure at the lunar surface has been quantified in-situ as approximately
+1.3~x~10\textsuperscript{-12}~mbar~\cite{johnson1972}, which is orders of
+magnitude away from the vacuum pulled during this research. Reaching pressures
+approaching lunar conditions with simulant in the chamber can take significant
+time, as gases trapped within pore spaces and water absorbed by samples are
+released under vacuum, greatly extending pump-down times; NASA’s dedicated
+regolith vacuum facility requires a full week to reach approximately
+1.3~$\times$~10\textsuperscript{$-$5}~mbar~\cite{kleinhenz2014}. Similarly,
+\v{S}\c{l}umba~et~al~\cite{slumba2026} pumped a thermal container containing lunar
+regolith simulant for at least 20~hours per sample and only reached pressures
+between 2.6~$\times$~10\textsuperscript{$-$5} and 3.0~$\times$~10\textsuperscript{$-$4}~mbar. A
+rough vacuum was therefore chosen as a practical compromise during this study,
+removing the bulk of the atmosphere from the sample while keeping pump-down times
+compatible with repeated testing. Hence, the results presented in this paper may
+not be fully indicative of a true lunar surface pressure.
+
+Experimental data collection during this research was also conducted at Earth
+gravity rather than lunar gravity; as gravity influences sample self-weight and
+the packing of low-density samples, these results may not fully represent regolith
+behaviour under reduced gravity on the Moon.
+
+Lunar regolith is exposed to solar UV radiation and solar wind plasma, which
+charge the surface positively on the dayside and negatively on the nightside,
+giving it electrostatic properties~\cite{abbas2008}. These conditions were not
+replicated, and may yield different results from those observed using \mbox{LHS-1}
+simulant on Earth.
+
+For each experimental trial, shearing was stopped after approximately 4~mm of
+travel. As lower density samples reach their peaks later in shearing, it is
+possible that the reported peaks for these samples may be conservative, and
+extrapolating beyond this point could raise the affected peaks.
+
+Additionally, testing a wider range of densities, more normal stresses, and more
+replicates under vacuum would allow trends to be assessed with regression-based
+fits and uncertainties.
+
+\section{Conclusion}
+This research investigated the effect of pressure conditions on the geomechanical
+properties of dry Lunar Highlands Simulant 1 (\mbox{LHS-1}). A custom direct shear device
+was designed and manufactured for testing under both ambient and vacuum
+conditions, and was used to determine the cohesion and internal friction angle of
+\mbox{LHS-1} at a range of bulk densities using the Mohr-Coulomb failure criterion.
+
+Peak shear strength, cohesion and internal friction angle all increased with bulk
+density under both ambient and rough vacuum conditions, consistent with trends
+reported in the literature. Under vacuum, cohesion was slightly lower than ambient
+but within measurement uncertainty. The internal friction angle was similar under
+both conditions at 1.5~\gcm{}, but was 24.8~$\pm$~9\% lower under vacuum at 1.7~\gcm{}.
+Vacuum tests also showed greater variability between repeats and noisier shear
+force-displacement behaviour. When compared with existing literature, these
+findings show that the effect of vacuum on regolith shear behaviour depends on the
+vacuum level achieved.
+
+Future work should extend testing to a wider range of densities, normal stresses
+and replicates under vacuum, and to higher vacuum levels more representative of
+the lunar surface. Testing of icy samples is also needed to represent conditions
+within PSRs.
+
+Ultimately, the findings of this and future studies can be used to improve
+understanding of regolith behaviour in the lunar environment, including in regions
+of high ISRU value such as PSRs, and to support the future development of
+infrastructure and surface systems on the Moon.
+
+\section*{Acknowledgment}
+The authors would like to thank Dr Keenan Granland from Monash
+University for his supervision, guidance and support throughout this research,
+including his support of the authors' attendance at the 25th Australian Space
+Research Conference (Adelaide, 2026), where preliminary results from this work
+were presented. The authors also thank Dr Daniel Ricardo from Swinburne University
+for his secondary supervision and for generously sharing his knowledge and
+experience, which were invaluable in shaping the experimental design of this work.
+The authors are also grateful for access to his laboratory and custom thermal
+vacuum chamber, without which the vacuum testing in this study would not have been
+possible.
+
+
+% Reference list, in the order of draft (8). Numbers come from the order of the
+% \bibitem entries, so moving an entry renumbers every \cite in main.tex.
+% The literature legends in Figs 12-13 are images and do NOT update: regenerate
+% them (plotting/plot_overlay.py) whenever these numbers change.
+
+\begin{thebibliography}{99}
+
+\bibitem{ger2018}
+International Space Exploration Coordination Group, ``The Global Exploration
+Roadmap January 2018,'' 2018.
+
+\bibitem{yin2023}
+K. Yin, Z. Cheng, J. Liu, and A. Chen, ``Shear properties of \mbox{LHS-1} and \mbox{LMS-1}
+Lunar regolith simulants,'' \textit{Planet. Space Sci.}, vol. 226, p. 105630,
+Feb. 2023, doi: 10.1016/j.pss.2022.105630.
+
+\bibitem{dotson2024icarus}
+B. Dotson \textit{et al.}, ``Cohesion and shear strength of compacted lunar and
+Martian regolith simulants,'' \textit{Icarus}, vol. 411, p. 115943, Mar. 2024,
+doi: 10.1016/j.icarus.2024.115943.
+
+\bibitem{gaier2005}
+J. R. Gaier, ``The Effects of Lunar Dust on EVA Systems During the Apollo
+Missions,'' Art. no. NASA/TM-2005-213610, Jan. 2005, Accessed: Sep. 27, 2026.
+[Online]. Available: \url{https://ntrs.nasa.gov/citations/20050160460}
+
+\bibitem{zacny2023}
+K. Zacny \textit{et al.}, ``TRIDENT Drill for VIPER and PRIME-1 Missions to the
+Moon,'' in \textit{Earth and Space 2022}, Denver, Colorado: American Society of
+Civil Engineers, Jan. 2023, pp. 465--474. doi: 10.1061/9780784484470.043.
+
+\bibitem{phystoday2009}
+``NASA’s Mars rover is really stuck,'' \textit{Phys. Today}, vol. 2009, no. 09,
+p. 14134, Sep. 2009, doi: 10.1063/pt.5.023702.
+
+\bibitem{zacny2010}
+K. Zacny \textit{et al.}, ``Robotic Lunar Geotechnical Tool,'' in \textit{Earth
+and Space 2010}, Honolulu, Hawaii, United States: American Society of Civil
+Engineers, Mar. 2010, pp. 166--181. doi: 10.1061/41096(366)19.
+
+\bibitem{carrier1991}
+W. D. Carrier III, G. R. Olhoeft, and W. Mendell, ``Physical properties of the
+lunar surface,'' in \textit{Lunar Sourcebook: A User’s Guide to the Moon},
+G. H. Heiken, D. T. Vaniman, and W. French, Eds., Cambridge, U.K.: Cambridge
+University Press, 1991, pp. 475--594. [Online]. Available:
+\url{https://www.lpi.usra.edu/publications/books/lunar_sourcebook/pdf/Chapter09.pdf}
+
+\bibitem{slumba2026}
+\v{S}\c{l}umba, K. \textit{et al.}, ``Dynamic Cone Penetration Test in Vacuum,''
+2026, \textit{Adelaide University Digital Library}.
+
+\bibitem{ricardo2025}
+D. Ricardo, ``Investigating the relationship between the geotechnical behaviour
+and microstructure of icy lunar regolith simulants to trafficability and
+excavation on the Moon,'' Ph.D. dissertation, Melbourne, Australia, 2025.
+
+\bibitem{atkinson2019}
+J. Atkinson, M. Prasad, A. Abbud-Madrid, and C. B. Dreyer, ``Penetration and
+relaxation behavior of dry lunar regolith simulants,'' \textit{Icarus}, vol. 328,
+pp. 82--92, Aug. 2019, doi: 10.1016/j.icarus.2019.03.009.
+
+\bibitem{zimmermann2025}
+E. Zimmermann \textit{et al.}, ``Thermal prospecting for lunar water with a
+percussive hot cone penetrometer,'' \textit{Adv. Space Res.}, vol. 76, no. 5,
+pp. 3048--3059, Sep. 2025, doi: 10.1016/j.asr.2025.06.044.
+
+\bibitem{vey1965}
+Vey, E and Nelson, J. D., ``Studies of lunar and Martian soil mechanics,'' IIT
+Research Institute, Chicago, IL, USA, Third Quarterly Progress Report NASA
+CR-68308, Sep. 1965. [Online]. Available:
+\url{https://ntrs.nasa.gov/api/citations/19660003691/downloads/19660003691.pdf}
+
+\bibitem{gertsch2006}
+L. Gertsch, ``Effect of Water Ice Content on Excavatability of Lunar Regolith,''
+in \textit{AIP Conference Proceedings}, Albuquerque, New Mexico (USA): AIP, 2006,
+pp. 1093--1100. doi: 10.1063/1.2169290.
+
+\bibitem{johnson2024}
+D. K. M. Johnson, C. B. Dreyer, K. M. Cannon, and G. Sowers, ``Pressure Sintered
+icy lunar regolith Simulant (PSS): A novel icy regolith simulant production
+method,'' \textit{Icarus}, vol. 410, p. 115885, Mar. 2024, doi:
+10.1016/j.icarus.2023.115885.
+
+\bibitem{mueller2025}
+R. P. Mueller \textit{et al.}, ``Pressure-Sinkage Testing of Lunar Regolith
+Simulants in Ambient Pressure and Vacuum,'' presented at the 25th Space Resources
+Roundtable, Mar. 2025. Accessed: Oct. 18, 2026. [Online]. Available:
+\url{https://ntrs.nasa.gov/citations/20250003024}
+
+\bibitem{wylegala2026}
+F. Wyl\k{e}ga\l{}a and T. Uhl, ``Vacuum effects on the angle of repose of lunar
+soil simulants: Experimental insights,'' \textit{Acta Astronaut.}, vol. 239,
+pp. 209--219, Feb. 2026, doi: 10.1016/j.actaastro.2025.11.007.
+
+\bibitem{dotson2025thesis}
+B. Dotson, ``The Influence of Regolith Properties and Environmental Conditions on
+Plume Surface Interactions,'' \textit{Grad. Thesis Diss. Post-2024}, Jan. 2025,
+[Online]. Available: \url{https://stars.library.ucf.edu/etd2024/124}
+
+\bibitem{dotson2024lpsc}
+Dotson, B., McNair, D., Cox, C., Dove, A., Britt, D., and Metzger, P.,
+``Geotechnical Properties of Lunar Highlands Regolith Simulant (\mbox{LHS-1}) Under
+Vacuum Conditions,'' in \textit{55th Lunar and Planetary Science Conference}, in
+LPI Contribution No. 3040. The Woodlands, TX: Lunar and Planetary Institute,
+2024. [Online]. Available:
+\url{https://www.hou.usra.edu/meetings/lpsc2024/pdf/1726.pdf}
+
+\bibitem{longfox2026}
+J. M. Long-Fox, B. N. Dotson, and D. T. Britt, ``An Overview of Planetary Regolith
+Simulant Development and Testing for Geomechanics and ISRU Research,''
+\textit{Rock Mech. Rock Eng.}, Aug. 2026, doi: 10.1007/s00603-026-05898-x.
+
+\bibitem{kleinhenz2014}
+Kleinhenz, Julie E. and Wilkinson, R. Allen, ``Development and Testing of an ISRU
+Soil Mechanics Vacuum Test Facility,'' NASA Glenn Research Center, Cleveland, OH,
+Technical Memorandum NASA/TM-2014-218389, Dec. 2014. Accessed: Oct. 15, 2026.
+[Online]. Available: \url{https://ntrs.nasa.gov/citations/20150000323}
+
+\bibitem{artemis2020}
+NASA, ``Artemis III Science Definition Team Report,'' NASA, Washington, DC, USA,
+2020. [Online]. Available:
+\url{https://www.nasa.gov/sites/default/files/atoms/files/artemis-iii-science-definition-report-12042020c.pdf}
+
+\bibitem{li2018}
+S. Li \textit{et al.}, ``Direct evidence of surface exposed water ice in the lunar
+polar regions,'' \textit{Proc. Natl. Acad. Sci.}, vol. 115, no. 36,
+pp. 8907--8912, Sep. 2018, doi: 10.1073/pnas.1802345115.
+
+\bibitem{liu2024}
+W. Liu \textit{et al.}, ``Geotechnical Properties of the Icy Lunar Regolith in
+Cryogenic Environments Anticipated in Permanently Shadowed Regions of the Moon,''
+\textit{J. Aerosp. Eng.}, vol. 37, no. 1, p. 04023104, Jan. 2024, doi:
+10.1061/JAEEEZ.ASENG-5253.
+
+\bibitem{zhang2023}
+P. Zhang \textit{et al.}, ``Overview of the Lunar In Situ Resource Utilization
+Techniques for Future Lunar Missions,'' \textit{Space Sci. Technol.}, vol. 3,
+p. 0037, Jan. 2023, doi: 10.34133/space.0037.
+
+\bibitem{landgraf2021}
+M. Landgraf, J. Reynolds, N. Sato, K. Goodliff, C. Esty, and M. Picard, ``Lunar
+Surface Concept of Operations for the Global Exploration Roadmap Lunar Surface
+Exploration Scenario,'' presented at the 72nd International Astronautical
+Congress 2021, Dubai. Accessed: Sep. 27, 2026. [Online]. Available:
+\url{https://ntrs.nasa.gov/citations/20210021848}
+
+\bibitem{nasa2024}
+NASA, ``ACR24 - Lunar Mobility Drivers and Needs,'' NASA, 2024. [Online].
+Available:
+\url{https://www.nasa.gov/wp-content/uploads/2024/06/acr24-lunar-mobility-drivers-and-needs.pdf}
+
+\bibitem{astmd3080}
+ASTM International, \textit{ASTM D3080/D3080M-11, Test Method for Direct Shear
+Test of Soils Under Consolidated Drained Conditions}. doi:
+10.1520/D3080\_D3080M-11.
+
+\bibitem{astmd2216}
+ASTM International, \textit{ASTM D2216-19, Test Methods for Laboratory
+Determination of Water (Moisture) Content of Soil and Rock by Mass}. doi:
+10.1520/D2216-19.
+
+\bibitem{tmc5160}
+``TMC5160A Datasheet (rev1.18).'' Trinamic, 2023. [Online]. Available:
+\url{https://www.analog.com/media/en/technical-documentation/data-sheets/TMC5160A_datasheet_rev1.18.pdf}
+
+\bibitem{exolith2021}
+Exolith Labs, ``\mbox{LHS-1} Lunar Highlands Simulant Data Sheet.'' U. of C.F, 2021.
+
+\bibitem{longfox2023}
+J. M. Long-Fox, Z. A. Landsman, P. B. Easter, C. A. Millwater, and D. T. Britt,
+``Geomechanical properties of lunar regolith simulants \mbox{LHS-1} and \mbox{LMS-1},''
+\textit{Adv. Space Res.}, vol. 71, no. 12, pp. 5400--5412, Jun. 2023, doi:
+10.1016/j.asr.2023.02.034.
+
+\bibitem{srt2026}
+``Lunar Highlands Regolith Simulant (\mbox{LHS-1}) - Research \& Hardware Testing,''
+Space Resource Technologies. Accessed: Sep. 27, 2026. [Online]. Available:
+\url{https://spaceresourcetech.com/products/lhs-1-lunar-highlands-simulant}
+
+\bibitem{astmd4253}
+ASTM International, \textit{Test Methods for Maximum Index Density and Unit Weight
+of Soils Using a Vibratory Table}. doi: 10.1520/D4253-16E01.
+
+\bibitem{jaeger}
+J. C. Jaeger and N. G. W. Cook, \textit{Fundamentals of Rock Mechanics}, 4th ed.
+Oxford, UK: Blackwell.
+
+\bibitem{xu2021}
+P. Xu, Z. Sun, S. Shao, and L. Fang, ``Comparative Analysis of Common Strength
+Criteria of Soil Materials,'' \textit{Materials}, vol. 14, no. 15, p. 4302,
+Jul. 2021, doi: 10.3390/ma14154302.
+
+\bibitem{schafer2011}
+R. Schafer, ``What Is a Savitzky-Golay Filter? [Lecture Notes],'' \textit{IEEE
+Signal Process. Mag.}, vol. 28, no. 4, pp. 111--117, Jul. 2011, doi:
+10.1109/MSP.2011.941097.
+
+\bibitem{agarwal2023}
+A. K. Agarwal, Y. L. Kuo, M. Jaksa, and B. Scott, ``Density, strength and
+compressibility characteristics of lunar regolith simulant,'' in
+\textit{Proceedings of the 14th Australia and New Zealand Conference on
+Geomechanics}, Cairns, Australia, 2023. [Online]. Available:
+\url{https://www.researchgate.net/publication/380697323_Density_strength_and_compressibility_characteristics_of_lunar_regolith_simulant}
+
+\bibitem{longfox2021}
+J. M. Long-Fox, Z A Landsman, D T Britt, J Morales Gonzalez, and C D Schultz,
+``Quantifying the Shear Strength Properties of Lunar Regolith Simulants \mbox{LHS-1} and
+\mbox{LMS-1},'' 2021, doi: 10.13140/RG.2.2.21142.01609.
+
+\bibitem{longfox2022}
+J. Long-Fox, M. Lucas, Z. Landsman, C. Millwater, D. Britt, and C. Neal,
+``Applicability of Simulants in Developing Lunar Systems and Infrastructure:
+Geotechnical Measurements of Lunar Highlands Simulant \mbox{LHS-1},'' 2022, doi:
+10.13140/RG.2.2.11477.09449.
+
+\bibitem{millwater2022}
+Millwater, C., Long-Fox, J., Landsman, Z., Metke, A., and Britt, D., ``Direct
+Shear Measurements of Lunar Regolith Simulants \mbox{LHS-1}, LHS-1D, \mbox{LMS-1}, and
+LMS-1D,'' in \textit{53rd Lunar and Planetary Science Conference}, in LPI
+Contribution No. 2678. The Woodlands, TX: Lunar and Planetary Institute, 2022.
+
+\bibitem{johnson1972}
+Johnson, F. S., Carroll, J. M., and Evans, D. E., ``Vacuum measurements on the
+lunar surface,'' NASA Manned Spacecraft Center, Houston, TX, 19720043375,
+Feb. 1972. [Online]. Available: \url{https://ntrs.nasa.gov/citations/19720043375}
+
+\bibitem{abbas2008}
+M. M. Abbas, D. Tankosic, J. F. Spann, M. J. Dube, J. A. Gaskin, and
+M. S. El-Genk, ``Measurements of Charging of Apollo 17 Lunar Dust Grains by
+Electron Impact,'' in \textit{AIP Conference Proceedings}, Albuquerque (New
+Mexico): AIP, 2008, pp. 942--948. doi: 10.1063/1.2845061.
+
+\end{thebibliography}
+
+\end{document}

@@ -6,6 +6,10 @@
 # Shear Speed: 1 mm/min
 # Operator: LT
 # Notes: Started at 4.5Mbar
+# Pressure Start: 4.4 mbar
+# Pressure End: 4.6 mbar
+# Degassing Time: 50 min
+# Metadata edited: 2026-10-04T05:28:20.000Z
 Displacement (mm),Shear Force (N)
 0.0015,-0.0077
 0.0032,-0.0090

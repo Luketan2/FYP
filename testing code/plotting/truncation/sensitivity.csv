@@ -1,0 +1,21 @@
+Scenario,Condition,Density (g/cm3),c (Pa),c SE (Pa),phi (deg),phi SE (deg),R2,Runs raised
+Reported,ambient,1.4,386.91,20.25,28.67,2.46,0.90,0
+Reported,ambient,1.5,466.55,18.44,42.25,1.54,0.97,0
+Reported,ambient,1.7,934.56,31.78,62.54,1.03,0.98,0
+Reported,vacuum,1.5,436.17,35.86,38.84,3.46,0.86,0
+Reported,vacuum,1.7,860.43,80.36,47.00,5.72,0.71,0
+Straight line,ambient,1.4,402.48,33.74,34.90,3.59,0.84,9
+Straight line,ambient,1.5,467.76,29.77,45.76,2.22,0.94,3
+Straight line,ambient,1.7,934.56,31.78,62.54,1.03,0.98,0
+Straight line,vacuum,1.5,436.17,35.86,38.84,3.46,0.86,0
+Straight line,vacuum,1.7,860.43,80.36,47.00,5.72,0.71,0
+Decaying slope (best estimate),ambient,1.4,391.00,25.51,30.73,2.98,0.87,8
+Decaying slope (best estimate),ambient,1.5,466.73,19.30,43.72,1.54,0.97,3
+Decaying slope (best estimate),ambient,1.7,934.56,31.78,62.54,1.03,0.98,0
+Decaying slope (best estimate),vacuum,1.5,436.17,35.86,38.84,3.46,0.86,0
+Decaying slope (best estimate),vacuum,1.7,860.43,80.36,47.00,5.72,0.71,0
+Hyperbola,ambient,1.4,380.25,23.14,32.99,2.57,0.90,7
+Hyperbola,ambient,1.5,467.18,19.12,42.89,1.57,0.97,3
+Hyperbola,ambient,1.7,934.56,31.78,62.54,1.03,0.98,0
+Hyperbola,vacuum,1.5,436.17,35.86,38.84,3.46,0.86,0
+Hyperbola,vacuum,1.7,860.43,80.36,47.00,5.72,0.71,0

@@ -1,0 +1,18 @@
+# label: Long-Fox et al. (2021)
+# ref: 39
+# simulant: LHS-1
+# condition: ambient
+# condition_detail: Laboratory atmosphere (Florida), as stored
+# pressure_mbar: atmospheric
+# moisture: Not reported
+# moisture_note: Stored in ambient laboratory conditions (Florida).
+# type: parameters
+# origin: Long-Fox, Landsman, Britt, Morales Gonzalez, Schultz (2021), Space Resources Week,
+#   Luxembourg, abstract. Values as reported in the text (1-sigma).
+# notes: An earlier Exolith Lab LHS-1 series than the 2023 paper: 25 tests (5 normal loads x 5,
+#   0.097-0.485 kPa), density 1391.27 +/- 7.81 kg/m3. Markers in its Fig. 1 overlap too much
+#   to digitise individual tests. Its phi of 45.3 deg differs markedly from the 31.5 deg of
+#   the later 35-test series at 1.32 g/cm3 (Long-Fox et al., 2023).
+# stress_range: 0.097-0.485
+Density (g/cm3),Cohesion (Pa),Cohesion Error (Pa),Friction Angle (deg),Friction Error (deg)
+1.391,301,13,45.34,2.39

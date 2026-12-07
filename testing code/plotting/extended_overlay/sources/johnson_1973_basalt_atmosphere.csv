@@ -1,0 +1,30 @@
+# label: Johnson et al. (1973), basalt, atmosphere
+# condition: ambient
+# condition_detail: Laboratory atmosphere, dehumidified (<35% RH)
+# pressure_mbar: atmospheric
+# moisture: Not reported
+# moisture_note: Dehumidified laboratory held below 35% RH (6.8 g/m3) at 21 +/- 1 C.
+# simulant: Basalt SLS (non-LHS-1)
+# pool_densities: yes
+# density: unknown
+# origin: Johnson, Roepke, Strebig (1973), US Bureau of Mines RI 7814, Table 1, 6-kg
+#   consolidation series (13 tests), stresses as tabulated (N/m2, to 100 Pa).
+# notes: Crushed Columbia River tholeiitic basalt, Apollo 11-like grading; torsional vane
+#   shear (Walker type), not direct shear; density not reported. UHV samples baked 1 month
+#   at 135 C / 10^-2 torr and tested at 2-8 x 10^-9 torr; atmosphere tests at <35% RH.
+#   Shear strength in UHV exceeded atmosphere in every test (+6 to +47%). Full Table 1 in
+#   Data/literature/bureau_of_mines_1973/table1.csv.
+Density (g/cm3),Normal Stress (kPa),Shear Strength (kPa)
+,8.9,9.2
+,8.9,9.2
+,8.9,9.2
+,8.9,9.2
+,8.9,9.2
+,7.5,7.3
+,6.0,5.2
+,4.5,3.9
+,4.5,3.9
+,4.5,3.9
+,4.5,3.9
+,3.0,1.9
+,1.5,0.9

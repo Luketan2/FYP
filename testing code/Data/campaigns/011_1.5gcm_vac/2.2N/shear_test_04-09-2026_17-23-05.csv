@@ -2,12 +2,12 @@
 # Saved: 2026-09-04T07:23:05.609Z
 # HX711 Gain: 128
 # Sand Type: LHS1_1.5gcm_2.4N_vac
-# Normal Force: 2.4 N
+# Normal Force: 2.246 N
 # Shear Speed: 1 mm/min
 # Operator: LT
 # Notes: started at 4.8mbar, sample prepped by mietta
 # Density/Condition: 1.5
-# Metadata edited: 2026-09-08T01:36:34.000Z
+# Metadata edited: 2026-09-12T02:05:29.000Z
 Displacement (mm),Shear Force (N)
 0.0016,0.0583
 0.0032,0.0572

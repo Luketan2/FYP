@@ -7,7 +7,11 @@
 # Notes: 4.1mbar pressure pretty much the whole time
 # Density/Condition: 1.7
 # Normal Force: 0 N
-# Metadata edited: 2026-09-08T01:36:34.000Z
+# Metadata edited: 2026-10-04T05:28:20.000Z
+# Stepper Ripple: yes
+# Pressure Start: 5.9 mbar
+# Pressure End: 5.9 mbar
+# Degassing Time: 29 min
 Displacement (mm),Shear Force (N)
 0.0015,0.0525
 0.0031,0.0465

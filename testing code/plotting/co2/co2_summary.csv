@@ -1,0 +1,18 @@
+# CO2 granular LHS-1, 1.4 g/cm3, 0 N; processed as the dry runs (plot_co2.py)
+PEAK SHEAR STRESS - PER RUN
+File,CO2 Content (%),Peak Shear Force (N),Peak Shear Stress (kPa),Displacement at Peak (mm),End Displacement (mm),Last 1 mm Slope (N/mm)
+shear_test_06-11-2026_12-42-54.csv,2,1.763,0.490,3.49,5.30,-0.024
+shear_test_06-11-2026_13-10-31.csv,2,1.647,0.458,5.19,5.71,0.022
+shear_test_06-11-2026_14-58-34.csv,2,1.779,0.494,2.52,5.25,-0.112
+shear_test_06-11-2026_15-22-24.csv,5,1.876,0.521,2.65,4.12,0.021
+shear_test_06-11-2026_15-44-10.csv,5,1.652,0.459,3.49,5.61,0.072
+shear_test_06-11-2026_16-05-57.csv,5,1.575,0.438,3.33,5.88,-0.034
+
+MEAN PEAK SHEAR STRESS
+Series,Content (%),Runs,Mean (kPa),SD (kPa),Mean Force (N)
+Icy granular (CO2),2,3,0.481,0.020,1.73
+Icy granular (CO2),5,3,0.473,0.043,1.70
+Ice-cemented (H2O),1,3,3.310,1.114,11.92
+Ice-cemented (H2O),1.5,3,15.535,3.244,55.93
+Ice-cemented (H2O),2,3,26.661,3.766,95.98
+"Dry, ambient",0,3,0.408,0.059,1.47
